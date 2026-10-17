@@ -391,7 +391,7 @@ target_include_directories(${ASTC_RAW_TARGET} SYSTEM INTERFACE  ${ASTC_BINARY_DI
 if (MSVC)
   target_compile_definitions(${ASTC_RAW_TARGET} PRIVATE _CRT_SECURE_NO_WARNINGS)
   if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    target_compile_options(gtest PUBLIC -Wno-deprecated-declarations)
+    target_compile_options(${ASTC_RAW_TARGET} PRIVATE -Wno-deprecated-declarations)
   endif ()
 endif ()
 set_property(TARGET ${ASTC_RAW_TARGET} PROPERTY FOLDER "ThirdParty")
