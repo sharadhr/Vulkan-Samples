@@ -19,10 +19,18 @@ function(gatherAntoraAssets)
     set(IMAGES_DIR_SEARCH)
     foreach (DIR ${DIRS_TO_SEARCH})
         list(APPEND PAGES_DIR_SEARCH ${CMAKE_SOURCE_DIR}/${DIR}/*.adoc)
-        list(APPEND IMAGES_DIR_SEARCH ${CMAKE_SOURCE_DIR}/${DIR}/*.jpg ${CMAKE_SOURCE_DIR}/${DIR}/*.png ${CMAKE_SOURCE_DIR}/${DIR}/*.gif ${CMAKE_SOURCE_DIR}/*.svg)
+        list(APPEND IMAGES_DIR_SEARCH
+            ${CMAKE_SOURCE_DIR}/${DIR}/*.jpg
+            ${CMAKE_SOURCE_DIR}/${DIR}/*.png
+            ${CMAKE_SOURCE_DIR}/${DIR}/*.gif
+            ${CMAKE_SOURCE_DIR}/*.svg)
     endforeach ()
     file(GLOB PAGES ${CMAKE_SOURCE_DIR}/*.adoc)
-    file(GLOB IMAGES ${CMAKE_SOURCE_DIR}/*.jpg ${CMAKE_SOURCE_DIR}/*.png ${CMAKE_SOURCE_DIR}/*.gif ${CMAKE_SOURCE_DIR}/*.svg)
+    file(GLOB IMAGES
+        ${CMAKE_SOURCE_DIR}/*.jpg
+        ${CMAKE_SOURCE_DIR}/*.png
+        ${CMAKE_SOURCE_DIR}/*.gif
+        ${CMAKE_SOURCE_DIR}/*.svg)
     file(GLOB_RECURSE PAGES_R ${PAGES_DIR_SEARCH})
     file(GLOB_RECURSE IMAGES_R ${IMAGES_DIR_SEARCH})
 

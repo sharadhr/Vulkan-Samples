@@ -38,7 +38,9 @@ execute_process(
   COMMAND
   ${ADB_COMMAND})
 
-set(ADB_COMMAND ${ADB_EXECUTABLE} push --sync ${FOLDER_DIR} ${TEMP_DIR})
+set(ADB_COMMAND ${ADB_EXECUTABLE} push --sync
+    ${FOLDER_DIR}
+    ${TEMP_DIR})
 
 execute_process(
   COMMAND

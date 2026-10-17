@@ -81,7 +81,9 @@ list(JOIN PLUGIN_INCLUDE_FILES "\n" PLUGIN_INCLUDE_FILES)
 list(JOIN INIT_PLUGINS ";\n" INIT_PLUGINS)
 set(INIT_PLUGINS "${INIT_PLUGINS};")
 
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/plugins.cpp.in ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp)
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins.cpp.in
+    ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp)
 
 # Create plugins library
 
