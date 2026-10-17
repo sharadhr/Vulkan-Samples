@@ -445,7 +445,8 @@ if(NOT MSVC)
     target_compile_options(${PROJECT_NAME} PUBLIC -fexceptions)
 endif()
 
-if(MSVC)
+# clang-cl doesn't support /MP, and warns about it
+if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     target_compile_options(${PROJECT_NAME} PUBLIC /MP)
 endif()
 
