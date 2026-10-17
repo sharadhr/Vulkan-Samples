@@ -55,7 +55,9 @@ if(NOT IS_ABSOLUTE ${ANDROID_MANIFEST})
 endif()
 
 if(EXISTS ${ANDROID_MANIFEST})
-	file(RELATIVE_PATH ANDROID_MANIFEST ${OUTPUT_DIR}/app ${ANDROID_MANIFEST})
+	file(RELATIVE_PATH ANDROID_MANIFEST
+		${OUTPUT_DIR}/app
+		${ANDROID_MANIFEST})
 	set(MANIFEST_FILE "manifest.srcFile '${ANDROID_MANIFEST}'")
 else()
 	message(FATAL_ERROR "Manifest file does not exists at `${ANDROID_MANIFEST}`")
@@ -89,7 +91,9 @@ foreach(ASSET_DIR ${ASSET_DIRS})
 	endif()
 
 	if(IS_DIRECTORY ${ASSET_DIR})
-		file(RELATIVE_PATH ASSET_DIR ${OUTPUT_DIR}/app ${ASSET_DIR})
+		file(RELATIVE_PATH ASSET_DIR
+			${OUTPUT_DIR}/app
+			${ASSET_DIR})
 		list(APPEND ASSETS_LIST ${ASSET_DIR})
 	else()
 		message(STATUS "Asset dir not exists at `${ASSET_DIR}`")
@@ -111,7 +115,9 @@ foreach(RES_DIR ${RES_DIRS})
 	endif()
 
 	if(IS_DIRECTORY ${RES_DIR})
-		file(RELATIVE_PATH RES_DIR ${OUTPUT_DIR}/app ${RES_DIR})
+		file(RELATIVE_PATH RES_DIR
+			${OUTPUT_DIR}/app
+			${RES_DIR})
 		list(APPEND RES_LIST ${RES_DIR})
 	else()
 		message(STATUS "Resource dir not exists at `${RES_DIR}`")
@@ -133,7 +139,9 @@ foreach(JAVA_DIR ${JAVA_DIRS})
 	endif()
 
 	if(IS_DIRECTORY ${JAVA_DIR})
-		file(RELATIVE_PATH JAVA_DIR ${OUTPUT_DIR}/app ${JAVA_DIR})
+		file(RELATIVE_PATH JAVA_DIR
+			${OUTPUT_DIR}/app
+			${JAVA_DIR})
 		list(APPEND JAVA_LIST ${JAVA_DIR})
 	else()
 		message(STATUS "Java dir not exists at `${JAVA_DIR}`")
@@ -155,7 +163,9 @@ foreach(JNI_LIBS_DIR ${JNI_LIBS_DIRS})
 	endif()
 
 	if(IS_DIRECTORY ${JNI_LIBS_DIR})
-		file(RELATIVE_PATH JNI_LIBS_DIR ${OUTPUT_DIR}/app ${JNI_LIBS_DIR})
+		file(RELATIVE_PATH JNI_LIBS_DIR
+			${OUTPUT_DIR}/app
+			${JNI_LIBS_DIR})
 		list(APPEND JNI_LIBS_DIR_LIST ${JNI_LIBS_DIR})
 	else()
 		message(STATUS "JNI lib dir not exists at `${JNI_LIBS_DIR}`")
@@ -174,7 +184,9 @@ if(NOT IS_ABSOLUTE ${NATIVE_SCRIPT})
 endif()
 
 if(EXISTS ${NATIVE_SCRIPT})
-	file(RELATIVE_PATH NATIVE_SCRIPT_TMP ${OUTPUT_DIR}/app ${NATIVE_SCRIPT})
+	file(RELATIVE_PATH NATIVE_SCRIPT_TMP
+		${OUTPUT_DIR}/app
+		${NATIVE_SCRIPT})
 
 	set(CMAKE_PATH "path '${NATIVE_SCRIPT_TMP}'\n\t\t\tbuildStagingDirectory \'build-native\'")
 endif()

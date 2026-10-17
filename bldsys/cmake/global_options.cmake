@@ -49,7 +49,10 @@ if(APPLE)
 			else()
 				set(CMAKE_FIND_FRAMEWORK NEVER)
 			endif()
-			find_library(Vulkan_MoltenVK_LIBRARY NAMES MoltenVK HINTS "$ENV{VULKAN_SDK}/lib" "$ENV{VULKAN_SDK}/dynamic" "$ENV{VULKAN_SDK}/dylib/macOS")
+			find_library(Vulkan_MoltenVK_LIBRARY NAMES MoltenVK HINTS
+				"$ENV{VULKAN_SDK}/lib"
+				"$ENV{VULKAN_SDK}/dynamic"
+				"$ENV{VULKAN_SDK}/dylib/macOS")
 			set(CMAKE_FIND_FRAMEWORK ${_saved_cmake_find_framework})
 			unset(_saved_cmake_find_framework)
 		endif()
