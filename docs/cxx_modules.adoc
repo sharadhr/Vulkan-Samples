@@ -1,0 +1,73 @@
+////
+- Copyright (c) 2026, The Khronos Group
+-
+- SPDX-License-Identifier: Apache-2.0
+-
+- Licensed under the Apache License, Version 2.0 the "License";
+- you may not use this file except in compliance with the License.
+- You may obtain a copy of the License at
+-
+-     http://www.apache.org/licenses/LICENSE-2.0
+-
+- Unless required by applicable law or agreed to in writing, software
+- distributed under the License is distributed on an "AS IS" BASIS,
+- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- See the License for the specific language governing permissions and
+- limitations under the License.
+-
+////
+= C++20 named modules
+
+Vulkan-Samples builds as C++20 named modules when the toolchain supports `import std` (CMake 4.5, a Ninja generator,
+and a standard library that ships module sources). Otherwise, the same sources build as classic headers.
+The `VKB_BUILD_CXX_MODULES` option is `ON` by default when modules are available, and can be turned `OFF`.
+
+== Toolchain probe results
+
+Minimal CMake 4.5.0-rc1 + Ninja 1.13.2 projects, C++20, Debug and Release, run on Windows 11 (NVIDIA RTX 3080 Laptop GPU).
+
+[options="header",cols="1,2,4"]
+|===
+| Probe | Toolchain | Result
+
+| `import std` + `vulkan` module + volk
+| MSVC 19.51 (VS 2026)
+| Pass, warning-free. Vulkan-Headers v1.4.365 `vulkan.cppm` / `vulkan_video.cppm` built by our own targets.
+  The purview-include pattern (interface unit with a global module fragment, a CMake-generated implementation unit
+  wrapper `module x; #include "x.cpp"`, and plain TUs that `#include <volk.h>` then `import`) works.
+  The dispatcher storage defined inside the `vulkan` module causes no duplicate definitions.
+
+| `import std` + `vulkan` module
+| clang-cl 23.1 + MSVC STL
+| Pass. CMake 4.5 supports `import std` for clang-cl out of the box. Needs
+  `/clang:-Wno-reserved-module-identifier /clang:-Wno-include-angled-in-module-purview`, and Vulkan-Hpp emits a
+  "non-conforming implementation" warning (`__cpp_lib_modules` is not defined), so `/WX` must not reach module targets.
+
+| `vk_mem_alloc` (VulkanMemoryAllocator-Hpp 3.4.0)
+| MSVC 19.51
+| Pass against Vulkan-Headers v1.4.365, built by our own C++20 target (its CMake forces C++23).
+  The VMA implementation lives in the module object exactly once. `vma::functionsFromDispatcher()` works with the
+  default dynamic dispatcher, so `VMA_HPP_ENABLE_VOLK` is not needed.
+
+| `fmt` 12.2 + `spdlog` (native-module fork, `cxx20-module-native`)
+| MSVC 19.51
+| Pass with fmt built as `fmt-module` with `FMT_ATTACH_TO_GLOBAL_MODULE` and `FMT_IMPORT_STD`, and spdlog with
+  `SPDLOG_FMT_EXTERNAL` (compiled, not header-only) linked to `fmt-module`. Bundled fmt, or a module-attached fmt,
+  produce conflicting `fmt::` entities. Recommended: the `vkb.core` interface imports only `std` and `fmt`, exports
+  `vkb::logging::*` templates taking `fmt::format_string`, and only its implementation unit imports `spdlog`.
+
+| `imgui` (`sharadhr/imgui@cxx-modules`, 1.93.0 WIP)
+| MSVC 19.51
+| Pass in Debug and Release (`/W4`), consumed as `#include <imgui_macros.h>` + `import imgui;`, including a second
+  module exporting functions with `ImVec2` / `ImDrawData` in their signatures.
+|===
+
+== Rules
+
+* In every translation unit, all textual `#include` directives come before the first `import`
+  (MSVC rejects `#include <string>` after `import std;`).
+* Purview-style modules (`vulkan`, `vk_mem_alloc`, `imgui`, `spdlog`, the Vulkan-Samples modules) must never be mixed
+  with `#include` of the same library in one program.
+* Use one C++ standard for every target; mixed standards make CMake synthesize duplicate BMIs.
+* Warnings-as-errors flags stay private to first-party targets and never reach module targets or the BMIs CMake
+  synthesizes for imported modules.

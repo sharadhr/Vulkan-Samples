@@ -19,21 +19,14 @@
 
 list(INSERT CMAKE_MODULE_PATH 0 "${CMAKE_SOURCE_DIR}/bldsys/cmake/module")
 
-if(NOT DEFINED CMAKE_C_COMPILER_LAUNCHER AND NOT DEFINED CMAKE_CXX_COMPILER_LAUNCHER)
-    find_program(CCACHE_FOUND ccache)
-    find_program(SCCACHE_FOUND sccache)
-    if (SCCACHE_FOUND)
-        message("setting SCCACHE to ${SCCACHE_FOUND}")
-        set(CMAKE_C_COMPILER_LAUNCHER ${SCCACHE_FOUND})
-        set(CMAKE_CXX_COMPILER_LAUNCHER ${SCCACHE_FOUND})
-    elseif(CCACHE_FOUND)
-        message("setting CCACHE to ${CCACHE_FOUND}")
-        set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_FOUND})
-        set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_FOUND})
-    endif()
-endif()
+# Policies up to CMake 4.5 are used when available; the C++20 named module build needs CMake >= 4.5
+cmake_minimum_required(VERSION 3.28...4.5)
 
-cmake_minimum_required(VERSION 3.28)
+# embed debug information in object files (/Z7): needed by compiler launchers, and avoids fatal error C1041
+# (concurrent PDB writes) when building C++20 named modules with Ninja
+if(NOT DEFINED CMAKE_MSVC_DEBUG_INFORMATION_FORMAT)
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
+endif()
 
 project(vulkan_samples)
 
@@ -116,15 +109,6 @@ add_compile_definitions(VULKAN_HPP_NO_STRUCT_CONSTRUCTORS)
 # globally set -fno-strict-aliasing, needed due to using reinterpret_cast
 if (NOT MSVC)
   add_compile_options(-fno-strict-aliasing)
-endif()
-
-if(MSVC AND (DEFINED CMAKE_C_COMPILER_LAUNCHER))
-    message(DEBUG "Setting MSVC flags to /Z7 for ccache compatibility.  Current flags: ${CMAKE_CXX_FLAGS_DEBUG}")
-    string(REPLACE "/Zi" "/Z7" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
-    string(REPLACE "/Zi" "/Z7" CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG}")
-    string(REPLACE "/Zi" "/Z7" CMAKE_CXX_FLAGS_RELWITHDEBINFO "${CMAKE_CXX_FLAGS_RELWITHDEBINFO}")
-    string(REPLACE "/Zi" "/Z7" CMAKE_C_FLAGS_RELWITHDEBINFO "${CMAKE_C_FLAGS_RELWITHDEBINFO}")
-    message(DEBUG "New flags: ${CMAKE_CXX_FLAGS_DEBUG}")
 endif()
 
 # create output folder

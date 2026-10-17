@@ -150,6 +150,38 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_DISABLE_SOURCE_CHANGES ON)
 set(CMAKE_DISABLE_IN_SOURCE_BUILD ON)
 
+# C++20 named modules, when CMake can build `import std` for this toolchain and generator. CMake 3.30 - 4.4 set the same
+# variables for their experimental `import std`, so module code paths are only enabled (and may assume) CMake >= 4.5.
+# When ON, module targets (e.g. vkb__core_module) are linked instead of their header siblings (e.g. vkb__core).
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.5 AND CMAKE_CXX_STDLIB_MODULES_JSON AND NOT CMAKE_CXX_COMPILER_IMPORT_STD_ERROR_MESSAGE)
+    set(VKB_CXX_MODULES_AVAILABLE ON)
+else()
+    set(VKB_CXX_MODULES_AVAILABLE OFF)
+endif()
+include(CMakeDependentOption)
+cmake_dependent_option(VKB_BUILD_CXX_MODULES "Build and link the C++20 named module targets instead of the header targets." ON
+    "VKB_CXX_MODULES_AVAILABLE" OFF)
+if(VKB_BUILD_CXX_MODULES)
+    message(STATUS "Building with C++20 named modules")
+else()
+    message(STATUS "Building with classic headers")
+endif()
+
+# Compiler launchers: ccache/sccache can't cache C++ named module compilations, so only use them for the classic build
+if(NOT VKB_BUILD_CXX_MODULES AND NOT DEFINED CMAKE_C_COMPILER_LAUNCHER AND NOT DEFINED CMAKE_CXX_COMPILER_LAUNCHER)
+    find_program(CCACHE_FOUND ccache)
+    find_program(SCCACHE_FOUND sccache)
+    if (SCCACHE_FOUND)
+        message("setting SCCACHE to ${SCCACHE_FOUND}")
+        set(CMAKE_C_COMPILER_LAUNCHER ${SCCACHE_FOUND})
+        set(CMAKE_CXX_COMPILER_LAUNCHER ${SCCACHE_FOUND})
+    elseif(CCACHE_FOUND)
+        message("setting CCACHE to ${CCACHE_FOUND}")
+        set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_FOUND})
+        set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_FOUND})
+    endif()
+endif()
+
 set(CMAKE_C_FLAGS_DEBUG   "-DDEBUG=0 ${CMAKE_C_FLAGS_DEBUG}")
 set(CMAKE_CXX_FLAGS_DEBUG "-DDEBUG=0 ${CMAKE_CXX_FLAGS_DEBUG}")
 

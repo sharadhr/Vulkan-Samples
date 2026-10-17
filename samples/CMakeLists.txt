@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 
-cmake_minimum_required(VERSION 3.28)
+cmake_minimum_required(VERSION 3.28...4.5)
 
 # Creates a list of the subdirectories within this folder
 scan_dirs(
