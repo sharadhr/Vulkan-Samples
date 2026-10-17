@@ -32,7 +32,6 @@ else()
 endif()
 
 if(APPLE)
-    cmake_minimum_required(VERSION 3.24)
     option(VKB_ENABLE_PORTABILITY "Enable portability enumeration and subset features in the framework. This is default ON for Apple platforms." ON)
 
 	# the following assumes MoltenVK is used for these cases: a) standalone deployment on macOS (i.e. set USE_MoltenVK=ON), and b) for iOS deployment
@@ -143,6 +142,11 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "lib/${CMAKE_BUILD_TYPE}/${TARGET_ARCH}")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# With CMake 3.28 policies (CMP0155), every C++20 target would be scanned for module dependencies; only targets that
+# provide or import modules enable CXX_SCAN_FOR_MODULES. This also avoids a CMake 4.5 bug with MSVC: C-only static
+# libraries (e.g. glfw) get C++20 from CMAKE_CXX_STANDARD, and their link step then needs a CXXInterfaceObjects.rsp
+# that nothing generates.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_DISABLE_SOURCE_CHANGES ON)
 set(CMAKE_DISABLE_IN_SOURCE_BUILD ON)
 
