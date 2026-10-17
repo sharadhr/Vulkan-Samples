@@ -17,7 +17,7 @@
 
  ]]
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28)
 
 # Snake case to Pascal case helper
 
@@ -89,16 +89,38 @@ configure_file(
 
 set(SRC_FILES
     ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp
-    plugins.h
 )
 
+# plugins.h, and the plugin headers included elsewhere (the framework and some samples), are public
+set(PUBLIC_HEADERS
+    plugins.h
+)
+set(PRIVATE_HEADERS)
+
 foreach(PLUGIN IN LISTS PLUGINS)
-    list(APPEND SRC_FILES "${PLUGIN}/${PLUGIN}.h")
+    if(PLUGIN STREQUAL "force_close" OR PLUGIN STREQUAL "benchmark_mode")
+        list(APPEND PUBLIC_HEADERS "${PLUGIN}/${PLUGIN}.h")
+    else()
+        list(APPEND PRIVATE_HEADERS "${PLUGIN}/${PLUGIN}.h")
+    endif()
     list(APPEND SRC_FILES "${PLUGIN}/${PLUGIN}.cpp")
 endforeach()
 
 add_library(plugins OBJECT ${SRC_FILES})
-target_include_directories(plugins PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_sources(plugins
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${PUBLIC_HEADERS}
+    PRIVATE
+        FILE_SET private_headers
+        TYPE HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${PRIVATE_HEADERS})
 # PRIVATE: plugins are only consumed by the vulkan_samples executable (which links them directly). Nothing else
 # needs plugins' include directories or compile definitions.
 target_link_libraries(plugins PRIVATE apps framework)

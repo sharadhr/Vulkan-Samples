@@ -160,7 +160,7 @@ ____
 
 === Dependencies
 
-* CMake v3.12+
+* CMake v3.28+
 * Python 3
 * Visual Studio 2017 or above
 * <<cmake-options,CMake Options>>
@@ -209,7 +209,7 @@ build\windows\app\bin\Release\AMD64\vulkan_samples.exe sample <sample_name>
 
 === Dependencies
 
-* CMake v3.12+
+* CMake v3.28+
 * C{pp}20 Compiler
 * <<cmake-options,CMake Options>>
 * <<3d-models,3D models>>
@@ -262,7 +262,7 @@ cmake --build build/linux --config Release --target vulkan_samples -j$(nproc)
 
 === Dependencies
 
-* CMake v3.12+ (Apple Silicon requires at least 3.19.2)
+* CMake v3.28+
 * Xcode v12 for Apple Silicon
 * Command Line Tools (CLT) for Xcode `xcode-select --install`
 * https://sdk.lunarg.com/sdk/download/latest/mac/vulkan_sdk.dmg[Vulkan SDK] - Download and Install the Vulkan SDK with default options
@@ -306,7 +306,7 @@ cmake --build build/mac --config Release --target vulkan_samples -j$(sysctl -n h
 == iOS
 === Dependencies
 
-* CMake v3.28+ (Apple xcframeworks require at least 3.28)
+* CMake v3.28+
 * Xcode v12 for Apple Silicon
 * Command Line Tools (CLT) for Xcode `xcode-select --install`
 * https://sdk.lunarg.com/sdk/download/latest/mac/vulkan_sdk.dmg[Vulkan SDK] - Download and Install the Vulkan SDK making sure "Development libraries for iOS" is selected
@@ -362,7 +362,7 @@ For all dependencies set the following environment variables:
 
 * JDK 8+ `JAVA_HOME=<SYSTEM_DIR>/java`
 * Android SDK `ANDROID_HOME=<WORK_DIR>/android-sdk`
-* CMake v3.16+
+* CMake v3.28+
 * Android NDK r23+ `ANDROID_NDK_HOME=<WORK_DIR>/android-ndk`
 * <<cmake-options,CMake Options>>
 * <<3d-models,3D models>>
@@ -404,12 +404,12 @@ You will need to install them if they have not been installed:
 
 * Find the configured versions in `build/android_gradle/app/build.gradle`, or its template file https://github.com/KhronosGroup/Vulkan-Samples/blob/main/bldsys/cmake/template/gradle/app.build.gradle.in[`bldsys/cmake/template/gradle/app.build.gradle.in`]
 * https://d.android.com/studio/projects/install-ndk[Install them with Android Studio] or https://d.android.com/studio/projects/configure-agp-ndk?language=agp4-1#command-line[sdkmanager command line tool].
-For example, to install AGP port CMake 3.22.1 and NDK version 25.1.8937393 on Linux, do the following:
+For example, to install AGP port CMake 3.31.6 and NDK version 25.1.8937393 on Linux, do the following:
 +
 ----
  yes | ${your-sdk}/cmdline-tools/latest/bin/sdkmanager --licenses
  ${your-sdk}/cmdline-tools/latest/bin/sdkmanager --install "ndk;25.1.8937393" --channel=3
- ${your-sdk}/cmdline-tools/latest/bin/sdkmanager --install "cmake;3.22.1" --channel=3
+ ${your-sdk}/cmdline-tools/latest/bin/sdkmanager --install "cmake;3.31.6" --channel=3
 ----
 
 ==== Build the project

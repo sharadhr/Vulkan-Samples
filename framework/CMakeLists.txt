@@ -16,7 +16,7 @@
 # limitations under the License.
 #
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28)
 
 project(framework LANGUAGES C CXX)
 
@@ -398,9 +398,47 @@ if(WIN32)
     add_definitions(-DNOMINMAX)
 endif()
 
+# Headers go into file sets: public headers are included by the framework's consumers (directly, or through other
+# public headers), private headers only by the framework itself
+set(FRAMEWORK_HEADERS ${PROJECT_FILES})
+list(FILTER FRAMEWORK_HEADERS INCLUDE REGEX "\\.(h|hpp|inl)$")
+list(FILTER PROJECT_FILES EXCLUDE REGEX "\\.(h|hpp|inl)$")
+
+set(FRAMEWORK_PUBLIC_HEADERS ${FRAMEWORK_HEADERS})
+list(REMOVE_ITEM FRAMEWORK_PUBLIC_HEADERS
+    common/hpp_strings.h
+    core/hpp_query_pool.h
+    platform/android/android_window.h
+    platform/glfw_window.h
+    platform/headless_window.h
+    platform/unix/direct_window.h
+    rendering/postprocessing_computepass.h
+    scene_graph/components/image/astc.h
+    scene_graph/components/image/ktx.h
+    scene_graph/components/image/stb.h
+    scene_graph/scripts/free_camera.h
+    scene_graph/scripts/node_animation.h)
+set(FRAMEWORK_PRIVATE_HEADERS ${FRAMEWORK_HEADERS})
+list(REMOVE_ITEM FRAMEWORK_PRIVATE_HEADERS ${FRAMEWORK_PUBLIC_HEADERS})
+
 #NB: switch this to shared library and things stop working. (there is likely two copies of volk somewhere.
 add_library(${PROJECT_NAME} STATIC ${PROJECT_FILES})
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+target_sources(${PROJECT_NAME}
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${FRAMEWORK_PUBLIC_HEADERS}
+    PRIVATE
+        FILE_SET private_headers
+        TYPE HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${FRAMEWORK_PRIVATE_HEADERS})
 
 # compiler flags based on compiler type
 if(NOT MSVC)
@@ -455,7 +493,6 @@ endif()
 
 # NB: the framework must not depend on the app (apps/plugins), which depends on it and on every sample. Do not add
 # include directories or libraries from app/ here; they would leak into every sample's compile command.
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # platform.cpp only needs the header-only plugin tag lookup (force_close.h); PRIVATE so it does not leak to consumers.
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/app/plugins)
 

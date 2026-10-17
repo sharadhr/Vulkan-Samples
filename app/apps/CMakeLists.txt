@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28)
 project(apps)
 
 # Generate apps.cpp
@@ -55,18 +55,22 @@ configure_file(apps.cpp.in apps.cpp)
 # Create apps library
 
 set(SRC
-    apps.h
     ${CMAKE_CURRENT_BINARY_DIR}/apps.cpp
 )
 
 add_library(${PROJECT_NAME} STATIC ${SRC})
+target_sources(${PROJECT_NAME} PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${CMAKE_CURRENT_SOURCE_DIR}
+    FILES
+        apps.h)
 
 target_link_libraries(${PROJECT_NAME} PUBLIC framework)
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
 if(VKB_USE_PCH)
     target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
 endif()
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # apps.cpp includes "<category>/<sample>/<sample>.h"
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/samples)
 
