@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include <mutex>
+
 #include "core/hpp_descriptor_set.h"
 #include "core/hpp_framebuffer.h"
 #include "core/hpp_pipeline.h"

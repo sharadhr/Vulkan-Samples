@@ -17,6 +17,8 @@
 
 #include "filesystem/filesystem.hpp"
 
+#include <cassert>
+
 #include "core/platform/context.hpp"
 #include "core/util/error.hpp"
 
