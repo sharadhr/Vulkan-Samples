@@ -17,8 +17,6 @@
 
 #include "pipeline_cache.h"
 
-#include <imgui_internal.h>
-
 #include "core/device.h"
 #include "core/util/logging.hpp"
 #include "filesystem/legacy.h"

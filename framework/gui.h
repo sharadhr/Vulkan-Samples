@@ -31,7 +31,6 @@
 #include "stats/stats.h"
 #include <glm/glm.hpp>
 #include <imgui.h>
-#include <imgui_internal.h>
 #include <numeric>
 
 #if defined(PLATFORM__MACOS)
@@ -392,14 +391,6 @@ inline Gui<bindingType>::Gui(
 
 	// Enable keyboard navigation
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-	io.KeyMap[ImGuiKey_Space]      = static_cast<int>(KeyCode::Space);
-	io.KeyMap[ImGuiKey_Enter]      = static_cast<int>(KeyCode::Enter);
-	io.KeyMap[ImGuiKey_LeftArrow]  = static_cast<int>(KeyCode::Left);
-	io.KeyMap[ImGuiKey_RightArrow] = static_cast<int>(KeyCode::Right);
-	io.KeyMap[ImGuiKey_UpArrow]    = static_cast<int>(KeyCode::Up);
-	io.KeyMap[ImGuiKey_DownArrow]  = static_cast<int>(KeyCode::Down);
-	io.KeyMap[ImGuiKey_Tab]        = static_cast<int>(KeyCode::Tab);
-	io.KeyMap[ImGuiKey_Escape]     = static_cast<int>(KeyCode::Backspace);
 
 	// Default font
 	fonts.emplace_back(default_font, font_size * dpi_factor);
@@ -890,13 +881,29 @@ inline bool Gui<bindingType>::input_event(const InputEvent &input_event)
 	{
 		const auto &key_event = static_cast<const KeyInputEvent &>(input_event);
 
-		if (key_event.get_action() == KeyAction::Down)
+		ImGuiKey key = ImGuiKey_None;
+		switch (key_event.get_code())
 		{
-			io.KeysDown[static_cast<int>(key_event.get_code())] = true;
+			case KeyCode::Space: key = ImGuiKey_Space; break;
+			case KeyCode::Enter: key = ImGuiKey_Enter; break;
+			case KeyCode::Left: key = ImGuiKey_LeftArrow; break;
+			case KeyCode::Right: key = ImGuiKey_RightArrow; break;
+			case KeyCode::Up: key = ImGuiKey_UpArrow; break;
+			case KeyCode::Down: key = ImGuiKey_DownArrow; break;
+			case KeyCode::Tab: key = ImGuiKey_Tab; break;
+			case KeyCode::Backspace: key = ImGuiKey_Escape; break;
+			default: break;
 		}
-		else if (key_event.get_action() == KeyAction::Up)
+		if (key != ImGuiKey_None)
 		{
-			io.KeysDown[static_cast<int>(key_event.get_code())] = false;
+			if (key_event.get_action() == KeyAction::Down)
+			{
+				io.AddKeyEvent(key, true);
+			}
+			else if (key_event.get_action() == KeyAction::Up)
+			{
+				io.AddKeyEvent(key, false);
+			}
 		}
 	}
 	else if (input_event.get_source() == EventSource::Mouse)
@@ -1259,7 +1266,7 @@ inline void Gui<bindingType>::show_options_window(std::function<void()> body, co
 	const ImVec2 pos = ImVec2(0.0f, ImGui::GetIO().DisplaySize.y - window_height);
 	ImGui::SetNextWindowPos(pos, ImGuiCond_Always);
 	const ImGuiWindowFlags flags = ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
-	                               ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_AlwaysUseWindowPadding | ImGuiWindowFlags_NoSavedSettings |
+	                               ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings |
 	                               ImGuiWindowFlags_NoFocusOnAppearing;
 	bool is_open = true;
 	ImGui::Begin("Options", &is_open, flags);
@@ -1321,7 +1328,7 @@ inline void Gui<bindingType>::show_stats(const vkb::stats::Stats<bindingType> &s
 			auto graph_value = avg * graph_data.scale_factor;
 			graph_label << fmt::vformat(graph_data.name + ": " + graph_data.format, fmt::make_format_args(graph_value));
 			ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
-			ImGui::PlotLines("", &graph_elements[0], static_cast<int>(graph_elements.size()), 0, graph_label.str().c_str(), graph_min, graph_max, graph_size);
+			ImGui::PlotLines(("##" + graph_data.name).c_str(), &graph_elements[0], static_cast<int>(graph_elements.size()), 0, graph_label.str().c_str(), graph_min, graph_max, graph_size);
 			ImGui::PopItemFlag();
 		}
 		else
