@@ -30,6 +30,12 @@ endif()
 
 project(vulkan_samples)
 
+# CMake's synthesized stdlib module targets (@cmake_cxx_std) fall back to CMAKE_MSVC_DEBUG_INFORMATION_FORMAT_DEFAULT,
+# which Windows-MSVC.cmake resets to ProgramDatabase (/Zi) inside project(). Keep it aligned with CMAKE_MSVC_DEBUG_INFORMATION_FORMAT.
+if(MSVC AND DEFINED CMAKE_MSVC_DEBUG_INFORMATION_FORMAT)
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT_DEFAULT "${CMAKE_MSVC_DEBUG_INFORMATION_FORMAT}")
+endif()
+
 if(VKB_GENERATE_ANTORA_SITE)
     add_subdirectory(antora)
 else ()
