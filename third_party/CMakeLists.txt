@@ -420,6 +420,8 @@ if(NOT ANDROID AND NOT IOS)
 endif()
 
 # fmt
+# fmt's own FMT_MODULE only detects single-config Ninja and Visual Studio, so define fmt-module ourselves below
+set(FMT_MODULE OFF)
 add_subdirectory(fmt)
 set_property(TARGET fmt PROPERTY FOLDER "ThirdParty")
 
