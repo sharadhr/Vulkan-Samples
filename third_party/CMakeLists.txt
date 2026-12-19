@@ -472,3 +472,155 @@ if(NOT IOS)
     set_target_properties(flatc PROPERTIES FOLDER "ThirdParty")
 endif()
 
+if(VKB_BUILD_CXX_MODULES)
+    # fmt-module (GMF-attached so classic #include <fmt/...> can coexist)
+    add_library(fmt-module STATIC)
+    target_sources(fmt-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}/fmt/src
+            FILES
+                ${CMAKE_CURRENT_SOURCE_DIR}/fmt/src/fmt.cc)
+    target_include_directories(fmt-module SYSTEM PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/fmt/include)
+    target_compile_definitions(fmt-module PRIVATE
+        FMT_IMPORT_STD
+        FMT_ATTACH_TO_GLOBAL_MODULE
+        $<$<BOOL:${MSVC}>:_CRT_SECURE_NO_WARNINGS>)
+    target_compile_options(fmt-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_CLANG_CL_OPTIONS})
+    set_target_properties(fmt-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # Header-only spdlog backed by fmt-module (avoids linking classic fmt alongside fmt-module)
+    find_package(Threads REQUIRED)
+    add_library(spdlog-fmt-module INTERFACE)
+    target_include_directories(spdlog-fmt-module SYSTEM INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/spdlog/include)
+    target_compile_definitions(spdlog-fmt-module INTERFACE
+        SPDLOG_FMT_EXTERNAL)
+    target_link_libraries(spdlog-fmt-module INTERFACE
+        fmt-module
+        Threads::Threads)
+
+    # glm-module (built directly; upstream CMake passes /Za)
+    add_library(glm-module STATIC)
+    target_sources(glm-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${GLM_DIR}
+            FILES
+                ${GLM_DIR}/glm/glm.cppm)
+    target_compile_definitions(glm-module PUBLIC
+        GLM_FORCE_SWIZZLE
+        GLM_FORCE_RADIANS
+        GLM_FORCE_CTOR_INIT
+        GLM_FORCE_DEPTH_ZERO_TO_ONE
+        GLM_ENABLE_EXPERIMENTAL
+        GLM_GTC_INLINE_NAMESPACE
+        GLM_EXT_INLINE_NAMESPACE
+        GLM_GTX_INLINE_NAMESPACE)
+    target_compile_options(glm-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_CLANG_CL_OPTIONS})
+    set_target_properties(glm-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # vulkan-module (from Vulkan-Headers 1.4.370.0)
+    add_library(vulkan-module STATIC)
+    target_sources(vulkan-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${VULKAN_INCLUDE_DIR}
+            FILES
+                ${VULKAN_INCLUDE_DIR}/vulkan/vulkan.cppm
+                ${VULKAN_INCLUDE_DIR}/vulkan/vulkan_video.cppm)
+    target_link_libraries(vulkan-module PUBLIC
+        vulkan)
+    target_compile_options(vulkan-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_CLANG_CL_OPTIONS})
+    set_target_properties(vulkan-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # vk_mem_alloc-module (VulkanMemoryAllocator-Hpp 3.5.0+1, C++20 target)
+    add_library(vk_mem_alloc-module STATIC)
+    target_sources(vk_mem_alloc-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${VMA_HPP_DIR}
+            FILES
+                ${VMA_HPP_DIR}/vk_mem_alloc.cppm)
+    target_link_libraries(vk_mem_alloc-module PUBLIC
+        vulkan-module
+        vma)
+    target_compile_options(vk_mem_alloc-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_CLANG_CL_OPTIONS})
+    set_target_properties(vk_mem_alloc-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # imgui-module (sharadhr/imgui@cxx-modules)
+    add_library(imgui-module STATIC)
+    target_sources(imgui-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${IMGUI_DIR}
+            FILES
+                ${IMGUI_DIR}/imgui.cppm
+        PUBLIC
+            FILE_SET HEADERS
+            BASE_DIRS
+                ${IMGUI_DIR}
+            FILES
+                ${IMGUI_DIR}/imconfig.h
+                ${IMGUI_DIR}/imgui_macros.h)
+    target_compile_options(imgui-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_CLANG_CL_OPTIONS})
+    set_target_properties(imgui-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # Bucket target to verify all third-party modules before Phase 2/3 cutovers
+    add_custom_target(vkb__third_party_modules)
+    add_dependencies(vkb__third_party_modules
+        fmt-module
+        glm-module
+        vulkan-module
+        vk_mem_alloc-module
+        imgui-module)
+    set_target_properties(vkb__third_party_modules PROPERTIES
+        FOLDER "CMake/CustomTargets")
+endif()
+
