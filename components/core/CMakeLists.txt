@@ -30,8 +30,10 @@ vkb__register_component(
         src/logging.cpp
         src/profiling.cpp
     LINK_LIBS
-        spdlog::spdlog
+        fmt::fmt
 )
+
+target_link_libraries(vkb__core PRIVATE spdlog::spdlog)
 
 if (VKB_PROFILING)
     target_link_libraries(vkb__core PUBLIC TracyClient)

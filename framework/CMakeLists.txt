@@ -508,8 +508,7 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
     tinygltf
     glm
     vma
-    spirv-cross-glsl
-    spdlog)
+    spirv-cross-glsl)
 
 if(${NEED_LINK_ATOMIC})
     target_link_libraries(${PROJECT_NAME} PUBLIC atomic)

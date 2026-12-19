@@ -20,10 +20,9 @@
 #include "file_logger.h"
 
 #include "apps.h"
+#include "core/util/logging.hpp"
 
 #include <fmt/format.h>
-#include <spdlog/sinks/basic_file_sink.h>
-#include <spdlog/spdlog.h>
 
 namespace plugins
 {
@@ -45,7 +44,7 @@ bool FileLogger::handle_option(std::deque<std::string> &arguments)
 		}
 		std::string log_file = arguments[1];
 
-		spdlog::default_logger()->sinks().push_back(std::make_shared<spdlog::sinks::basic_file_sink_mt>(log_file, true));
+		vkb::logging::add_file_sink(log_file, true);
 
 		arguments.pop_front();
 		arguments.pop_front();

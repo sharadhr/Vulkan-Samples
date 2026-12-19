@@ -17,21 +17,86 @@
 
 #pragma once
 
-#include <spdlog/fmt/fmt.h>
-#include <spdlog/spdlog.h>
+#include <fmt/format.h>
+
+#include <string>
+#include <string_view>
+#include <utility>
 
 #define LOGGER_FORMAT "[%^%l%$] %v"
 #define PROJECT_NAME "VulkanSamples"
 
-#define LOGI(...) spdlog::info(__VA_ARGS__);
-#define LOGW(...) spdlog::warn(__VA_ARGS__);
-#define LOGE(...) spdlog::error("{}", fmt::format(__VA_ARGS__));
-#define LOGD(...) spdlog::debug(__VA_ARGS__);
+#define LOGI(...) vkb::logging::info(__VA_ARGS__);
+#define LOGW(...) vkb::logging::warn(__VA_ARGS__);
+#define LOGE(...) vkb::logging::error(__VA_ARGS__);
+#define LOGD(...) vkb::logging::debug(__VA_ARGS__);
 
 namespace vkb
 {
 namespace logging
 {
+enum class Level
+{
+	Trace,
+	Debug,
+	Info,
+	Warn,
+	Error,
+};
+
 void init();
+void init_default(Level level, std::string_view pattern = LOGGER_FORMAT);
+void add_file_sink(const std::string &filename, bool truncate = true);
+void shutdown();
+
+void log(Level level, std::string_view message);
+
+inline void info(std::string_view message)
+{
+	log(Level::Info, message);
 }
+
+inline void warn(std::string_view message)
+{
+	log(Level::Warn, message);
+}
+
+inline void error(std::string_view message)
+{
+	log(Level::Error, message);
+}
+
+inline void debug(std::string_view message)
+{
+	log(Level::Debug, message);
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) > 0)
+inline void info(fmt::format_string<Args...> fmt_str, Args &&...args)
+{
+	log(Level::Info, fmt::format(fmt_str, std::forward<Args>(args)...));
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) > 0)
+inline void warn(fmt::format_string<Args...> fmt_str, Args &&...args)
+{
+	log(Level::Warn, fmt::format(fmt_str, std::forward<Args>(args)...));
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) > 0)
+inline void error(fmt::format_string<Args...> fmt_str, Args &&...args)
+{
+	log(Level::Error, fmt::format(fmt_str, std::forward<Args>(args)...));
+}
+
+template <typename... Args>
+    requires(sizeof...(Args) > 0)
+inline void debug(fmt::format_string<Args...> fmt_str, Args &&...args)
+{
+	log(Level::Debug, fmt::format(fmt_str, std::forward<Args>(args)...));
+}
+}        // namespace logging
 }        // namespace vkb

@@ -17,6 +17,8 @@
 
 #include "filesystem/legacy.h"
 
+#include <cassert>
+
 #include "core/util/error.hpp"
 
 VKBP_DISABLE_WARNINGS()

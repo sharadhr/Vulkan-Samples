@@ -26,8 +26,6 @@
 #include <fmt/format.h>
 #include <imgui.h>
 #include <jni.h>
-#include <spdlog/sinks/android_sink.h>
-#include <spdlog/sinks/basic_file_sink.h>
 
 #include "common/strings.h"
 #include "core/util/logging.hpp"
@@ -441,10 +439,9 @@ android_app *AndroidPlatform::get_android_app()
 	return app;
 }
 
-std::vector<spdlog::sink_ptr> AndroidPlatform::get_platform_sinks()
+void AndroidPlatform::configure_logging()
 {
-	std::vector<spdlog::sink_ptr> sinks;
-	sinks.push_back(std::make_shared<spdlog::sinks::android_sink_mt>(PROJECT_NAME));
+	Platform::configure_logging();
 
 	char        timestamp[80];
 	std::time_t time = std::time(0);
@@ -452,8 +449,6 @@ std::vector<spdlog::sink_ptr> AndroidPlatform::get_platform_sinks()
 	std::strftime(timestamp, 80, "%G-%m-%d_%H-%M-%S_log.txt", &now);
 	log_output = vkb::fs::path::get(vkb::fs::path::Logs) + std::string(timestamp);
 
-	sinks.push_back(std::make_shared<spdlog::sinks::basic_file_sink_mt>(log_output, true));
-
-	return sinks;
+	vkb::logging::add_file_sink(log_output, true);
 }
 }        // namespace vkb

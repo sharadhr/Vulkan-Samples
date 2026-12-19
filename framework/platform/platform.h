@@ -144,7 +144,7 @@ class Platform
 
 	std::unique_ptr<Application> active_app{nullptr};
 
-	virtual std::vector<spdlog::sink_ptr> get_platform_sinks();
+	virtual void configure_logging();
 
 	/**
 	 * @brief Handles the creation of the window

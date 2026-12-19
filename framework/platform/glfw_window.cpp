@@ -23,7 +23,6 @@
 #include <GLFW/glfw3.h>
 #include <GLFW/glfw3native.h>
 #include <fmt/format.h>
-#include <spdlog/sinks/stdout_color_sinks.h>
 
 #include "core/util/logging.hpp"
 #include "platform/platform.h"
