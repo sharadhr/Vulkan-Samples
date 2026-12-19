@@ -210,12 +210,13 @@ target_sources(ktx PUBLIC
     BASE_DIRS
         ${KTX_DIR}/include
     FILES
+        ${KTX_DIR}/include/KHR/khr_df.h
         ${KTX_DIR}/include/ktx.h
         ${KTX_DIR}/include/ktxvulkan.h)
 set_target_properties(ktx PROPERTIES SYSTEM ON)
 # libktx's internal directories are nested, so they can't be file set base directories
 list(REMOVE_ITEM KTX_INCLUDE_DIRS ${KTX_DIR}/include)
-target_include_directories(ktx SYSTEM PUBLIC
+target_include_directories(ktx SYSTEM PRIVATE
     ${KTX_INCLUDE_DIRS})
 
 target_link_libraries(ktx PUBLIC vulkan)
