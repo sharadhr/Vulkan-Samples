@@ -738,7 +738,7 @@ void ComputeShadersWithTensors::draw_gui()
 	};
 	auto draw_arrow_centered = [&](float x, float y, float half_length, const char *label) {
 		draw_list->AddLine(ImVec2(x - half_length, y), ImVec2(x + half_length - 30.0f, y), IM_COL32_WHITE, 5.0f);
-		ImGui::RenderArrowPointingAt(draw_list, ImVec2(x + half_length, y), ImVec2(30.0f, 10.0f), ImGuiDir_Right, IM_COL32_WHITE);
+		render_arrow_pointing_at(draw_list, ImVec2(x + half_length, y), ImVec2(30.0f, 10.0f), ImGuiDir_Right, IM_COL32_WHITE);
 		draw_text_centered(x, y + 20, label);
 	};
 

@@ -9,7 +9,8 @@
 	url = https://github.com/nothings/stb
 [submodule "third_party/imgui"]
 	path = third_party/imgui
-	url = https://github.com/ocornut/imgui
+	url = https://github.com/sharadhr/imgui.git
+	branch = cxx-modules
 [submodule "third_party/tinygltf"]
 	path = third_party/tinygltf
 	url = https://github.com/syoyo/tinygltf

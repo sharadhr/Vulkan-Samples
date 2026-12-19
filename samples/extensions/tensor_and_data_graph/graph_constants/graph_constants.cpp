@@ -548,8 +548,8 @@ void GraphConstants::draw_gui()
 
 	// Draw arrow between input and output.
 	draw_list->AddLine(ImVec2(cx - 60, cy), ImVec2(cx + 30, cy), IM_COL32_WHITE, 5.0f);
-	ImGui::RenderArrowPointingAt(draw_list, ImVec2(cx + 60.0f, cy),
-	                             ImVec2(30.0f, 10.0f), ImGuiDir_Right, IM_COL32_WHITE);
+	render_arrow_pointing_at(draw_list, ImVec2(cx + 60.0f, cy),
+	                         ImVec2(30.0f, 10.0f), ImGuiDir_Right, IM_COL32_WHITE);
 	ImVec2 text_size = ImGui::CalcTextSize("Conv2d");
 	draw_list->AddText(ImVec2(cx - text_size.x / 2, cy + 20), IM_COL32_WHITE, "Conv2d");
 
@@ -584,8 +584,8 @@ void GraphConstants::draw_gui()
 
 	// Draw line and arrow
 	draw_list->AddLine(ImVec2(cx, cy - 110), ImVec2(cx, cy - 80), IM_COL32_WHITE, 5.0f);
-	ImGui::RenderArrowPointingAt(draw_list, ImVec2(cx, cy - 50),
-	                             ImVec2(10.0f, 30.0f), ImGuiDir_Down, IM_COL32_WHITE);
+	render_arrow_pointing_at(draw_list, ImVec2(cx, cy - 50),
+	                         ImVec2(10.0f, 30.0f), ImGuiDir_Down, IM_COL32_WHITE);
 
 	// Draw table for Bias
 	ImVec2 bias_size = ImGui::CalcTextSize("Biases");
@@ -601,8 +601,8 @@ void GraphConstants::draw_gui()
 
 	// Draw line and arrow
 	draw_list->AddLine(ImVec2(cx, cy + 140), ImVec2(cx, cy + 110), IM_COL32_WHITE, 5.0f);
-	ImGui::RenderArrowPointingAt(draw_list, ImVec2(cx, cy + 80),
-	                             ImVec2(10.0f, 30.0f), ImGuiDir_Up, IM_COL32_WHITE);
+	render_arrow_pointing_at(draw_list, ImVec2(cx, cy + 80),
+	                         ImVec2(10.0f, 30.0f), ImGuiDir_Up, IM_COL32_WHITE);
 }
 
 std::unique_ptr<GraphConstants> create_graph_constants()

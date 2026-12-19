@@ -397,8 +397,8 @@ void SimpleTensorAndDataGraph::draw_gui()
 	draw_list->AddText(ImVec2(cx + 100, cy + 100), IM_COL32_WHITE, "Output tensor");
 
 	draw_list->AddLine(ImVec2(cx - 25, cy), ImVec2(cx - 5, cy), IM_COL32_WHITE, 5.0f);
-	ImGui::RenderArrowPointingAt(draw_list, ImVec2(cx + 25.0f, cy),
-	                             ImVec2(30.0f, 10.0f), ImGuiDir_Right, IM_COL32_WHITE);
+	render_arrow_pointing_at(draw_list, ImVec2(cx + 25.0f, cy),
+	                         ImVec2(30.0f, 10.0f), ImGuiDir_Right, IM_COL32_WHITE);
 	ImVec2 text_size = ImGui::CalcTextSize("Pooling");
 	draw_list->AddText(ImVec2(cx - text_size.x / 2, cy + 20), IM_COL32_WHITE, "Pooling");
 }

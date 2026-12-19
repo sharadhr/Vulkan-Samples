@@ -266,13 +266,14 @@ target_sources(imgui
         FILES
             ${IMGUI_DIR}/imconfig.h
             ${IMGUI_DIR}/imgui.h
-            ${IMGUI_DIR}/imgui_internal.h
+            ${IMGUI_DIR}/imgui_macros.h
     PRIVATE
         FILE_SET private_headers
         TYPE HEADERS
         BASE_DIRS
             ${IMGUI_DIR}
         FILES
+            ${IMGUI_DIR}/imgui_internal.h
             ${IMGUI_DIR}/imstb_rectpack.h
             ${IMGUI_DIR}/imstb_textedit.h
             ${IMGUI_DIR}/imstb_truetype.h)
