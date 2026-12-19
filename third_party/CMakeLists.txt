@@ -108,12 +108,16 @@ endif()
 # vma
 add_library(vma INTERFACE)
 set(VMA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vma/include)
+set(VMA_HPP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vma-hpp/include)
 target_sources(vma INTERFACE
     FILE_SET HEADERS
     BASE_DIRS
         ${VMA_DIR}
+        ${VMA_HPP_DIR}
     FILES
-        ${VMA_DIR}/vk_mem_alloc.h)
+        ${VMA_DIR}/vk_mem_alloc.h
+        ${VMA_HPP_DIR}/vk_mem_alloc.hpp
+        ${VMA_HPP_DIR}/vk_mem_alloc_raii.hpp)
 set_target_properties(vma PROPERTIES SYSTEM ON)
 target_link_libraries(vma INTERFACE vulkan)
 
