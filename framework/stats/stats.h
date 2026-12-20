@@ -19,9 +19,11 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <future>
 
 #include "core/util/profiling.hpp"
+#endif
 #include "stats/frame_time_stats_provider.h"
 #include "stats/stats_common.h"
 #include "stats/stats_provider.h"
@@ -139,6 +141,9 @@ class Stats
 	/// Updates circular buffers for CPU and GPU counters
 	void push_sample(const vkb::StatsProvider::Counters &sample);
 
+	static void        add_smoothed_value(std::vector<float> &values, float value, float alpha);
+	static char const *to_string(StatIndex index);
+
   private:
 	float                                            alpha_smoothing = 0.2f;                          // Alpha smoothing for running average
 	size_t                                           buffer_size;                                     // Size of the circular buffers
@@ -162,9 +167,8 @@ class Stats
 using StatsC   = Stats<vkb::BindingType::C>;
 using StatsCpp = Stats<vkb::BindingType::Cpp>;
 
-inline namespace detail
-{
-inline void add_smoothed_value(std::vector<float> &values, float value, float alpha)
+template <vkb::BindingType bindingType>
+inline void Stats<bindingType>::add_smoothed_value(std::vector<float> &values, float value, float alpha)
 {
 	assert(values.size() >= 2 && "Buffers size should be greater than 2");
 
@@ -179,7 +183,8 @@ inline void add_smoothed_value(std::vector<float> &values, float value, float al
 }
 
 // For now names are taken from the stats_provider.cpp file
-inline char const *to_string(StatIndex index)
+template <vkb::BindingType bindingType>
+inline char const *Stats<bindingType>::to_string(StatIndex index)
 {
 	switch (index)
 	{
@@ -247,7 +252,6 @@ inline char const *to_string(StatIndex index)
 			return nullptr;
 	}
 }
-}        // namespace detail
 
 // Member function definitions
 

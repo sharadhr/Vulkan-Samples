@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include <common/strings.h>
+#include "common/strings.h"
 
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "stats_provider.h"
+#endif
 
 namespace vkb
 {

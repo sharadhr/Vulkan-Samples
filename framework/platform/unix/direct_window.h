@@ -17,9 +17,11 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <termios.h>
 #include <unistd.h>
 #include <vector>
+#endif
 
 #include "common/vk_common.h"
 #include "platform/platform.h"

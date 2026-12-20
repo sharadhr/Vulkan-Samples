@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "resource_cache.h"
 
 #include "common/resource_caching.h"
 #include "core/device.h"
+#endif
 
 namespace vkb
 {
@@ -185,7 +187,7 @@ void ResourceCache::update_descriptor_sets(const std::vector<core::ImageView> &o
 
 		// Generate new key
 		size_t new_key = 0U;
-		hash_param(new_key, descriptor_set.get_layout(), descriptor_set.get_buffer_infos(), descriptor_set.get_image_infos());
+		vkb::detail::hash_param(new_key, descriptor_set.get_layout(), descriptor_set.get_buffer_infos(), descriptor_set.get_image_infos());
 
 		// Add (key, resource) to the cache
 		state.descriptor_sets.emplace(new_key, std::move(descriptor_set));

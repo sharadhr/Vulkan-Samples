@@ -18,11 +18,13 @@
  */
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <cassert>
 #include <deque>
 #include <string>
 #include <typeindex>
 #include <vector>
+#endif
 
 #include "common/tags.h"
 #include "gui.h"

@@ -25,10 +25,13 @@
 #include "core/hpp_sampler.h"
 #include "debug_info.h"
 #include "drawer.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "filesystem/legacy.h"
+#endif
 #include "platform/input_events.h"
 #include "platform/window.h"
 #include "stats/stats.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <glm/glm.hpp>
 #include <imgui.h>
 #include <numeric>
@@ -36,22 +39,10 @@
 #if defined(PLATFORM__MACOS)
 #	include <TargetConditionals.h>
 #endif
+#endif
 
 namespace vkb
 {
-
-namespace detail
-{
-inline void reset_graph_max_value(StatGraphData &graph_data)
-{
-	// If it does not have a fixed max
-	if (!graph_data.has_fixed_max)
-	{
-		// Reset it
-		graph_data.max_value = 0.0f;
-	}
-}
-}        // namespace detail
 
 /**
  * @brief Helper structure for fonts loaded from TTF
@@ -145,6 +136,16 @@ class Gui
 		void reset_max_values();
 
 	  private:
+		static void reset_graph_max_value(StatGraphData &graph_data)
+		{
+			// If it does not have a fixed max
+			if (!graph_data.has_fixed_max)
+			{
+				// Reset it
+				graph_data.max_value = 0.0f;
+			}
+		}
+
 		std::map<StatIndex, StatGraphData> graph_map;
 		float                              graph_height = 50.0f;
 		float                              top_padding  = 1.1f;
@@ -1558,7 +1559,7 @@ inline void Gui<bindingType>::StatsView::reset_max_value(const StatIndex index)
 	auto pr = graph_map.find(index);
 	if (pr != graph_map.end())
 	{
-		detail::reset_graph_max_value(pr->second);
+		reset_graph_max_value(pr->second);
 	}
 }
 
@@ -1566,7 +1567,7 @@ template <vkb::BindingType bindingType>
 inline void Gui<bindingType>::StatsView::reset_max_values()
 {
 	// For every entry in the map
-	std::ranges::for_each(graph_map, [](auto &pr) { detail::reset_graph_max_value(pr.second); });
+	std::ranges::for_each(graph_map, [](auto &pr) { reset_graph_max_value(pr.second); });
 }
 
 }        // namespace vkb

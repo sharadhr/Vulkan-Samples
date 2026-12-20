@@ -16,8 +16,10 @@
  */
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <algorithm>
 #include <vector>
+#endif
 
 /**
  * @brief Used to represent a tag
@@ -74,12 +76,5 @@ class Tag
 	}
 
   private:
-	static std::vector<TagID> tags;
+	inline static std::vector<TagID> tags;
 };
-
-#ifndef DOXYGEN_SKIP
-
-template <typename... TAGS>
-std::vector<TagID> Tag<TAGS...>::tags;
-
-#endif

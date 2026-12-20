@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "aabb.h"
 
 #include "core/util/logging.hpp"
+#endif
 
 namespace vkb
 {

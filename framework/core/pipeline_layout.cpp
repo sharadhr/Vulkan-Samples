@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "pipeline_layout.h"
 
 #include "descriptor_set_layout.h"
@@ -22,6 +23,7 @@
 #include "pipeline.h"
 #include "resource_cache.h"
 #include "shader_module.h"
+#endif
 
 namespace vkb
 {

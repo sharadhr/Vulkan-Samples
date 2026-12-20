@@ -15,11 +15,13 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/image/astc.h"
 
 #include <filesystem>
 #include <mutex>
 
+#include "core/util/hash.hpp"
 #include "core/util/profiling.hpp"
 
 #include "common/glm_common.h"
@@ -30,6 +32,7 @@
 #include <astcenc.h>
 
 #include <filesystem/filesystem.hpp>
+#endif
 
 #define MAGIC_FILE_CONSTANT 0x5CA1AB13
 #define ASTC_CACHE_DIRECTORY "cache/astc_to_bin"
@@ -215,7 +218,7 @@ Astc::Astc(const Image &image) :
 	auto fs = vkb::filesystem::get();
 
 	size_t key = ASTC_CACHE_SEED;
-	glm::detail::hash_combine(key, image.get_data_hash());
+	vkb::hash_combine(key, image.get_data_hash());
 
 	constexpr bool       use_cache                                 = true;
 	constexpr uint32_t   bytes_per_pixel                           = 4;

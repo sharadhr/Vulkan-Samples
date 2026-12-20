@@ -18,7 +18,9 @@
  */
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <fmt/format.h>
+#endif
 
 #include "common/tags.h"
 #include "platform/platform.h"

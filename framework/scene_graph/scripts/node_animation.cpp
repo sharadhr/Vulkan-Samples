@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "node_animation.h"
 
 #include "common/glm_common.h"
@@ -24,6 +25,7 @@
 #include "scene_graph/components/perspective_camera.h"
 #include "scene_graph/components/transform.h"
 #include "scene_graph/node.h"
+#endif
 
 namespace vkb
 {

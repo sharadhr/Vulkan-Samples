@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "unix_d2d_platform.h"
 
 #include "platform/headless_window.h"
 #include "platform/unix/direct_window.h"
+#endif
 
 namespace vkb
 {

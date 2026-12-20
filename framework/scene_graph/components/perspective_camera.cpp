@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "perspective_camera.h"
 
 #include <glm/gtc/matrix_transform.hpp>
+#endif
 
 namespace vkb
 {

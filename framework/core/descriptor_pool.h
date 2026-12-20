@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <unordered_map>
+#endif
 
 #include "common/helpers.h"
 #include "common/vk_common.h"

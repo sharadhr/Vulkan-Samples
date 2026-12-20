@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "android_platform.h"
 
 #include <chrono>
@@ -31,6 +32,7 @@
 #include "core/util/logging.hpp"
 #include "platform/android/android_window.h"
 #include "platform/input_events.h"
+#endif
 
 namespace vkb
 {

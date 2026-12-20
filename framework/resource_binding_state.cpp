@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "resource_binding_state.h"
+#endif
 
 namespace vkb
 {

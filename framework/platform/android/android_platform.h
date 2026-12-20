@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <game-activity/native_app_glue/android_native_app_glue.h>
+#endif
 
 #include "platform/platform.h"
 

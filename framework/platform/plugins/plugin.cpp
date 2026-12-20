@@ -15,8 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#ifndef VKB_MODULE_PURVIEW
 #include "plugin.h"
 #include "platform/platform.h"
+#endif
 
 namespace vkb
 {

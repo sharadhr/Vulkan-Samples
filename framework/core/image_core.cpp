@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "image.h"
 
 #include "device.h"
 #include "image_view.h"
+#endif
 
 namespace vkb
 {

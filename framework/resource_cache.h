@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <mutex>
 #include <string>
 #include <unordered_map>
 #include <vector>
+#endif
 
 #include "common/helpers.h"
 #include "core/descriptor_pool.h"

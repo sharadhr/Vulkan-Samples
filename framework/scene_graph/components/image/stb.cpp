@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/image/stb.h"
 
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
+#endif
 
 namespace vkb
 {

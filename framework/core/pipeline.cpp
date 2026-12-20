@@ -15,12 +15,14 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "pipeline.h"
 
 #include "debug.h"
 #include "device.h"
 #include "pipeline_layout.h"
 #include "shader_module.h"
+#endif
 
 namespace vkb
 {

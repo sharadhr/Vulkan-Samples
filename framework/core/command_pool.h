@@ -20,7 +20,9 @@
 
 #include "core/command_pool_base.h"
 #include "core/device.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
@@ -38,23 +40,6 @@ template <vkb::BindingType bindingType>
 class CommandBuffer;
 using CommandBufferC   = CommandBuffer<vkb::BindingType::C>;
 using CommandBufferCpp = CommandBuffer<vkb::BindingType::Cpp>;
-
-inline namespace detail
-{
-// type trait to get the default value for request_command_buffer
-template <typename T>
-struct DefaultCommandBufferLevelValue;
-template <>
-struct DefaultCommandBufferLevelValue<vk::CommandBufferLevel>
-{
-	static constexpr vk::CommandBufferLevel value = vk::CommandBufferLevel::ePrimary;
-};
-template <>
-struct DefaultCommandBufferLevelValue<VkCommandBufferLevel>
-{
-	static constexpr VkCommandBufferLevel value = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
-};
-}        // namespace detail
 
 template <vkb::BindingType bindingType>
 class CommandPool : private vkb::core::CommandPoolBase
@@ -83,9 +68,21 @@ class CommandPool : private vkb::core::CommandPoolBase
 	vkb::rendering::RenderFrame<bindingType>              *get_render_frame();
 	vkb::CommandBufferResetMode                            get_reset_mode() const;
 	size_t                                                 get_thread_index() const;
-	std::shared_ptr<vkb::core::CommandBuffer<bindingType>> request_command_buffer(
-	    CommandBufferLevelType level = DefaultCommandBufferLevelValue<CommandBufferLevelType>::value);
-	void reset_pool();
+	std::shared_ptr<vkb::core::CommandBuffer<bindingType>> request_command_buffer(CommandBufferLevelType level = default_command_buffer_level());
+	void                                                   reset_pool();
+
+  private:
+	static constexpr CommandBufferLevelType default_command_buffer_level()
+	{
+		if constexpr (bindingType == vkb::BindingType::Cpp)
+		{
+			return vk::CommandBufferLevel::ePrimary;
+		}
+		else
+		{
+			return VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+		}
+	}
 };
 
 using CommandPoolC   = CommandPool<vkb::BindingType::C>;

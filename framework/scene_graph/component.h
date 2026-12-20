@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <string>
 #include <typeindex>
 #include <vector>
+#endif
 
 namespace vkb
 {

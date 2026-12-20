@@ -16,6 +16,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "vk_common.h"
 #include "common/helpers.h"
 #include "common/macros.h"
@@ -24,6 +25,7 @@
 #include <fmt/format.h>
 
 #include "filesystem/legacy.h"
+#endif
 
 std::ostream &operator<<(std::ostream &os, const VkResult result)
 {

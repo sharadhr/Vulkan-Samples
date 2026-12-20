@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "render_pass.h"
 
 #include <numeric>
@@ -22,6 +23,7 @@
 
 #include "device.h"
 #include "rendering/render_target.h"
+#endif
 
 namespace vkb
 {

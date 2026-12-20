@@ -19,7 +19,9 @@
 
 #include "common/glm_common.h"
 #include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <cassert>
+#endif
 
 namespace vkb
 {

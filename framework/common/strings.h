@@ -17,6 +17,7 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <map>
 #include <sstream>
 #include <string>
@@ -24,6 +25,7 @@
 #include <vector>
 
 #include <volk.h>
+#endif
 
 namespace vkb
 {

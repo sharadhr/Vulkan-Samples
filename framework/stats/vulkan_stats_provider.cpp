@@ -15,12 +15,14 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "stats/vulkan_stats_provider.h"
 #include "core/command_buffer.h"
 #include "core/device.h"
 #include "rendering/render_context.h"
 
 #include <regex>
+#endif
 
 namespace vkb
 {

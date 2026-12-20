@@ -24,6 +24,7 @@
 #include "stats_provider.h"
 
 VKBP_DISABLE_WARNINGS()
+#ifndef VKB_MODULE_PURVIEW
 #include <device/product_id.hpp>
 #include <hwcpipe/counter_database.hpp>
 #include <hwcpipe/gpu.hpp>
@@ -32,6 +33,7 @@ VKBP_DISABLE_WARNINGS()
 #include <iomanip>
 
 #include <unistd.h>
+#endif
 VKBP_ENABLE_WARNINGS()
 
 namespace vkb

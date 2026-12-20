@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "debug_info.h"
+#endif
 
 namespace vkb
 {

@@ -20,7 +20,9 @@
 #include "common/vk_common.h"
 #include "platform/window.h"
 
+#ifndef VKB_MODULE_PURVIEW
 struct GLFWwindow;
+#endif
 
 namespace vkb
 {

@@ -17,8 +17,10 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <cstddef>
 #include <cstdint>
+#endif
 
 namespace vkb
 {

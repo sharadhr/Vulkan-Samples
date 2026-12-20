@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <mutex>
+#endif
 
 #include "core/hpp_descriptor_set.h"
 #include "core/hpp_framebuffer.h"
@@ -26,7 +28,9 @@
 #include "core/hpp_render_pass.h"
 #include "hpp_resource_record.h"
 #include "hpp_resource_replay.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

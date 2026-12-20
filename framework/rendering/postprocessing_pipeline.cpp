@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "postprocessing_pipeline.h"
 
 #include "common/utils.h"
+#endif
 
 namespace vkb
 {

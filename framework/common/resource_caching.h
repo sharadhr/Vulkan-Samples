@@ -29,7 +29,9 @@
 #include "resource_record.h"
 
 #include "common/helpers.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan_hash.hpp>
+#endif
 
 namespace std
 {
@@ -570,7 +572,7 @@ struct hash<vkb::rendering::PipelineStateC>
 
 namespace vkb
 {
-inline namespace detail
+namespace detail
 {
 template <typename T>
 inline void hash_param(size_t &seed, const T &value)
@@ -751,10 +753,10 @@ T &request_resource(vkb::core::DeviceC                 &device,
                     std::unordered_map<std::size_t, T> &resources,
                     A &...args)
 {
-	RecordHelper<T, A...> record_helper;
+	detail::RecordHelper<T, A...> record_helper;
 
 	std::size_t hash{0U};
-	hash_param(hash, args...);
+	detail::hash_param(hash, args...);
 
 	auto res_it = resources.find(hash);
 

@@ -17,9 +17,9 @@
 
 #pragma once
 
-#include <gltf_loader.h>
+#include "gltf_loader.h"
 
-#include <scene_graph/components/hpp_sub_mesh.h>
+#include "scene_graph/components/hpp_sub_mesh.h"
 
 namespace vkb
 {

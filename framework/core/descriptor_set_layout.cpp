@@ -15,11 +15,13 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "descriptor_set_layout.h"
 
 #include "device.h"
 #include "physical_device.h"
 #include "shader_module.h"
+#endif
 
 namespace vkb
 {

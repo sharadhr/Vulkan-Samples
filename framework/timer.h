@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <chrono>
+#endif
 
 namespace vkb
 {

@@ -518,3 +518,73 @@ endif()
 if(VKB_DO_CLANG_TIDY)
     set_target_properties(framework PROPERTIES CXX_CLANG_TIDY "${VKB_DO_CLANG_TIDY}")
 endif()
+
+if(VKB_BUILD_CXX_MODULES)
+    add_library(framework_module STATIC
+        vkb.framework.common.cpp
+        vkb.framework.core.cpp
+        vkb.framework.core_hpp.cpp
+        vkb.framework.rendering.cpp
+        vkb.framework.scene_graph.cpp
+        vkb.framework.image_loaders.cpp
+        vkb.framework.third_party_impl.cpp
+        vkb.framework.platform.cpp
+        vkb.framework.app.cpp)
+    target_sources(framework_module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                vkb.framework.cppm
+        PUBLIC
+            FILE_SET HEADERS
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                common/vkb_macros.h
+        PRIVATE
+            FILE_SET module_purview_headers
+            TYPE HEADERS
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                ${FRAMEWORK_HEADERS})
+    target_compile_definitions(framework_module PUBLIC
+        VKB_USE_CXX_MODULES
+        $<TARGET_PROPERTY:framework,INTERFACE_COMPILE_DEFINITIONS>)
+    target_compile_options(framework_module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+            $<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-fexceptions>
+        PRIVATE
+            $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>)
+    set_source_files_properties(vkb.framework.app.cpp PROPERTIES
+        COMPILE_OPTIONS "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/bigobj>")
+    target_link_libraries(framework_module PUBLIC
+        vkb__core_module
+        vkb__filesystem_module
+        volk
+        ktx
+        stb
+        ${ASTC_TARGET}
+        imgui-module
+        tinygltf
+        glm-module
+        vulkan-module
+        vk_mem_alloc-module
+        spirv-cross-glsl
+        $<$<BOOL:${NEED_LINK_ATOMIC}>:atomic>
+        $<$<PLATFORM_ID:Android>:hwcpipe>
+        $<$<PLATFORM_ID:Android>:log>
+        $<$<PLATFORM_ID:Android>:android>
+        $<$<PLATFORM_ID:Android>:game-activity::game-activity_static>)
+    target_link_libraries(framework_module PRIVATE
+        $<$<BOOL:${DIRECT_TO_DISPLAY}>:dl>
+        $<$<AND:$<NOT:$<PLATFORM_ID:Android,iOS>>,$<NOT:$<BOOL:${DIRECT_TO_DISPLAY}>>>:glfw>)
+    target_compile_features(framework_module PUBLIC cxx_std_20)
+    set_target_properties(framework_module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        POSITION_INDEPENDENT_CODE ON
+        FOLDER "Framework/Modules")
+endif()

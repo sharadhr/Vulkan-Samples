@@ -17,14 +17,18 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <string>
 #include <typeinfo>
 #include <vector>
+#endif
 
 #include "common/glm_common.h"
 #include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <glm/gtx/quaternion.hpp>
+#endif
 
 #include "scene_graph/component.h"
 

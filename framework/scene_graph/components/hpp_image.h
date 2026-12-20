@@ -20,7 +20,9 @@
 #include "common/vk_common.h"
 #include "core/hpp_image.h"
 #include "scene_graph/component.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

@@ -16,7 +16,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "allocated.h"
+#endif
 
 namespace vkb
 {

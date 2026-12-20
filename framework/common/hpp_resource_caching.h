@@ -23,7 +23,9 @@
 #include "core/hpp_render_pass.h"
 #include "hpp_resource_record.h"
 #include "resource_caching.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan_hash.hpp>
+#endif
 
 namespace std
 {
@@ -214,7 +216,7 @@ namespace common
  * @brief facade helper functions and structs around the functions and structs in common/resource_caching, providing a vulkan.hpp-based interface
  */
 
-inline namespace detail
+namespace detail
 {
 template <class T, class... A>
 struct HPPRecordHelper
@@ -292,10 +294,10 @@ T &request_resource(vkb::core::DeviceCpp          &device,
                     std::unordered_map<size_t, T> &resources,
                     A &...args)
 {
-	HPPRecordHelper<T, A...> record_helper;
+	detail::HPPRecordHelper<T, A...> record_helper;
 
 	size_t hash{0U};
-	hash_param(hash, args...);
+	vkb::detail::hash_param(hash, args...);
 
 	auto res_it = resources.find(hash);
 

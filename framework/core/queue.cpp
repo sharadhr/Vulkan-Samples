@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "queue.h"
 
 #include "command_buffer.h"
 #include "device.h"
+#endif
 
 namespace vkb
 {

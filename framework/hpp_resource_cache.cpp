@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "hpp_resource_cache.h"
 #include "common/hpp_resource_caching.h"
 #include "core/device.h"
@@ -22,6 +23,7 @@
 #include "core/hpp_image_view.h"
 #include "core/hpp_pipeline.h"
 #include "core/hpp_pipeline_layout.h"
+#endif
 
 namespace vkb
 {

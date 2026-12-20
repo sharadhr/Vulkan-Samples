@@ -18,8 +18,10 @@
 #pragma once
 
 #include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

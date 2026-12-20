@@ -26,8 +26,10 @@
 #include "hpp_queue.h"
 #include "hpp_resource_cache.h"
 #include "queue.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <utility>
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
