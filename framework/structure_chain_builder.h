@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "common/vk_common.h"
 #include <any>
 #include <vulkan/vulkan.hpp>
 

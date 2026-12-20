@@ -40,7 +40,7 @@
 namespace vkb
 {
 
-namespace
+namespace detail
 {
 inline void reset_graph_max_value(StatGraphData &graph_data)
 {
@@ -51,7 +51,7 @@ inline void reset_graph_max_value(StatGraphData &graph_data)
 		graph_data.max_value = 0.0f;
 	}
 }
-}        // namespace
+}        // namespace detail
 
 /**
  * @brief Helper structure for fonts loaded from TTF
@@ -1558,7 +1558,7 @@ inline void Gui<bindingType>::StatsView::reset_max_value(const StatIndex index)
 	auto pr = graph_map.find(index);
 	if (pr != graph_map.end())
 	{
-		reset_graph_max_value(pr->second);
+		detail::reset_graph_max_value(pr->second);
 	}
 }
 
@@ -1566,7 +1566,7 @@ template <vkb::BindingType bindingType>
 inline void Gui<bindingType>::StatsView::reset_max_values()
 {
 	// For every entry in the map
-	std::ranges::for_each(graph_map, [](auto &pr) { reset_graph_max_value(pr.second); });
+	std::ranges::for_each(graph_map, [](auto &pr) { detail::reset_graph_max_value(pr.second); });
 }
 
 }        // namespace vkb

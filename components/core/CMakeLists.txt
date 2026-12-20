@@ -79,6 +79,7 @@ target_compile_definitions(vkb__core PUBLIC
     $<$<PLATFORM_ID:Android>:PLATFORM__ANDROID>
     $<$<PLATFORM_ID:Windows>:VK_USE_PLATFORM_WIN32_KHR>
     $<$<PLATFORM_ID:Windows>:PLATFORM__WINDOWS>
+    $<$<PLATFORM_ID:Windows>:NOMINMAX>
     $<$<PLATFORM_ID:Darwin,iOS>:VK_USE_PLATFORM_METAL_EXT>
     $<$<PLATFORM_ID:Darwin,iOS>:PLATFORM__MACOS>
     $<$<PLATFORM_ID:Linux>:PLATFORM__LINUX>

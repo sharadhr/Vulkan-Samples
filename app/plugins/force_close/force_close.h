@@ -45,5 +45,10 @@ class ForceClose : public ForceCloseTags
 	virtual ~ForceClose() = default;
 
 	bool handle_option(std::deque<std::string> &arguments) override;
+
+	bool should_force_close() const override
+	{
+		return true;
+	}
 };
 }        // namespace plugins

@@ -63,7 +63,9 @@ target_sources(vulkan INTERFACE
         ${VULKAN_INCLUDE_DIR}/vulkan/vulkan.h)
 set_target_properties(vulkan PROPERTIES SYSTEM ON)
 
-target_compile_definitions(vulkan INTERFACE VK_NO_PROTOTYPES)
+target_compile_definitions(vulkan INTERFACE
+    VK_NO_PROTOTYPES
+    $<$<PLATFORM_ID:Android>:VULKAN_HPP_TYPESAFE_CONVERSION=1>)
 
 if(VKB_ENABLE_PORTABILITY)
     # When portability is enabled, must enable Vulkan beta extensions for access to VK_KHR_portability_subset
