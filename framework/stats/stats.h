@@ -433,11 +433,11 @@ inline void Stats<bindingType>::profile_counters() const
 
 	static std::vector<std::string> labels;
 
-	auto        &device    = render_context.get_device();
-	VmaAllocator allocator = allocated::get_memory_allocator();
+	auto          &device    = render_context.get_device();
+	vma::Allocator allocator = allocated::get_memory_allocator();
 
-	VmaBudget heap_budgets[VK_MAX_MEMORY_HEAPS];
-	vmaGetHeapBudgets(allocator, heap_budgets);
+	vma::Budget heap_budgets[VK_MAX_MEMORY_HEAPS];
+	allocator.getHeapBudgets(heap_budgets);
 
 	// We know that we will only ever have one device in the system, so we can cache the labels
 	if (labels.size() == 0)

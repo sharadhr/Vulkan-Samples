@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include <vk_mem_alloc.hpp>
 #include <vulkan/vulkan.hpp>
 
 #include <platform/application.h>
@@ -76,8 +77,8 @@ class HPPHelloTriangle : public vkb::Application
 	vk::RenderPass                       create_render_pass();
 	vk::ShaderModule                     create_shader_module(std::string const &path);
 	vk::SwapchainKHR                     create_swapchain(vk::Extent2D const &swapchain_extent, vk::SurfaceFormatKHR surface_format, vk::SwapchainKHR old_swapchain);
-	std::pair<vk::Buffer, VmaAllocation> create_vertex_buffer();
-	VmaAllocator                         create_vma_allocator();
+	std::pair<vk::Buffer, vma::Allocation> create_vertex_buffer();
+	vma::Allocator                         create_vma_allocator();
 	void                                 init_framebuffers();
 	void                                 init_swapchain();
 	void                                 render_triangle(uint32_t swapchain_index);
@@ -100,8 +101,8 @@ class HPPHelloTriangle : public vkb::Application
 	std::vector<vk::Semaphore> recycled_semaphores;                              // A set of semaphores that can be reused.
 	std::vector<FrameData>     per_frame_data;                                   // A set of per-frame data.
 	vk::Buffer                 vertex_buffer;                                    // The Vulkan buffer object that holds the vertex data for the triangle.
-	VmaAllocation              vertex_buffer_allocation = VK_NULL_HANDLE;        // Vulkan Memory Allocator (VMA) allocation info for the vertex buffer.
-	VmaAllocator               vma_allocator;                                    // The VMA allocator for memory management.
+	vma::Allocation            vertex_buffer_allocation{};        // Vulkan Memory Allocator (VMA) allocation info for the vertex buffer.
+	vma::Allocator             vma_allocator{};                   // The VMA allocator for memory management.
 
 #if defined(VKB_DEBUG) || defined(VKB_VALIDATION_LAYERS)
 	vk::DebugUtilsMessengerCreateInfoEXT debug_utils_create_info;

@@ -301,7 +301,7 @@ TensorBuilder::TensorBuilder(std::vector<int64_t> in_dimensions) :
 	description.pDimensions        = dimensions.data();        // Note we point to the dimensions array stored in this object, not the one passed in (which is already empty!)
 	get_create_info().pDescription = &description;
 
-	alloc_create_info.usage = VMA_MEMORY_USAGE_UNKNOWN;        // The default value set by the base class of 'VMA_MEMORY_USAGE_AUTO' won't work for tensors
+	alloc_create_info.usage = vma::MemoryUsage::eUnknown;        // The default value set by the base class of 'VMA_MEMORY_USAGE_AUTO' won't work for tensors
 
 	description.tiling = VK_TENSOR_TILING_LINEAR_ARM;
 	description.usage  = VK_TENSOR_USAGE_SHADER_BIT_ARM;
@@ -355,7 +355,7 @@ Tensor::Tensor(vkb::core::DeviceC &device, TensorBuilder const &builder) :
 	    device.get_handle(),
 	    vkb::allocated::get_memory_allocator(),
 	    &descriptor.get_create_info(),
-	    &builder.get_allocation_create_info(),
+	    builder.get_allocation_create_info(),
 	    &tensor,
 	    &allocation,
 	    &allocation_info));
@@ -371,7 +371,7 @@ Tensor::Tensor(vkb::core::DeviceC &device, TensorBuilder const &builder) :
 
 Tensor::~Tensor()
 {
-	if (get_handle() != VK_NULL_HANDLE && get_allocation() != VK_NULL_HANDLE)
+	if (get_handle() != VK_NULL_HANDLE && get_allocation())
 	{
 		unmap();
 		vmaDestroyTensor(get_device().get_handle(), vkb::allocated::get_memory_allocator(), get_handle(), get_allocation());

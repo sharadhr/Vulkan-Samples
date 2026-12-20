@@ -26,8 +26,10 @@
 #include "scene_graph/components/sub_mesh.h"
 #include "scene_graph/components/texture.h"
 
-#define VMA_IMPLEMENTATION
-#include <vk_mem_alloc.h>
+#ifndef VKB_USE_CXX_MODULES
+#	define VMA_IMPLEMENTATION
+#	include <vk_mem_alloc.h>
+#endif
 
 bool ApiVulkanSample::prepare(const vkb::ApplicationOptions &options)
 {
