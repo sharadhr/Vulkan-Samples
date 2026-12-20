@@ -155,6 +155,14 @@ class Plugin
 	 */
 	virtual void on_update_ui_overlay(vkb::Drawer &drawer) = 0;
 
+	/**
+	 * @brief Return true if the platform should exit without pausing on error
+	 */
+	virtual bool should_force_close() const
+	{
+		return false;
+	}
+
 	const std::string &get_name() const;
 	const std::string &get_description() const;
 

@@ -91,14 +91,14 @@ set(SRC_FILES
     ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp
 )
 
-# plugins.h, and the plugin headers included elsewhere (the framework and some samples), are public
+# plugins.h, and the plugin headers included by samples, are public
 set(PUBLIC_HEADERS
     plugins.h
 )
 set(PRIVATE_HEADERS)
 
 foreach(PLUGIN IN LISTS PLUGINS)
-    if(PLUGIN STREQUAL "force_close" OR PLUGIN STREQUAL "benchmark_mode")
+    if(PLUGIN STREQUAL "benchmark_mode")
         list(APPEND PUBLIC_HEADERS "${PLUGIN}/${PLUGIN}.h")
     else()
         list(APPEND PRIVATE_HEADERS "${PLUGIN}/${PLUGIN}.h")
@@ -106,7 +106,8 @@ foreach(PLUGIN IN LISTS PLUGINS)
     list(APPEND SRC_FILES "${PLUGIN}/${PLUGIN}.cpp")
 endforeach()
 
-add_library(plugins OBJECT ${SRC_FILES})
+add_library(plugins STATIC ${SRC_FILES})
+set_target_properties(plugins PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_sources(plugins
     PUBLIC
         FILE_SET HEADERS

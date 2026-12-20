@@ -37,5 +37,3 @@ vkb__register_component(
         android
         game-activity::game-activity_static
 )
-
-add_definitions(-DVULKAN_HPP_TYPESAFE_CONVERSION=1)

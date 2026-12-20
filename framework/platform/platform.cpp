@@ -27,7 +27,6 @@
 #include <fmt/format.h>
 
 #include "core/util/logging.hpp"
-#include "force_close/force_close.h"
 #include "platform/plugins/plugin.h"
 #include "vulkan_sample.h"
 
@@ -349,8 +348,11 @@ void Platform::terminate(ExitCode code)
 	on_platform_close();
 
 #ifdef PLATFORM__WINDOWS
-	// Halt on all unsuccessful exit codes unless ForceClose is in use
-	if (code != ExitCode::Success && !using_plugin<::plugins::ForceClose>())
+	// Halt on all unsuccessful exit codes unless a plugin requests force-close
+	bool force_close = std::any_of(active_plugins.begin(), active_plugins.end(), [](const Plugin *plugin) {
+		return plugin->should_force_close();
+	});
+	if (code != ExitCode::Success && !force_close)
 	{
 		std::cout << "Press return to continue";
 		std::cin.get();

@@ -22,6 +22,7 @@ project(framework LANGUAGES C CXX)
 
 set(FRAMEWORK_FILES
     # Header Files
+    apps.h
     gui.h
     drawer.h
     spirv_reflection.h
@@ -361,11 +362,6 @@ set(PROJECT_FILES
     ${SCENE_GRAPH_SCRIPTS_FILES}
     ${STATS_FILES})
 
-# No need for explicit casts from vk::HandleType to VkHandleType on ANDROID
-if(ANDROID)
-    add_definitions(-DVULKAN_HPP_TYPESAFE_CONVERSION=1)
-endif()
-
 # Add files based on platform
 if(ANDROID)
     list(APPEND PROJECT_FILES ${ANDROID_FILES})
@@ -390,11 +386,6 @@ else()
             endif()
         endif ()
     endif()
-endif()
-
-# mask out the min/max macros from minwindef.h
-if(WIN32)
-    add_definitions(-DNOMINMAX)
 endif()
 
 # Headers go into file sets: public headers are included by the framework's consumers (directly, or through other
@@ -439,62 +430,40 @@ target_sources(${PROJECT_NAME}
         FILES
             ${FRAMEWORK_PRIVATE_HEADERS})
 
-# compiler flags based on compiler type
-if(NOT MSVC)
-    target_compile_options(${PROJECT_NAME} PUBLIC -fexceptions)
+target_compile_options(${PROJECT_NAME}
+    PUBLIC
+        $<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-fexceptions>
+        $<$<CXX_COMPILER_ID:MSVC>:/MP>
+    PRIVATE
+        $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:Clang,GNU>>:-Werror>
+        $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/W3>
+        $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/WX>)
+
+if(VKB_VALIDATION_LAYERS_GPU_ASSISTED AND APPLE)
+    message(WARNING "GPU assisted validation layers are not currently available on macOS.")
 endif()
 
-# clang-cl doesn't support /MP, and warns about it
-if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-    target_compile_options(${PROJECT_NAME} PUBLIC /MP)
-endif()
-
-if(${VKB_VALIDATION_LAYERS})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-endif()
-
-# GPU assisted validation layers are not available on macOS.
-if(${VKB_VALIDATION_LAYERS_GPU_ASSISTED})
-    if (APPLE)
-        message(WARNING "GPU assisted validation layers are not currently available on macOS.")
-    else()
-        target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-        target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS_GPU_ASSISTED)
-    endif()
-endif()
-
-if(${VKB_VALIDATION_LAYERS_BEST_PRACTICES})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS_BEST_PRACTICES)
-endif()
-
-if(${VKB_VALIDATION_LAYERS_SYNCHRONIZATION})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS_SYNCHRONIZATION)
-endif()
-
-if(${VKB_VULKAN_DEBUG})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VULKAN_DEBUG)
-endif()
-
-if(${VKB_ENABLE_PORTABILITY})
+if(VKB_ENABLE_PORTABILITY)
     message(STATUS "Vulkan Portability Enumeration and Portability Subset extensions are enabled")
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_ENABLE_PORTABILITY)
 endif()
 
-if(${VKB_WARNINGS_AS_ERRORS})
+if(VKB_WARNINGS_AS_ERRORS)
     message(STATUS "Warnings as Errors Enabled")
-    if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-        target_compile_options(${PROJECT_NAME} PRIVATE -Werror)
-    elseif ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-        target_compile_options(${PROJECT_NAME} PRIVATE /W3 /WX)
-    endif()
 endif()
 
 # NB: the framework must not depend on the app (apps/plugins), which depends on it and on every sample. Do not add
 # include directories or libraries from app/ here; they would leak into every sample's compile command.
 # platform.cpp only needs the header-only plugin tag lookup (force_close.h); PRIVATE so it does not leak to consumers.
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/app/plugins)
+
+target_compile_definitions(${PROJECT_NAME} PUBLIC
+    $<$<OR:$<BOOL:${VKB_VALIDATION_LAYERS}>,$<AND:$<BOOL:${VKB_VALIDATION_LAYERS_GPU_ASSISTED}>,$<NOT:$<PLATFORM_ID:Darwin,iOS>>>,$<BOOL:${VKB_VALIDATION_LAYERS_BEST_PRACTICES}>,$<BOOL:${VKB_VALIDATION_LAYERS_SYNCHRONIZATION}>>:VKB_VALIDATION_LAYERS>
+    $<$<AND:$<BOOL:${VKB_VALIDATION_LAYERS_GPU_ASSISTED}>,$<NOT:$<PLATFORM_ID:Darwin,iOS>>>:VKB_VALIDATION_LAYERS_GPU_ASSISTED>
+    $<$<BOOL:${VKB_VALIDATION_LAYERS_BEST_PRACTICES}>:VKB_VALIDATION_LAYERS_BEST_PRACTICES>
+    $<$<BOOL:${VKB_VALIDATION_LAYERS_SYNCHRONIZATION}>:VKB_VALIDATION_LAYERS_SYNCHRONIZATION>
+    $<$<BOOL:${VKB_VULKAN_DEBUG}>:VKB_VULKAN_DEBUG>
+    $<$<BOOL:${VKB_ENABLE_PORTABILITY}>:VKB_ENABLE_PORTABILITY>
+    VKB_PROFILING=$<IF:$<BOOL:${VKB_PROFILING}>,1,0>)
 
 # Link third party libraries
 target_link_libraries(${PROJECT_NAME} PUBLIC
@@ -547,12 +516,4 @@ endif()
 
 if(VKB_DO_CLANG_TIDY)
     set_target_properties(framework PROPERTIES CXX_CLANG_TIDY "${VKB_DO_CLANG_TIDY}")
-endif()
-
-if (VKB_PROFILING)
-    ## Enable profling
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_PROFILING=1)
-else()
-    ## Disable profiling
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_PROFILING=0)
 endif()

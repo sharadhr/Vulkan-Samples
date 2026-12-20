@@ -25,6 +25,8 @@ add_sample_with_tags(
     AUTHOR "Sascha Willems"
     NAME "Compute N-Body simulation"
     DESCRIPTION "Multi-pass compute dispatch N-Body particle simulation"
+    LIBS
+        plugins
     SHADER_FILES_GLSL
         "compute_nbody/glsl/particle.vert"
         "compute_nbody/glsl/particle.frag"
