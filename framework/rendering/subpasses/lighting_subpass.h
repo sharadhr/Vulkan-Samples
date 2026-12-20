@@ -22,9 +22,6 @@
 #include "rendering/subpass.h"
 #include "scene_graph/scene.h"
 
-// This value is per type of light that we feed into the shader
-#define MAX_DEFERRED_LIGHT_COUNT 48
-
 namespace vkb
 {
 namespace core

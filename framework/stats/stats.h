@@ -162,9 +162,9 @@ class Stats
 using StatsC   = Stats<vkb::BindingType::C>;
 using StatsCpp = Stats<vkb::BindingType::Cpp>;
 
-namespace
+inline namespace detail
 {
-static inline void add_smoothed_value(std::vector<float> &values, float value, float alpha)
+inline void add_smoothed_value(std::vector<float> &values, float value, float alpha)
 {
 	assert(values.size() >= 2 && "Buffers size should be greater than 2");
 
@@ -179,7 +179,7 @@ static inline void add_smoothed_value(std::vector<float> &values, float value, f
 }
 
 // For now names are taken from the stats_provider.cpp file
-static inline char const *to_string(StatIndex index)
+inline char const *to_string(StatIndex index)
 {
 	switch (index)
 	{
@@ -247,7 +247,7 @@ static inline char const *to_string(StatIndex index)
 			return nullptr;
 	}
 }
-}        // namespace
+}        // namespace detail
 
 // Member function definitions
 

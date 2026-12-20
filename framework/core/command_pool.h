@@ -39,7 +39,7 @@ class CommandBuffer;
 using CommandBufferC   = CommandBuffer<vkb::BindingType::C>;
 using CommandBufferCpp = CommandBuffer<vkb::BindingType::Cpp>;
 
-namespace
+inline namespace detail
 {
 // type trait to get the default value for request_command_buffer
 template <typename T>
@@ -54,7 +54,7 @@ struct DefaultCommandBufferLevelValue<VkCommandBufferLevel>
 {
 	static constexpr VkCommandBufferLevel value = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
 };
-}        // namespace
+}        // namespace detail
 
 template <vkb::BindingType bindingType>
 class CommandPool : private vkb::core::CommandPoolBase

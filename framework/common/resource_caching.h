@@ -570,7 +570,7 @@ struct hash<vkb::rendering::PipelineStateC>
 
 namespace vkb
 {
-namespace
+inline namespace detail
 {
 template <typename T>
 inline void hash_param(size_t &seed, const T &value)
@@ -743,7 +743,7 @@ struct RecordHelper<GraphicsPipeline, A...>
 		recorder.set_graphics_pipeline(index, graphics_pipeline);
 	}
 };
-}        // namespace
+}        // namespace detail
 
 template <class T, class... A>
 T &request_resource(vkb::core::DeviceC                 &device,

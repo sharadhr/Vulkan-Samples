@@ -65,7 +65,7 @@ class SPIRVReflection
 using SPIRVReflectionC   = SPIRVReflection<vkb::BindingType::C>;
 using SPIRVReflectionCpp = SPIRVReflection<vkb::BindingType::Cpp>;
 
-namespace
+inline namespace detail
 {
 inline void read_resource_size(const spirv_cross::Compiler    &compiler,
                                const spirv_cross::Resource    &resource,
@@ -389,7 +389,7 @@ inline void read_shader_resource<vkb::core::ShaderResourceType::BufferStorage>(s
 		resources.push_back(shader_resource);
 	}
 }
-}        // namespace
+}        // namespace detail
 
 template <vkb::BindingType bindingType>
 inline bool SPIRVReflection<bindingType>::reflect_shader_resources(ShaderStageFlagBitsType                              stage,

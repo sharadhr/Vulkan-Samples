@@ -214,7 +214,7 @@ namespace common
  * @brief facade helper functions and structs around the functions and structs in common/resource_caching, providing a vulkan.hpp-based interface
  */
 
-namespace
+inline namespace detail
 {
 template <class T, class... A>
 struct HPPRecordHelper
@@ -284,7 +284,7 @@ struct HPPRecordHelper<vkb::core::ShaderModuleCpp, A...>
 	}
 };
 
-}        // namespace
+}        // namespace detail
 
 template <class T, class... A>
 T &request_resource(vkb::core::DeviceCpp          &device,

@@ -27,11 +27,9 @@
 #include <vector>
 
 #include <volk.h>
+
+#include "common/vkb_macros.h"
 #include <vk_mem_alloc.h>
-
-#define VK_FLAGS_NONE 0        // Custom define for better code readability
-
-#define DEFAULT_FENCE_TIMEOUT 100000000000        // Default fence timeout in nanoseconds
 
 template <class T>
 using ShaderStageMap = std::map<VkShaderStageFlagBits, T>;
