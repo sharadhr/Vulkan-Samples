@@ -70,6 +70,7 @@ set(FRAMEWORK_FILES
 
 set(COMMON_FILES
     # Header Files
+    common/vkb_macros.h
     common/ktx_common.h
     common/vk_common.h
     common/vk_initializers.h

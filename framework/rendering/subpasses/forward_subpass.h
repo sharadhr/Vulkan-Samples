@@ -21,9 +21,6 @@
 #include "buffer_pool.h"
 #include "rendering/subpasses/geometry_subpass.h"
 
-// This value is per type of light that we feed into the shader
-#define MAX_FORWARD_LIGHT_COUNT 8
-
 namespace vkb
 {
 namespace sg

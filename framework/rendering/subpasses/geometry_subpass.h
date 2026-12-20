@@ -61,7 +61,7 @@ namespace rendering
 {
 namespace subpasses
 {
-namespace
+inline namespace detail
 {
 // type trait to get the default value for request_command_buffer
 template <typename T>
@@ -76,7 +76,7 @@ struct DefaultFrontFaceTypeValue<VkFrontFace>
 {
 	static constexpr VkFrontFace value = VK_FRONT_FACE_COUNTER_CLOCKWISE;
 };
-}        // namespace
+}        // namespace detail
 
 /**
  * @brief This subpass is responsible for rendering a Scene

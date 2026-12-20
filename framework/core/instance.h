@@ -28,7 +28,7 @@ namespace vkb
 {
 namespace core
 {
-namespace
+inline namespace detail
 {
 template <vkb::BindingType bindingType>
 typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::InstanceCreateFlags, VkInstanceCreateFlags>::type
@@ -43,7 +43,7 @@ typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::InstanceCrea
 		return 0;
 	}
 }
-}        // namespace
+}        // namespace detail
 
 /**
  * @brief A wrapper class for InstanceType
@@ -115,7 +115,7 @@ class Instance
 using InstanceC   = Instance<vkb::BindingType::C>;
 using InstanceCpp = Instance<vkb::BindingType::Cpp>;
 
-namespace
+inline namespace detail
 {
 inline bool enable_extension(std::string const                          &requested_extension,
                              std::vector<vk::ExtensionProperties> const &available_extensions,
@@ -169,7 +169,7 @@ inline bool enable_layer(std::string const                      &requested_layer
 
 	return is_available;
 }
-}        // namespace
+}        // namespace detail
 
 template <vkb::BindingType bindingType>
 inline Instance<bindingType>::Instance(
