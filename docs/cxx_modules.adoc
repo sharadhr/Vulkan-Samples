@@ -65,9 +65,13 @@ Minimal CMake 4.5.0-rc1 + Ninja 1.13.2 projects, C++20, Debug and Release, run o
 == Rules
 
 * In every translation unit, all textual `#include` directives come before the first `import`
-  (MSVC rejects `#include <string>` after `import std;`).
+  (MSVC rejects `#include <string>` or `<algorithm>`/`<functional>` after `import std;`, emitting `C2995`/`C4348`).
+  For the same reason, `import` must not be placed inside textual `.h` headers that can be followed by other headers
+  (or non-modular C++ third-party headers like `<tiny_gltf.h>` or `<spirv_glsl.hpp>`); instead, libraries are migrated
+  via sibling `*_module` targets whose `.cppm` global module fragment holds all textual headers before any `import`.
 * Purview-style modules (`vulkan`, `vk_mem_alloc`, `imgui`, `spdlog`, the Vulkan-Samples modules) must never be mixed
   with `#include` of the same library in one program.
-* Use one C++ standard for every target; mixed standards make CMake synthesize duplicate BMIs.
+* Use one C++ standard for every target; mixed standards make CMake synthesize duplicate BMIs. Similarly, generator-only
+  options like MSVC `/MP` must stay gated on `MSVC_IDE` so Ninja module builds do not synthesize extra BMIs.
 * Warnings-as-errors flags stay private to first-party targets and never reach module targets or the BMIs CMake
-  synthesizes for imported modules.
+  synthesizes for imported third-party modules (`VKB_MODULE_THIRD_PARTY_OPTIONS` appends `/W0 /WX-` and `-Wno-error`).

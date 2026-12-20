@@ -433,7 +433,7 @@ target_sources(${PROJECT_NAME}
 target_compile_options(${PROJECT_NAME}
     PUBLIC
         $<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-fexceptions>
-        $<$<CXX_COMPILER_ID:MSVC>:/MP>
+        $<$<AND:$<CXX_COMPILER_ID:MSVC>,$<BOOL:${MSVC_IDE}>>:/MP>
     PRIVATE
         $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:Clang,GNU>>:-Werror>
         $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/W3>
