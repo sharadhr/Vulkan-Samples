@@ -17,53 +17,26 @@
 
 #pragma once
 
-#if defined(__GNUC__) && !defined(__llvm__) && !defined(__INTEL_COMPILER)
-#	define __GCC__ __GNUC__
+#ifndef VKB_MODULE_PURVIEW
+#	include "core/util/error_macros.hpp"
+
+#	include <fmt/format.h>
+
+#	include <stdexcept>
+#	include <string>
 #endif
 
-#if defined(__clang__)
-// CLANG ENABLE/DISABLE WARNING DEFINITION
-#	define VKBP_DISABLE_WARNINGS()                                                \
-		_Pragma("clang diagnostic push")                                           \
-		    _Pragma("clang diagnostic ignored \"-Wall\"")                          \
-		        _Pragma("clang diagnostic ignored \"-Wextra\"")                    \
-		            _Pragma("clang diagnostic ignored \"-Wtautological-compare\"") \
-		                _Pragma("clang diagnostic ignored \"-Wnullability-completeness\"")
-#	define VKBP_ENABLE_WARNINGS() \
-		_Pragma("clang diagnostic pop")
-#elif defined(__GNUC__) || defined(__GNUG__)
-// GCC ENABLE/DISABLE WARNING DEFINITION
-#	define VKBP_DISABLE_WARNINGS()                           \
-		_Pragma("GCC diagnostic push")                        \
-		    _Pragma("GCC diagnostic ignored \"-Wall\"")       \
-		        _Pragma("GCC diagnostic ignored \"-Wextra\"") \
-		            _Pragma("GCC diagnostic ignored \"-Wtautological-compare\"")
-
-#	define VKBP_ENABLE_WARNINGS() \
-		_Pragma("GCC diagnostic pop")
-#elif defined(_MSC_VER)
-// MSVC ENABLE/DISABLE WARNING DEFINITION
-#	define VKBP_DISABLE_WARNINGS() \
-		__pragma(warning(push, 0))
-
-#	define VKBP_ENABLE_WARNINGS() \
-		__pragma(warning(pop))
+#ifndef VKB_EXPORT
+#	define VKB_EXPORT
 #endif
 
-// TODO: replace with a direct fmt submodule
-#include <fmt/format.h>
-
-#include <stdexcept>
-
-template <typename... Args>
+VKB_EXPORT template <typename... Args>
 inline void ERRORF(const std::string &format, Args &&...args)
 {
 	throw std::runtime_error(fmt::vformat(format, fmt::make_format_args(args...)));
 }
 
-inline void ERRORF(const std::string &message)
+VKB_EXPORT inline void ERRORF(const std::string &message)
 {
 	throw std::runtime_error(message);
 }
-
-#define NOT_IMPLEMENTED() ERRORF("not implemented")

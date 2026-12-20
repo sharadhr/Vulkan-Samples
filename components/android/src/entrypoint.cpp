@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include <core/platform/entrypoint.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <core/platform/entrypoint.hpp>
 
-#include "android/context.hpp"
+#	include "android/context.hpp"
+#endif
 
 std::unique_ptr<vkb::PlatformContext> create_platform_context(android_app *app)
 {

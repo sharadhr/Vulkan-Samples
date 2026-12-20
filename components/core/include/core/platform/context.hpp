@@ -17,16 +17,18 @@
 
 #pragma once
 
-#include <memory>
-#include <string>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <memory>
+#	include <string>
+#	include <vector>
+#endif
+
+#ifndef VKB_EXPORT
+#	define VKB_EXPORT
+#endif
 
 namespace vkb
 {
-class UnixPlatformContext;
-class WindowsPlatformContext;
-class AndroidPlatformContext;
-
 /**
  * @brief A platform context contains abstract platform specific operations
  *
@@ -36,13 +38,8 @@ class AndroidPlatformContext;
  *        Some platforms can be reused across different hardware configurations, such as Linux and Macos as both
  *        are POSIX compliant. However, some platforms are more specific such as Android and Windows
  */
-class PlatformContext
+VKB_EXPORT class PlatformContext
 {
-	// only allow platform contexts to be created by the platform specific implementations
-	friend class UnixPlatformContext;
-	friend class WindowsPlatformContext;
-	friend class AndroidPlatformContext;
-
   public:
 	virtual ~PlatformContext() = default;
 

@@ -17,29 +17,35 @@
 
 #pragma once
 
-#include <filesystem>
-#include <memory>
-#include <string>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <filesystem>
+#	include <memory>
+#	include <string>
+#	include <vector>
 
-#include "core/platform/context.hpp"
-#include "core/util/logging.hpp"
+#	include "core/platform/context.hpp"
+#	include "core/util/logging.hpp"
+#endif
+
+#ifndef VKB_EXPORT
+#	define VKB_EXPORT
+#endif
 
 namespace vkb
 {
 namespace filesystem
 {
-struct FileStat
+VKB_EXPORT struct FileStat
 {
 	bool   is_file;
 	bool   is_directory;
-	size_t size;
+	std::size_t size;
 };
 
-using Path = std::filesystem::path;
+VKB_EXPORT using Path = std::filesystem::path;
 
 // A thin filesystem wrapper
-class FileSystem
+VKB_EXPORT class FileSystem
 {
   public:
 	FileSystem()          = default;
@@ -50,8 +56,8 @@ class FileSystem
 	virtual bool                 is_directory(const Path &path)                                 = 0;
 	virtual bool                 exists(const Path &path)                                       = 0;
 	virtual bool                 create_directory(const Path &path)                             = 0;
-	virtual std::vector<uint8_t> read_chunk(const Path &path, size_t offset, size_t count)      = 0;
-	virtual void                 write_file(const Path &path, const std::vector<uint8_t> &data) = 0;
+	virtual std::vector<std::uint8_t> read_chunk(const Path &path, std::size_t offset, std::size_t count) = 0;
+	virtual void                      write_file(const Path &path, const std::vector<std::uint8_t> &data) = 0;
 	virtual void                 remove(const Path &path)                                       = 0;
 
 	virtual void        set_external_storage_directory(const std::string &dir) = 0;
@@ -64,22 +70,22 @@ class FileSystem
 	std::string read_file_string(const Path &path);
 
 	// Read the entire file into a vector of bytes
-	std::vector<uint8_t> read_file_binary(const Path &path);
+	std::vector<std::uint8_t> read_file_binary(const Path &path);
 };
 
-using FileSystemPtr = std::shared_ptr<FileSystem>;
+VKB_EXPORT using FileSystemPtr = std::shared_ptr<FileSystem>;
 
-void init();
+VKB_EXPORT void init();
 
 // Initialize the filesystem with the given context
-void init_with_context(const PlatformContext &context);
+VKB_EXPORT void init_with_context(const PlatformContext &context);
 
 // Get the filesystem instance
-FileSystemPtr get();
+VKB_EXPORT FileSystemPtr get();
 
 namespace helpers
 {
-std::string filename(const std::string &path);
+VKB_EXPORT std::string filename(const std::string &path);
 }
 }        // namespace filesystem
 }        // namespace vkb

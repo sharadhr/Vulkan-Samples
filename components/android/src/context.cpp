@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "android/context.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "android/context.hpp"
 
-#include <jni.h>
+#	include <jni.h>
+#endif
 
 extern "C"
 {

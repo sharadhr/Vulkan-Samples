@@ -17,12 +17,14 @@
 
 #pragma once
 
-#include <string>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
+#	include <vector>
 
-#include <core/platform/context.hpp>
+#	include <core/platform/context.hpp>
 
-#include <game-activity/native_app_glue/android_native_app_glue.h>
+#	include <game-activity/native_app_glue/android_native_app_glue.h>
+#endif
 
 namespace vkb
 {

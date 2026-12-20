@@ -17,58 +17,27 @@
 
 #pragma once
 
-#include "core/platform/context.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "core/platform/context.hpp"
+#	include "core/platform/entrypoint_macros.hpp"
+#endif
+
+#ifndef VKB_EXPORT
+#	define VKB_EXPORT
+#endif
 
 // Platform specific entrypoint definitions
 // Applications should use CUSTOM_MAIN to define their own main function
 // Definitions added by core/CMakeLists.txt
 
-#if defined(PLATFORM__MACOS)
-#include <TargetConditionals.h>
-#endif
-
 #if defined(PLATFORM__ANDROID)
-#	include <game-activity/native_app_glue/android_native_app_glue.h>
-extern std::unique_ptr<vkb::PlatformContext> create_platform_context(android_app *state);
-
-#	define CUSTOM_MAIN(context_name)                      \
-		int  platform_main(const vkb::PlatformContext &);  \
-		void android_main(android_app *state)              \
-		{                                                  \
-			auto context = create_platform_context(state); \
-			platform_main(*context);                       \
-		}                                                  \
-		int platform_main(const vkb::PlatformContext &context_name)
+VKB_EXPORT std::unique_ptr<vkb::PlatformContext> create_platform_context(android_app *state);
 #elif defined(PLATFORM__WINDOWS)
-#	include <Windows.h>
-extern std::unique_ptr<vkb::PlatformContext> create_platform_context(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, INT nCmdShow);
-
-#	define CUSTOM_MAIN(context_name)                                                                    \
-		int          platform_main(const vkb::PlatformContext &);                                        \
-		int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, INT nCmdShow) \
-		{                                                                                                \
-			auto context = create_platform_context(hInstance, hPrevInstance, lpCmdLine, nCmdShow);       \
-			return platform_main(*context);                                                              \
-		}                                                                                                \
-		int platform_main(const vkb::PlatformContext &context_name)
+VKB_EXPORT std::unique_ptr<vkb::PlatformContext> create_platform_context(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, INT nCmdShow);
 #elif defined(PLATFORM__LINUX) || defined(PLATFORM__MACOS)
-extern std::unique_ptr<vkb::PlatformContext> create_platform_context(int argc, char **argv);
-
-#	define CUSTOM_MAIN(context_name)                           \
-		int platform_main(const vkb::PlatformContext &);        \
-		int main(int argc, char *argv[])                        \
-		{                                                       \
-			auto context = create_platform_context(argc, argv); \
-			return platform_main(*context);                     \
-		}                                                       \
-		int platform_main(const vkb::PlatformContext &context_name)
-
+VKB_EXPORT std::unique_ptr<vkb::PlatformContext> create_platform_context(int argc, char **argv);
 #else
-#	include <stdexcept>
-#	define CUSTOM_MAIN(context_name)                           \
-		int main(int argc, char *argv[])                        \
-		{                                                       \
-			throw std::runtime_error{"platform not supported"}; \
-		}                                                       \
-		int unused(const vkb::PlatformContext &context_name)
+#	ifndef VKB_MODULE_PURVIEW
+#		include <stdexcept>
+#	endif
 #endif
