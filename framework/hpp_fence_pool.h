@@ -17,8 +17,10 @@
 
 #pragma once
 
-#include <fence_pool.h>
+#include "fence_pool.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

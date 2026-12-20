@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "glfw_window.h"
 
 #include <unordered_map>
@@ -26,6 +27,7 @@
 
 #include "core/util/logging.hpp"
 #include "platform/platform.h"
+#endif
 
 namespace vkb
 {

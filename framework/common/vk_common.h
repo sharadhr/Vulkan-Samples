@@ -19,6 +19,7 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <cstdio>
 #include <map>
 #include <sstream>
@@ -27,9 +28,12 @@
 #include <vector>
 
 #include <volk.h>
+#endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vkb_macros.h"
 #include <vk_mem_alloc.h>
+#endif
 
 template <class T>
 using ShaderStageMap = std::map<VkShaderStageFlagBits, T>;

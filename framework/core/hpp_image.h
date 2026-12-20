@@ -20,7 +20,9 @@
 #include "builder_base.h"
 #include "core/allocated.h"
 #include "core/vulkan_resource.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <unordered_set>
+#endif
 
 namespace vkb
 {

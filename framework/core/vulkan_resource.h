@@ -22,8 +22,10 @@
 #include "core/debug.h"
 #include "vulkan_type_mapping.h"
 
+#ifndef VKB_MODULE_PURVIEW
 #include <utility>
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

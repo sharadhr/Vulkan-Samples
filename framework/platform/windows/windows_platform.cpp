@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "windows_platform.h"
 
 #include <Windows.h>
@@ -24,6 +25,7 @@
 
 #include "platform/glfw_window.h"
 #include "platform/headless_window.h"
+#endif
 
 namespace vkb
 {

@@ -18,8 +18,10 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <chrono>
 #include <string>
+#endif
 
 #if defined(VK_USE_PLATFORM_XLIB_KHR)
 #	undef None

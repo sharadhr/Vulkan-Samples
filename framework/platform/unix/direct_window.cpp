@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "direct_window.h"
 
 #include <fcntl.h>
@@ -24,6 +25,7 @@
 
 #include "platform/headless_window.h"
 #include "platform/unix/direct_window.h"
+#endif
 
 namespace vkb
 {

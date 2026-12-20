@@ -16,6 +16,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "platform.h"
 
 #include <algorithm>
@@ -29,6 +30,7 @@
 #include "core/util/logging.hpp"
 #include "platform/plugins/plugin.h"
 #include "vulkan_sample.h"
+#endif
 
 namespace vkb
 {

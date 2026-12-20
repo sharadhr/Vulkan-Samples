@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "core/hpp_swapchain.h"
 #include "core/device.h"
 #include "core/physical_device.h"
+#endif
 
 namespace vkb
 {

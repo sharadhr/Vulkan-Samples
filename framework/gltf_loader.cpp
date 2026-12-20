@@ -16,6 +16,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #define TINYGLTF_IMPLEMENTATION
 #include "gltf_loader.h"
 
@@ -49,6 +50,7 @@
 #include "scene_graph/node.h"
 #include "scene_graph/scene.h"
 #include "scene_graph/scripts/animation.h"
+#endif
 
 namespace vkb
 {
@@ -742,7 +744,7 @@ vkb::scene_graph::SceneC GLTFLoader::load_scene(int scene_index, VkBufferUsageFl
 			for (auto &attribute : gltf_primitive.attributes)
 			{
 				std::string attrib_name = attribute.first;
-				std::transform(attrib_name.begin(), attrib_name.end(), attrib_name.begin(), ::tolower);
+				std::transform(attrib_name.begin(), attrib_name.end(), attrib_name.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
 				auto vertex_data = get_attribute_data(&model, attribute.second);
 

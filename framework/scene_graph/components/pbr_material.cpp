@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "pbr_material.h"
+#endif
 
 namespace vkb
 {

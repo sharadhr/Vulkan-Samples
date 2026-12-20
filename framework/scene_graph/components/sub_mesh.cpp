@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "sub_mesh.h"
 
 #include "material.h"
 #include "rendering/subpass.h"
+#endif
 
 namespace vkb
 {

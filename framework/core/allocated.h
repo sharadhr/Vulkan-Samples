@@ -24,7 +24,9 @@
 #include "common/vulkan_exception.h"
 #include "core/physical_device.h"
 #include "core/vulkan_resource.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vk_mem_alloc.hpp>
+#endif
 
 namespace vkb
 {

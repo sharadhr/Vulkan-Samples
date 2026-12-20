@@ -15,8 +15,10 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "light.h"
 #include "scene_graph/node.h"
+#endif
 
 namespace vkb
 {

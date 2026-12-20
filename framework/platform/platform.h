@@ -18,12 +18,14 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include <core/platform/context.hpp>
+#endif
 
 #include "common/optional.h"
 #include "common/utils.h"

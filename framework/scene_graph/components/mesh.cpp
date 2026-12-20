@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "mesh.h"
+#endif
 
 namespace vkb
 {

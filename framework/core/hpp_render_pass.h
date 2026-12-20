@@ -18,7 +18,9 @@
 #pragma once
 
 #include "core/render_pass.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

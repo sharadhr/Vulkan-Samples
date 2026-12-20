@@ -32,8 +32,10 @@
 #include "scene_graph/scripts/animation.h"
 #include "stats/stats.h"
 
+#ifndef VKB_MODULE_PURVIEW
 #if defined(PLATFORM__MACOS)
 #	include <TargetConditionals.h>
+#endif
 #endif
 
 namespace vkb

@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "descriptor_pool.h"
 
 #include "descriptor_set_layout.h"
 #include "device.h"
+#endif
 
 namespace vkb
 {

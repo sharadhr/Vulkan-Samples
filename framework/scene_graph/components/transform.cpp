@@ -15,12 +15,14 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "transform.h"
 
 #include "common/glm_common.h"
 #include <glm/gtx/matrix_decompose.hpp>
 
 #include "scene_graph/node.h"
+#endif
 
 namespace vkb
 {

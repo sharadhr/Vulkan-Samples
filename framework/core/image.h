@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <unordered_set>
+#endif
 
 #include "builder_base.h"
 #include "common/helpers.h"

@@ -18,9 +18,9 @@
 
 #pragma once
 
-#include <camera.h>
-#include <scene_graph/components/hpp_image.h>
-#include <scene_graph/components/hpp_sub_mesh.h>
+#include "camera.h"
+#include "scene_graph/components/hpp_image.h"
+#include "scene_graph/components/hpp_sub_mesh.h"
 
 #include "vulkan_sample.h"
 

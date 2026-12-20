@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "lighting_subpass.h"
 
 #include "buffer_pool.h"
@@ -23,6 +24,7 @@
 #include "resource_cache.h"
 #include "scene_graph/components/camera.h"
 #include "scene_graph/scene.h"
+#endif
 
 namespace vkb
 {

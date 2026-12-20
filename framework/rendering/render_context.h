@@ -22,7 +22,9 @@
 #include "core/hpp_swapchain.h"
 #include "platform/window.h"
 #include "rendering/render_frame.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

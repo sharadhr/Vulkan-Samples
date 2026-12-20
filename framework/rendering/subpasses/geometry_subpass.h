@@ -61,23 +61,6 @@ namespace rendering
 {
 namespace subpasses
 {
-inline namespace detail
-{
-// type trait to get the default value for request_command_buffer
-template <typename T>
-struct DefaultFrontFaceTypeValue;
-template <>
-struct DefaultFrontFaceTypeValue<vk::FrontFace>
-{
-	static constexpr vk::FrontFace value = vk::FrontFace::eCounterClockwise;
-};
-template <>
-struct DefaultFrontFaceTypeValue<VkFrontFace>
-{
-	static constexpr VkFrontFace value = VK_FRONT_FACE_COUNTER_CLOCKWISE;
-};
-}        // namespace detail
-
 /**
  * @brief This subpass is responsible for rendering a Scene
  */
@@ -121,8 +104,21 @@ class GeometrySubpass : public vkb::rendering::Subpass<bindingType>
 	 */
 	void set_thread_index(uint32_t index);
 
+  private:
+	static constexpr FrontFaceType default_front_face()
+	{
+		if constexpr (bindingType == vkb::BindingType::Cpp)
+		{
+			return vk::FrontFace::eCounterClockwise;
+		}
+		else
+		{
+			return VK_FRONT_FACE_COUNTER_CLOCKWISE;
+		}
+	}
+
   protected:
-	void                                                   draw_submesh(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh, FrontFaceType front_face = DefaultFrontFaceTypeValue<FrontFaceType>::value);
+	void                                                   draw_submesh(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh, FrontFaceType front_face = default_front_face());
 	virtual void                                           draw_submesh_command(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh);
 	vkb::sg::Camera const                                 &get_camera() const;
 	std::vector<MeshType *> const                         &get_meshes() const;

@@ -17,11 +17,13 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <string>
 #include <typeinfo>
 #include <unordered_map>
 #include <vector>
+#endif
 
 #include "common/glm_common.h"
 

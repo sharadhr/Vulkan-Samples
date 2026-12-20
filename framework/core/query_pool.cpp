@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "query_pool.h"
 
 #include "device.h"
+#endif
 
 namespace vkb
 {

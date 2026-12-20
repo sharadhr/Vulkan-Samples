@@ -20,31 +20,16 @@
 
 #include "common/helpers.h"
 #include "common/vk_common.h"
-#include "core/util/logging.hpp"
 #include "structure_chain_builder.h"
+#ifndef VKB_MODULE_PURVIEW
+#include "core/util/logging.hpp"
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
 namespace core
 {
-inline namespace detail
-{
-template <vkb::BindingType bindingType>
-typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::InstanceCreateFlags, VkInstanceCreateFlags>::type
-    get_default_create_flags(std::vector<std::string> const &)
-{
-	if constexpr (bindingType == vkb::BindingType::Cpp)
-	{
-		return vk::InstanceCreateFlags{};
-	}
-	else
-	{
-		return 0;
-	}
-}
-}        // namespace detail
-
 /**
  * @brief A wrapper class for InstanceType
  *
@@ -108,6 +93,27 @@ class Instance
 	bool is_extension_enabled(char const *extension) const;
 
   private:
+	static InstanceCreateFlagsType get_default_create_flags(std::vector<std::string> const &)
+	{
+		if constexpr (bindingType == vkb::BindingType::Cpp)
+		{
+			return vk::InstanceCreateFlags{};
+		}
+		else
+		{
+			return 0;
+		}
+	}
+
+	static bool enable_extension(std::string const                          &requested_extension,
+	                             std::vector<vk::ExtensionProperties> const &available_extensions,
+	                             std::vector<std::string>                   &enabled_extensions);
+
+	static bool enable_layer(std::string const                      &requested_layer,
+	                         std::vector<vk::LayerProperties> const &available_layers,
+	                         std::vector<std::string>               &enabled_layers);
+
+  private:
 	std::vector<std::string> enabled_extensions;        // The enabled extensions
 	vk::Instance             handle;                    // The Vulkan instance
 };
@@ -115,11 +121,10 @@ class Instance
 using InstanceC   = Instance<vkb::BindingType::C>;
 using InstanceCpp = Instance<vkb::BindingType::Cpp>;
 
-inline namespace detail
-{
-inline bool enable_extension(std::string const                          &requested_extension,
-                             std::vector<vk::ExtensionProperties> const &available_extensions,
-                             std::vector<std::string>                   &enabled_extensions)
+template <vkb::BindingType bindingType>
+inline bool Instance<bindingType>::enable_extension(std::string const                          &requested_extension,
+                                                    std::vector<vk::ExtensionProperties> const &available_extensions,
+                                                    std::vector<std::string>                   &enabled_extensions)
 {
 	bool is_available =
 	    std::ranges::any_of(available_extensions, [&requested_extension](auto const &available_extension) {
@@ -145,9 +150,10 @@ inline bool enable_extension(std::string const                          &request
 	return is_available;
 }
 
-inline bool enable_layer(std::string const                      &requested_layer,
-                         std::vector<vk::LayerProperties> const &available_layers,
-                         std::vector<std::string>               &enabled_layers)
+template <vkb::BindingType bindingType>
+inline bool Instance<bindingType>::enable_layer(std::string const                      &requested_layer,
+                                                std::vector<vk::LayerProperties> const &available_layers,
+                                                std::vector<std::string>               &enabled_layers)
 {
 	bool is_available = std::ranges::any_of(available_layers, [&requested_layer](auto const &available_layer) {
 		return requested_layer == available_layer.layerName;
@@ -169,7 +175,6 @@ inline bool enable_layer(std::string const                      &requested_layer
 
 	return is_available;
 }
-}        // namespace detail
 
 template <vkb::BindingType bindingType>
 inline Instance<bindingType>::Instance(

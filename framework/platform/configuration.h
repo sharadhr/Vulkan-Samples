@@ -17,6 +17,7 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <algorithm>
 #include <cstdint>
 #include <map>
@@ -25,6 +26,7 @@
 #include <typeindex>
 #include <unordered_map>
 #include <vector>
+#endif
 
 namespace vkb
 {

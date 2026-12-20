@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "texture.h"
 
 #include "scene_graph/components/image.h"
 #include "scene_graph/components/sampler.h"
+#endif
 
 namespace vkb
 {

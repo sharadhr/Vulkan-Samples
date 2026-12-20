@@ -17,11 +17,13 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <array>
 #include <imgui.h>
 #include <stdint.h>
 #include <string>
 #include <vector>
+#endif
 
 namespace vkb
 {

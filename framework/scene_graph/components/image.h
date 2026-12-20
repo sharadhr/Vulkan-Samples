@@ -17,12 +17,14 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <string>
 #include <typeinfo>
 #include <vector>
 
 #include <volk.h>
+#endif
 
 #include "core/image.h"
 #include "core/image_view.h"

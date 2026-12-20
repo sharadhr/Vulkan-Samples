@@ -18,8 +18,8 @@
 #pragma once
 
 #include "descriptor_set.h"
-#include <core/hpp_descriptor_pool.h>
-#include <core/hpp_descriptor_set_layout.h>
+#include "core/hpp_descriptor_pool.h"
+#include "core/hpp_descriptor_set_layout.h"
 
 namespace vkb
 {

@@ -18,6 +18,7 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #ifdef _WIN32
 #	pragma comment(linker, "/subsystem:windows")
 #	include <ShellScalingAPI.h>
@@ -30,6 +31,7 @@
 #include <iostream>
 #include <random>
 #include <sys/stat.h>
+#endif
 
 #include "camera.h"
 #include "common/vk_common.h"

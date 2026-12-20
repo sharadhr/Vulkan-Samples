@@ -17,8 +17,10 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <ktx.h>
 #include <string>
+#endif
 
 namespace vkb
 {

@@ -18,9 +18,11 @@
 #pragma once
 
 #include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "core/util/logging.hpp"
 #include <glm/glm.hpp>
 #include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

@@ -15,11 +15,13 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "component.h"
 
 #include <algorithm>
 
 #include "node.h"
+#endif
 
 namespace vkb
 {

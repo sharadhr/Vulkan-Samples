@@ -18,7 +18,9 @@
 #pragma once
 
 #include "stats_provider.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <set>
+#endif
 
 namespace vkb
 {

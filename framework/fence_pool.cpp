@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "fence_pool.h"
 
 #include "core/device.h"
+#endif
 
 namespace vkb
 {

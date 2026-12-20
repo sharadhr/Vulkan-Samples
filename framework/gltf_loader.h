@@ -19,6 +19,7 @@
 #pragma once
 
 #include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <mutex>
 
@@ -26,6 +27,7 @@
 #define TINYGLTF_NO_STB_IMAGE_WRITE
 #define TINYGLTF_NO_EXTERNAL_IMAGE
 #include <tiny_gltf.h>
+#endif
 
 #include "scene_graph/components/sampler.h"
 #include "scene_graph/node.h"

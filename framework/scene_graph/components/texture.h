@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <string>
 #include <typeinfo>
 #include <vector>
+#endif
 
 #include "scene_graph/component.h"
 #include "scene_graph/components/sampler.h"

@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "hpp_image.h"
 
 #include "common/hpp_utils.h"
@@ -25,6 +26,7 @@
 #include <stb_image_resize.h>
 #include <vulkan/vulkan.hpp>
 #include <vulkan/vulkan_format_traits.hpp>
+#endif
 
 namespace vkb
 {

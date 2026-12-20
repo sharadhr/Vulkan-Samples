@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "animation.h"
 
 #include "scene_graph/node.h"
+#endif
 
 namespace vkb
 {
