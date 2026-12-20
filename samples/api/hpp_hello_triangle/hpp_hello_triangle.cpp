@@ -135,14 +135,14 @@ HPPHelloTriangle::~HPPHelloTriangle()
 		instance.destroySurfaceKHR(surface);
 	}
 
-	if (vertex_buffer_allocation != VK_NULL_HANDLE)
+	if (vertex_buffer_allocation)
 	{
-		vmaDestroyBuffer(vma_allocator, vertex_buffer, vertex_buffer_allocation);
+		vma_allocator.destroyBuffer(vertex_buffer, vertex_buffer_allocation);
 	}
 
-	if (vma_allocator != VK_NULL_HANDLE)
+	if (vma_allocator)
 	{
-		vmaDestroyAllocator(vma_allocator);
+		vma_allocator.destroy();
 	}
 
 	if (device)
@@ -669,7 +669,7 @@ vk::SwapchainKHR
 	return device.createSwapchainKHR(swapchain_create_info);
 }
 
-std::pair<vk::Buffer, VmaAllocation> HPPHelloTriangle::create_vertex_buffer()
+std::pair<vk::Buffer, vma::Allocation> HPPHelloTriangle::create_vertex_buffer()
 {
 	// Vertex data for a single colored triangle
 	const std::vector<Vertex> vertices = {
@@ -685,15 +685,19 @@ std::pair<vk::Buffer, VmaAllocation> HPPHelloTriangle::create_vertex_buffer()
 
 	// We use the Vulkan Memory Allocator to find a memory type that can be written and mapped from the host
 	// On most setups this will return a memory type that resides in VRAM and is accessible from the host
-	VmaAllocationCreateInfo allocation_create_info{
-	    .flags         = VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT | VMA_ALLOCATION_CREATE_MAPPED_BIT,
-	    .usage         = VMA_MEMORY_USAGE_AUTO,
-	    .requiredFlags = VK_MEMORY_PROPERTY_HOST_COHERENT_BIT};
+	vma::AllocationCreateInfo allocation_create_info{
+	    .flags         = vma::AllocationCreateFlagBits::eHostAccessSequentialWrite | vma::AllocationCreateFlagBits::eMapped,
+	    .usage         = vma::MemoryUsage::eAuto,
+	    .requiredFlags = vk::MemoryPropertyFlagBits::eHostCoherent};
 
-	vk::Buffer        vertex_buffer;
-	VmaAllocation     vertex_buffer_allocation;
-	VmaAllocationInfo allocation_info{};
-	vmaCreateBuffer(vma_allocator, reinterpret_cast<VkBufferCreateInfo *>(&buffer_create_info), &allocation_create_info, reinterpret_cast<VkBuffer *>(&vertex_buffer), &vertex_buffer_allocation, &allocation_info);
+	vk::Buffer          vertex_buffer;
+	vma::Allocation     vertex_buffer_allocation;
+	vma::AllocationInfo allocation_info{};
+	vk::Result          result = vma_allocator.createBuffer(&buffer_create_info, &allocation_create_info, &vertex_buffer, &vertex_buffer_allocation, &allocation_info);
+	if (result != vk::Result::eSuccess)
+	{
+		throw std::runtime_error("Could not create vertex buffer.");
+	}
 	if (allocation_info.pMappedData)
 	{
 		memcpy(allocation_info.pMappedData, vertices.data(), buffer_size);
@@ -706,18 +710,20 @@ std::pair<vk::Buffer, VmaAllocation> HPPHelloTriangle::create_vertex_buffer()
 	return {vertex_buffer, vertex_buffer_allocation};
 }
 
-VmaAllocator HPPHelloTriangle::create_vma_allocator()
+vma::Allocator HPPHelloTriangle::create_vma_allocator()
 {
 	// This sample uses the Vulkan Memory Alloctor (VMA), which needs to be set up
-	VmaVulkanFunctions vma_vulkan_functions{
-	    .vkGetInstanceProcAddr = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetInstanceProcAddr,
-	    .vkGetDeviceProcAddr   = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetDeviceProcAddr};
+	vma::VulkanFunctions vma_vulkan_functions = vma::functionsFromDispatcher();
 
-	VmaAllocatorCreateInfo allocator_info{.physicalDevice = gpu, .device = device, .pVulkanFunctions = &vma_vulkan_functions, .instance = instance};
+	vma::AllocatorCreateInfo allocator_info{
+	    .physicalDevice   = gpu,
+	    .device           = device,
+	    .pVulkanFunctions = &vma_vulkan_functions,
+	    .instance         = instance};
 
-	VmaAllocator allocator;
-	VkResult     result = vmaCreateAllocator(&allocator_info, &allocator);
-	if (result != VK_SUCCESS)
+	vma::Allocator allocator;
+	vk::Result     result = vma::createAllocator(&allocator_info, &allocator);
+	if (result != vk::Result::eSuccess)
 	{
 		throw std::runtime_error("Could not create allocator for VMA allocator");
 	}
