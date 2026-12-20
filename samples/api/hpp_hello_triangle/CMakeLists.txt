@@ -34,7 +34,3 @@ add_sample(
     SHADER_FILES_SLANG
         "hello_triangle/slang/triangle.vert.slang"
         "hello_triangle/slang/triangle.frag.slang")
-
-if(${VKB_${FOLDER_NAME}})
-    target_compile_definitions(${FOLDER_NAME} PUBLIC VULKAN_HPP_DISPATCH_LOADER_DYNAMIC=1)
-endif()

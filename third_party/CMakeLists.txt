@@ -494,7 +494,7 @@ if(VKB_BUILD_CXX_MODULES)
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
         PRIVATE
-            ${VKB_MODULE_CLANG_CL_OPTIONS})
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
     set_target_properties(fmt-module PROPERTIES
         CXX_SCAN_FOR_MODULES ON
         SYSTEM ON
@@ -534,7 +534,7 @@ if(VKB_BUILD_CXX_MODULES)
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
         PRIVATE
-            ${VKB_MODULE_CLANG_CL_OPTIONS})
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
     set_target_properties(glm-module PROPERTIES
         CXX_SCAN_FOR_MODULES ON
         SYSTEM ON
@@ -557,7 +557,7 @@ if(VKB_BUILD_CXX_MODULES)
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
         PRIVATE
-            ${VKB_MODULE_CLANG_CL_OPTIONS})
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
     set_target_properties(vulkan-module PROPERTIES
         CXX_SCAN_FOR_MODULES ON
         SYSTEM ON
@@ -580,7 +580,7 @@ if(VKB_BUILD_CXX_MODULES)
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
         PRIVATE
-            ${VKB_MODULE_CLANG_CL_OPTIONS})
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
     set_target_properties(vk_mem_alloc-module PROPERTIES
         CXX_SCAN_FOR_MODULES ON
         SYSTEM ON
@@ -607,7 +607,7 @@ if(VKB_BUILD_CXX_MODULES)
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
         PRIVATE
-            ${VKB_MODULE_CLANG_CL_OPTIONS})
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
     set_target_properties(imgui-module PROPERTIES
         CXX_SCAN_FOR_MODULES ON
         SYSTEM ON

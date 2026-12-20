@@ -35,6 +35,7 @@
 #include <unordered_set>
 #include <vector>
 
+#include "core/util/hash.hpp"
 #include "common/glm_common.h"
 #include <glm/gtx/hash.hpp>
 
@@ -170,17 +171,6 @@ inline void write(std::ostringstream &os, const T &first_arg, const Args &...arg
 	write(os, first_arg);
 
 	write(os, args...);
-}
-
-/**
- * @brief Helper function to combine a given hash
- *        with a generated hash for the input param.
- */
-template <class T>
-inline void hash_combine(size_t &seed, const T &v)
-{
-	std::hash<T> hasher;
-	glm::detail::hash_combine(seed, hasher(v));
 }
 
 /**

@@ -17,6 +17,8 @@
 
 #include "drawer.h"
 
+#include <cstdarg>
+
 namespace vkb
 {
 

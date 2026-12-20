@@ -166,7 +166,10 @@ if(VKB_BUILD_CXX_MODULES)
     set(VKB_MODULE_PUBLIC_OPTIONS
         $<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/Zc:__cplusplus>
         $<$<CXX_COMPILER_ID:MSVC>:/utf-8>)
-    set(VKB_MODULE_CLANG_CL_OPTIONS
+    set(VKB_MODULE_THIRD_PARTY_OPTIONS
+        $<$<CXX_COMPILER_ID:MSVC>:/W0>
+        $<$<CXX_COMPILER_ID:MSVC>:/WX->
+        $<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-error>
         $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>
         $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/clang:-Wno-reserved-module-identifier>
         $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/clang:-Wno-include-angled-in-module-purview>)
