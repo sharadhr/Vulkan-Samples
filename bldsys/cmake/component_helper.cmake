@@ -18,14 +18,29 @@
 add_custom_target(vkb__components)
 set_target_properties(vkb__components PROPERTIES FOLDER "CMake/CustomTargets")
 
+if(VKB_BUILD_CXX_MODULES)
+    add_custom_target(vkb__component_modules)
+    set_target_properties(vkb__component_modules PROPERTIES FOLDER "CMake/CustomTargets")
+endif()
+
 # Create a new component
 # Adds the component to the vkb__components target
 # Automatically decides whether to create a static or interface library
 # HEADERS under include/ form the component's public interface; any other headers are private to it
 function(vkb__register_component)
     set(options)
-    set(oneValueArgs NAME)
-    set(multiValueArgs SRC HEADERS LINK_LIBS)
+    set(oneValueArgs
+        NAME)
+    set(multiValueArgs
+        SRC
+        HEADERS
+        LINK_LIBS
+        PRIVATE_LINK_LIBS
+        CXX_MODULES
+        MODULE_SRC
+        MODULE_PUBLIC_HEADERS
+        MODULE_LINK_LIBS
+        MODULE_PRIVATE_LINK_LIBS)
 
     cmake_parse_arguments(TARGET "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
 
@@ -57,15 +72,10 @@ function(vkb__register_component)
                     ${PRIVATE_HEADERS})
         endif()
 
-        if(${VKB_WARNINGS_AS_ERRORS})
-            if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-                target_compile_options(${TARGET} PRIVATE -Werror)
-                # target_compile_options(${TARGET} PRIVATE -Wall -Wextra -Wpedantic -Werror)
-            elseif ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-                target_compile_options(${TARGET} PRIVATE /W3 /WX)
-                # target_compile_options(${TARGET} PRIVATE /W4 /WX)
-            endif()
-        endif()
+        target_compile_options(${TARGET} PRIVATE
+            $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:Clang,GNU>>:-Werror>
+            $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/W3>
+            $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/WX>)
     else()
         message(STATUS "INTERFACE: ${TARGET}")
         set(LINKAGE "INTERFACE")
@@ -90,9 +100,83 @@ function(vkb__register_component)
         target_link_libraries(${TARGET} ${LINKAGE} ${TARGET_LINK_LIBS})
     endif()
 
+    if(TARGET_PRIVATE_LINK_LIBS)
+        target_link_libraries(${TARGET} PRIVATE ${TARGET_PRIVATE_LINK_LIBS})
+    endif()
+
     target_compile_features(${TARGET} ${LINKAGE} cxx_std_20)
 
     set_property(TARGET ${TARGET} PROPERTY FOLDER ${TARGET_FOLDER})
 
     add_dependencies(vkb__components ${TARGET})
+
+    if(VKB_BUILD_CXX_MODULES AND (TARGET_CXX_MODULES OR TARGET_MODULE_SRC))
+        set(MODULE_TARGET "${TARGET}_module")
+        message(STATUS "MODULE: ${MODULE_TARGET}")
+        add_library(${MODULE_TARGET} STATIC ${TARGET_MODULE_SRC})
+        if(TARGET_CXX_MODULES)
+            target_sources(${MODULE_TARGET}
+                PUBLIC
+                    FILE_SET CXX_MODULES
+                    BASE_DIRS
+                        ${CMAKE_CURRENT_SOURCE_DIR}
+                    FILES
+                        ${TARGET_CXX_MODULES})
+        endif()
+        if(TARGET_MODULE_PUBLIC_HEADERS)
+            target_sources(${MODULE_TARGET}
+                PUBLIC
+                    FILE_SET HEADERS
+                    BASE_DIRS
+                        ${CMAKE_CURRENT_SOURCE_DIR}/include
+                    FILES
+                        ${TARGET_MODULE_PUBLIC_HEADERS})
+        endif()
+        set(MODULE_PURVIEW_HEADERS ${PUBLIC_HEADERS})
+        if(TARGET_MODULE_PUBLIC_HEADERS)
+            list(REMOVE_ITEM MODULE_PURVIEW_HEADERS ${TARGET_MODULE_PUBLIC_HEADERS})
+        endif()
+        if(MODULE_PURVIEW_HEADERS)
+            target_sources(${MODULE_TARGET}
+                PRIVATE
+                    FILE_SET module_purview_headers
+                    TYPE HEADERS
+                    BASE_DIRS
+                        ${CMAKE_CURRENT_SOURCE_DIR}/include
+                    FILES
+                        ${MODULE_PURVIEW_HEADERS})
+        endif()
+        if(PRIVATE_HEADERS)
+            target_sources(${MODULE_TARGET}
+                PRIVATE
+                    FILE_SET private_headers
+                    TYPE HEADERS
+                    BASE_DIRS
+                        ${CMAKE_CURRENT_SOURCE_DIR}
+                    FILES
+                        ${PRIVATE_HEADERS})
+        endif()
+        target_compile_definitions(${MODULE_TARGET} PUBLIC
+            VKB_USE_CXX_MODULES
+            $<TARGET_PROPERTY:${TARGET},INTERFACE_COMPILE_DEFINITIONS>)
+        target_compile_options(${MODULE_TARGET}
+            PUBLIC
+                ${VKB_MODULE_PUBLIC_OPTIONS}
+            PRIVATE
+                $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>)
+        if(TARGET_MODULE_LINK_LIBS)
+            target_link_libraries(${MODULE_TARGET} PUBLIC
+                ${TARGET_MODULE_LINK_LIBS})
+        endif()
+        if(TARGET_MODULE_PRIVATE_LINK_LIBS)
+            target_link_libraries(${MODULE_TARGET} PRIVATE
+                ${TARGET_MODULE_PRIVATE_LINK_LIBS})
+        endif()
+        target_compile_features(${MODULE_TARGET} PUBLIC cxx_std_20)
+        set_target_properties(${MODULE_TARGET} PROPERTIES
+            CXX_SCAN_FOR_MODULES ON
+            POSITION_INDEPENDENT_CODE ON
+            FOLDER "${TARGET_FOLDER}/Modules")
+        add_dependencies(vkb__component_modules ${MODULE_TARGET})
+    endif()
 endfunction()

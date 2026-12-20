@@ -15,22 +15,24 @@
  * limitations under the License.
  */
 
-#include "core/util/logging.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include <memory>
+#	include <string>
+#	include <string_view>
+#	include <utility>
+#	include <vector>
 
-#include <memory>
-#include <string>
-#include <string_view>
-#include <utility>
-#include <vector>
+#	include <spdlog/cfg/env.h>
+#	include <spdlog/sinks/basic_file_sink.h>
+#	include <spdlog/spdlog.h>
 
-#include <spdlog/cfg/env.h>
-#include <spdlog/sinks/basic_file_sink.h>
-#include <spdlog/spdlog.h>
+#	ifdef PLATFORM__ANDROID
+#		include <spdlog/sinks/android_sink.h>
+#	else
+#		include <spdlog/sinks/stdout_color_sinks.h>
+#	endif
 
-#ifdef PLATFORM__ANDROID
-#	include <spdlog/sinks/android_sink.h>
-#else
-#	include <spdlog/sinks/stdout_color_sinks.h>
+#	include "core/util/logging.hpp"
 #endif
 
 namespace vkb

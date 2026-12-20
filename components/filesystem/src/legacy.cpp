@@ -15,18 +15,20 @@
  * limitations under the License.
  */
 
-#include "filesystem/legacy.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "filesystem/legacy.h"
 
-#include <cassert>
+#	include <cassert>
 
-#include "core/util/error.hpp"
+#	include "core/util/error.hpp"
 
 VKBP_DISABLE_WARNINGS()
-#define STB_IMAGE_WRITE_IMPLEMENTATION
-#include <stb_image_write.h>
+#	define STB_IMAGE_WRITE_IMPLEMENTATION
+#	include <stb_image_write.h>
 VKBP_ENABLE_WARNINGS()
 
-#include "filesystem/filesystem.hpp"
+#	include "filesystem/filesystem.hpp"
+#endif
 
 namespace vkb
 {
@@ -106,7 +108,7 @@ void create_path(const std::string &root, const std::string &path)
 	}
 }
 
-std::vector<uint8_t> read_asset(const std::string &filename)
+std::vector<std::uint8_t> read_asset(const std::string &filename)
 {
 	return vkb::filesystem::get()->read_file_binary(path::get(path::Type::Assets) + filename);
 }
@@ -116,25 +118,25 @@ std::string read_text_file(const std::string &filename)
 	return vkb::filesystem::get()->read_file_string(path::get(path::Type::Shaders) + filename);
 }
 
-std::vector<uint32_t> read_shader_binary_u32(const std::string &filename)
+std::vector<std::uint32_t> read_shader_binary_u32(const std::string &filename)
 {
 	auto buffer = vkb::filesystem::get()->read_file_binary(path::get(path::Type::Shaders) + filename);
-	assert(buffer.size() % sizeof(uint32_t) == 0);
-	auto spirv = std::vector<uint32_t>(reinterpret_cast<uint32_t *>(buffer.data()), reinterpret_cast<uint32_t *>(buffer.data()) + buffer.size() / sizeof(uint32_t));
+	assert(buffer.size() % sizeof(std::uint32_t) == 0);
+	auto spirv = std::vector<std::uint32_t>(reinterpret_cast<std::uint32_t *>(buffer.data()), reinterpret_cast<std::uint32_t *>(buffer.data()) + buffer.size() / sizeof(std::uint32_t));
 	return spirv;
 }
 
-std::vector<uint8_t> read_temp(const std::string &filename)
+std::vector<std::uint8_t> read_temp(const std::string &filename)
 {
 	return vkb::filesystem::get()->read_file_binary(path::get(path::Type::Temp) + filename);
 }
 
-void write_temp(const std::vector<uint8_t> &data, const std::string &filename)
+void write_temp(const std::vector<std::uint8_t> &data, const std::string &filename)
 {
 	vkb::filesystem::get()->write_file(path::get(path::Type::Temp) + filename, data);
 }
 
-void write_image(const uint8_t *data, const std::string &filename, const uint32_t width, const uint32_t height, const uint32_t components, const uint32_t row_stride)
+void write_image(const std::uint8_t *data, const std::string &filename, const std::uint32_t width, const std::uint32_t height, const std::uint32_t components, const std::uint32_t row_stride)
 {
 	stbi_write_png((path::get(path::Type::Screenshots) + filename + ".png").c_str(), width, height, components, data, row_stride);
 }

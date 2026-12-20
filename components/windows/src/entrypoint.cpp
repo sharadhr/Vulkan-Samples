@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
-#include <core/platform/entrypoint.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <core/platform/entrypoint.hpp>
 
-#include "windows/context.hpp"
-#include <Windows.h>
+#	include "windows/context.hpp"
+#	include <Windows.h>
+#endif
 
 std::unique_ptr<vkb::PlatformContext> create_platform_context(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR lpCmdLine, INT nCmdShow)
 {

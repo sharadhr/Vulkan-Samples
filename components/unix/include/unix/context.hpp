@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include <string>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
 
-#include <core/platform/context.hpp>
+#	include <core/platform/context.hpp>
+#endif
 
 namespace vkb
 {

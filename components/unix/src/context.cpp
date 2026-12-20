@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
-#include "unix/context.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "unix/context.hpp"
+#endif
 
 namespace vkb
 {

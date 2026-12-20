@@ -17,15 +17,12 @@
 enable_language(OBJCXX)
 
 vkb__register_component(
-        NAME ios_platform
-        HEADERS
+    NAME ios_platform
+    HEADERS
         include/ios/context.hpp
-        SRC
+    SRC
         src/context.mm
         src/entrypoint.cpp
-        LINK_LIBS
+    LINK_LIBS
         vkb__core
 )
-
-# attach to core
-target_link_libraries(vkb__core INTERFACE vkb__ios_platform)

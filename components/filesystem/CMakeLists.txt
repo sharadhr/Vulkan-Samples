@@ -14,6 +14,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# GCC 9.0 and later has std::filesystem in the stdc++ library
+# Earlier versions require linking against stdc++fs
+set(VKB_FS_STDCXXFS
+    $<$<AND:$<CXX_COMPILER_ID:GNU>,$<VERSION_LESS:$<CXX_COMPILER_VERSION>,9.0>>:stdc++fs>)
+
 vkb__register_component(
     NAME filesystem
     HEADERS
@@ -28,10 +33,15 @@ vkb__register_component(
     LINK_LIBS
         vkb__core
         stb
+    PRIVATE_LINK_LIBS
+        ${VKB_FS_STDCXXFS}
+    CXX_MODULES
+        vkb.filesystem.cppm
+    MODULE_SRC
+        vkb.filesystem.impl.cpp
+    MODULE_LINK_LIBS
+        vkb__core_module
+        stb
+    MODULE_PRIVATE_LINK_LIBS
+        ${VKB_FS_STDCXXFS}
 )
-
-# GCC 9.0 and later has std::filesystem in the stdc++ library
-# Earlier versions require linking against stdc++fs
-if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
-   target_link_libraries(vkb__filesystem PRIVATE stdc++fs)
-endif()

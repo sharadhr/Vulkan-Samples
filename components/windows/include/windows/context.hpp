@@ -17,10 +17,15 @@
 
 #pragma once
 
-#include <string>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
 
-#include <Windows.h>
-#include <core/platform/context.hpp>
+#	ifndef NOMINMAX
+#		define NOMINMAX
+#	endif
+#	include <Windows.h>
+#	include <core/platform/context.hpp>
+#endif
 
 namespace vkb
 {

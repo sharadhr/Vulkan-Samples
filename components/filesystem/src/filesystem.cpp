@@ -15,14 +15,16 @@
  * limitations under the License.
  */
 
-#include "filesystem/filesystem.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "filesystem/filesystem.hpp"
 
-#include <cassert>
+#	include <cassert>
 
-#include "core/platform/context.hpp"
-#include "core/util/error.hpp"
+#	include "core/platform/context.hpp"
+#	include "core/util/error.hpp"
 
-#include "std_filesystem.hpp"
+#	include "std_filesystem.hpp"
+#endif
 
 namespace vkb
 {
@@ -50,7 +52,7 @@ FileSystemPtr get()
 
 void FileSystem::write_file(const Path &path, const std::string &data)
 {
-	write_file(path, std::vector<uint8_t>(data.begin(), data.end()));
+	write_file(path, std::vector<std::uint8_t>(data.begin(), data.end()));
 }
 
 std::string FileSystem::read_file_string(const Path &path)
@@ -59,7 +61,7 @@ std::string FileSystem::read_file_string(const Path &path)
 	return {bin.begin(), bin.end()};
 }
 
-std::vector<uint8_t> FileSystem::read_file_binary(const Path &path)
+std::vector<std::uint8_t> FileSystem::read_file_binary(const Path &path)
 {
 	auto stat = stat_file(path);
 	return read_chunk(path, 0, stat.size);

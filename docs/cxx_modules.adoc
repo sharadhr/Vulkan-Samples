@@ -49,12 +49,12 @@ Minimal CMake 4.5.0-rc1 + Ninja 1.13.2 projects, C++20, Debug and Release, run o
   The VMA implementation lives in the module object exactly once. `vma::functionsFromDispatcher()` works with the
   default dynamic dispatcher, so `VMA_HPP_ENABLE_VOLK` is not needed.
 
-| `fmt` 12.2 + `spdlog` (native-module fork, `cxx20-module-native`)
-| MSVC 19.51
-| Pass with fmt built as `fmt-module` with `FMT_ATTACH_TO_GLOBAL_MODULE` and `FMT_IMPORT_STD`, and spdlog with
-  `SPDLOG_FMT_EXTERNAL` (compiled, not header-only) linked to `fmt-module`. Bundled fmt, or a module-attached fmt,
-  produce conflicting `fmt::` entities. Recommended: the `vkb.core` interface imports only `std` and `fmt`, exports
-  `vkb::logging::*` templates taking `fmt::format_string`, and only its implementation unit imports `spdlog`.
+| `fmt` 12.2.1 + `spdlog` 1.17.0 (upstream)
+| MSVC 19.53, clang-cl 23.1
+| `fmt` is built as `fmt-module` with `FMT_ATTACH_TO_GLOBAL_MODULE` and `FMT_IMPORT_STD` (private). `spdlog` stays on
+  upstream v1.17.0 and is encapsulated completely inside `vkb.core`'s logging implementation unit (backed by
+  `spdlog-fmt-module` in modular builds so classic `fmt.lib` is never linked alongside `fmt-module.lib`). The
+  `vkb.core` interface imports only `std` and `fmt` and exports `vkb::logging::*` templates taking `fmt::format_string`.
 
 | `imgui` (`sharadhr/imgui@cxx-modules`, 1.93.0 WIP)
 | MSVC 19.51

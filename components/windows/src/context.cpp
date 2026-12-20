@@ -15,11 +15,13 @@
  * limitations under the License.
  */
 
-#include "windows/context.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "windows/context.hpp"
 
-#include <Windows.h>
-#include <cassert>
-#include <stdexcept>
+#	include <Windows.h>
+#	include <cassert>
+#	include <stdexcept>
+#endif
 
 namespace vkb
 {

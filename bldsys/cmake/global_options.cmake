@@ -164,15 +164,12 @@ cmake_dependent_option(VKB_BUILD_CXX_MODULES "Build and link the C++20 named mod
 if(VKB_BUILD_CXX_MODULES)
     message(STATUS "Building with C++20 named modules")
     set(VKB_MODULE_PUBLIC_OPTIONS
-        $<$<BOOL:${MSVC}>:/Zc:__cplusplus>
+        $<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/Zc:__cplusplus>
         $<$<CXX_COMPILER_ID:MSVC>:/utf-8>)
-    set(VKB_MODULE_CLANG_CL_OPTIONS)
-    if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND MSVC)
-        list(APPEND VKB_MODULE_CLANG_CL_OPTIONS
-            -Wno-unused-command-line-argument
-            /clang:-Wno-reserved-module-identifier
-            /clang:-Wno-include-angled-in-module-purview)
-    endif()
+    set(VKB_MODULE_CLANG_CL_OPTIONS
+        $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>
+        $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/clang:-Wno-reserved-module-identifier>
+        $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/clang:-Wno-include-angled-in-module-purview>)
 else()
     message(STATUS "Building with classic headers")
 endif()
