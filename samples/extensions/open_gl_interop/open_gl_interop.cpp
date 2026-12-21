@@ -17,15 +17,15 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <glad/glad.h>
-#ifdef VK_USE_PLATFORM_ANDROID_KHR
-#	include <EGL/egl.h>
-#	include <EGL/eglext.h>
-#else
-#	include <GLFW/glfw3.h>
-#	include <GLFW/glfw3native.h>
-#endif
-#include "common/vkb_module_prelude.h"
+#	include <glad/glad.h>
+#	ifdef VK_USE_PLATFORM_ANDROID_KHR
+#		include <EGL/egl.h>
+#		include <EGL/eglext.h>
+#	else
+#		include <GLFW/glfw3.h>
+#		include <GLFW/glfw3native.h>
+#	endif
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -41,12 +41,12 @@ import vkb.framework;
 #include "open_gl_interop.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
+#	include "common/vk_common.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
 
-#include "rendering/subpasses/forward_subpass.h"
+#	include "rendering/subpasses/forward_subpass.h"
 #endif
 
 #include "offscreen_context.h"

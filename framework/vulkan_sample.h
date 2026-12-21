@@ -19,43 +19,43 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/hpp_strings.h"
-#include "common/hpp_utils.h"
+#	include "common/hpp_strings.h"
+#	include "common/hpp_utils.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/debug.h"
+#	include "core/debug.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/hpp_debug.h"
+#	include "core/hpp_debug.h"
 #endif
 #include "gui.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "hpp_gltf_loader.h"
+#	include "hpp_gltf_loader.h"
 #endif
 #include "platform/application.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "platform/window.h"
+#	include "platform/window.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "rendering/render_pipeline.h"
+#	include "rendering/render_pipeline.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/components/camera.h"
+#	include "scene_graph/components/camera.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/script.h"
+#	include "scene_graph/script.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/scripts/animation.h"
+#	include "scene_graph/scripts/animation.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "stats/stats.h"
+#	include "stats/stats.h"
 #endif
 
 #ifndef VKB_MODULE_PURVIEW
-#if defined(PLATFORM__MACOS)
-#	include <TargetConditionals.h>
-#endif
+#	if defined(PLATFORM__MACOS)
+#		include <TargetConditionals.h>
+#	endif
 #endif
 
 namespace vkb

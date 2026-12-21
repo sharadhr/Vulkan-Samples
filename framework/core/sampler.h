@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,10 +18,10 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/helpers.h"
+#	include "common/helpers.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #include "core/vulkan_resource.h"
 

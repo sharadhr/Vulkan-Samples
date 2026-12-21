@@ -19,51 +19,51 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#ifdef _WIN32
-#	pragma comment(linker, "/subsystem:windows")
-#	include <ShellScalingAPI.h>
-#	include <fcntl.h>
-#	include <io.h>
-#	include <windows.h>
+#	ifdef _WIN32
+#		pragma comment(linker, "/subsystem:windows")
+#		include <ShellScalingAPI.h>
+#		include <fcntl.h>
+#		include <io.h>
+#		include <windows.h>
+#	endif
+
+#	include <chrono>
+#	include <iostream>
+#	include <random>
+#	include <sys/stat.h>
 #endif
 
-#include <chrono>
-#include <iostream>
-#include <random>
-#include <sys/stat.h>
-#endif
-
 #ifndef VKB_MODULE_PURVIEW
-#include "camera.h"
+#	include "camera.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_initializers.h"
+#	include "common/vk_initializers.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/buffer.h"
+#	include "core/buffer.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/swapchain.h"
+#	include "core/swapchain.h"
 #endif
 #include "gui.h"
 #include "platform/platform.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "rendering/render_context.h"
+#	include "rendering/render_context.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/components/image.h"
+#	include "scene_graph/components/image.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/components/sampler.h"
+#	include "scene_graph/components/sampler.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/components/texture.h"
+#	include "scene_graph/components/texture.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vertex.h"
+#	include "common/vertex.h"
 #endif
 #include "vulkan_sample.h"
 

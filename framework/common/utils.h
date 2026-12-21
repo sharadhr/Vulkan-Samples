@@ -18,12 +18,12 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/glm_common.h"
+#	include "common/glm_common.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "glm/gtx/quaternion.hpp"
+#	include "glm/gtx/quaternion.hpp"
 
-#include "filesystem/legacy.h"
+#	include "filesystem/legacy.h"
 #endif
 #include "rendering/pipeline_state.h"
 #include "rendering/render_context.h"

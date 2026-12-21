@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -48,3 +50,5 @@ import vkb.rendering;
 #define VKB_MODULE_PURVIEW 1
 #include "gltf_loader.cpp"
 #include "rendering/subpasses/lighting_subpass.cpp"
+
+// clang-format on

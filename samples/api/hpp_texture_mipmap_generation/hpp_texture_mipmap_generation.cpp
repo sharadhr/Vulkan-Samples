@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2022-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -20,8 +20,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <ktx.h>
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
 
 import std.compat;
 import fmt;
@@ -36,10 +36,10 @@ import vkb.framework;
 
 #include "hpp_texture_mipmap_generation.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "common/hpp_vk_common.h"
-#include "common/ktx_common.h"
-#include "common/vk_initializers.h"
-#include "core/command_pool.h"
+#	include "common/hpp_vk_common.h"
+#	include "common/ktx_common.h"
+#	include "common/vk_initializers.h"
+#	include "core/command_pool.h"
 #endif
 
 HPPTextureMipMapGeneration::HPPTextureMipMapGeneration()

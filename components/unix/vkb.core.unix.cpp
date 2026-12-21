@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module vkb.core;
 
 import std;
@@ -23,3 +25,5 @@ import std;
 #include "unix/context.hpp"
 #include "src/context.cpp"
 #include "src/entrypoint.cpp"
+
+// clang-format on

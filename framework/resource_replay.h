@@ -19,8 +19,8 @@
 
 #include "resource_record.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <functional>
-#include <sstream>
+#	include <functional>
+#	include <sstream>
 #endif
 
 namespace vkb

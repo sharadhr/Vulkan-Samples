@@ -21,7 +21,7 @@
 #include "core/command_pool_base.h"
 #include "core/device.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <vulkan/vulkan.hpp>
+#	include <vulkan/vulkan.hpp>
 #endif
 
 namespace vkb
@@ -68,8 +68,9 @@ class CommandPool : private vkb::core::CommandPoolBase
 	vkb::rendering::RenderFrame<bindingType>              *get_render_frame();
 	vkb::CommandBufferResetMode                            get_reset_mode() const;
 	size_t                                                 get_thread_index() const;
-	std::shared_ptr<vkb::core::CommandBuffer<bindingType>> request_command_buffer(CommandBufferLevelType level = default_command_buffer_level());
-	void                                                   reset_pool();
+	std::shared_ptr<vkb::core::CommandBuffer<bindingType>>
+	     request_command_buffer(CommandBufferLevelType level = default_command_buffer_level());
+	void reset_pool();
 
   private:
 	static constexpr CommandBufferLevelType default_command_buffer_level()

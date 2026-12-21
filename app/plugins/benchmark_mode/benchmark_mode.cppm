@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include "common/vkb_module_prelude.h"
@@ -29,3 +31,4 @@ export
 {
 #include "benchmark_mode.h"
 }
+// clang-format on

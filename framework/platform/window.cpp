@@ -16,9 +16,9 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "window.h"
+#	include "window.h"
 
-#include "platform/platform.h"
+#	include "platform/platform.h"
 #endif
 
 namespace vkb

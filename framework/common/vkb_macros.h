@@ -42,8 +42,10 @@
 		}                               \
 	} while (0)
 
-#define REQUEST_OPTIONAL_FEATURE(gpu, Feature, flag) gpu.request_optional_feature<Feature>(&Feature::flag, #Feature, #flag)
-#define REQUEST_REQUIRED_FEATURE(gpu, Feature, flag) gpu.request_required_feature<Feature>(&Feature::flag, #Feature, #flag)
+#define REQUEST_OPTIONAL_FEATURE(gpu, Feature, flag) \
+	gpu.request_optional_feature<Feature>(&Feature::flag, #Feature, #flag)
+#define REQUEST_REQUIRED_FEATURE(gpu, Feature, flag) \
+	gpu.request_required_feature<Feature>(&Feature::flag, #Feature, #flag)
 
 #define KHR_LIGHTS_PUNCTUAL_EXTENSION "KHR_lights_punctual"
 #define KHR_GAUSSIAN_SPLATTING_EXTENSION "KHR_gaussian_splatting"

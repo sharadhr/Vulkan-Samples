@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2024, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -29,7 +29,7 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 
 #endif
 #define OBJECT_INSTANCES 125

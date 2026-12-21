@@ -16,8 +16,8 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "hpp_pipeline_layout.h"
-#include "core/device.h"
+#	include "hpp_pipeline_layout.h"
+#	include "core/device.h"
 #endif
 
 namespace vkb

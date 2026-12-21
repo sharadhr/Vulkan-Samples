@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2024, Holochip
+/* Copyright (c) 2021-2026, Holochip
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,10 +18,10 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "ktx.h"
+#	include "ktx.h"
 
-#include "api_vulkan_sample.h"
-#include "scene_graph/components/camera.h"
+#	include "api_vulkan_sample.h"
+#	include "scene_graph/components/camera.h"
 
 #endif
 class TextureCompressionComparison : public vkb::VulkanSampleC

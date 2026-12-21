@@ -22,7 +22,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -38,8 +38,8 @@ import vkb.framework;
 #include "descriptor_buffer_basic.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "core/buffer.h"
-#include "scene_graph/components/sub_mesh.h"
+#	include "core/buffer.h"
+#	include "scene_graph/components/sub_mesh.h"
 
 #endif
 DescriptorBufferBasic::DescriptorBufferBasic()

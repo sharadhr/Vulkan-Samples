@@ -16,14 +16,14 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "lighting_subpass.h"
+#	include "lighting_subpass.h"
 
-#include "buffer_pool.h"
-#include "core/command_buffer.h"
-#include "rendering/render_context.h"
-#include "resource_cache.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/scene.h"
+#	include "buffer_pool.h"
+#	include "core/command_buffer.h"
+#	include "rendering/render_context.h"
+#	include "resource_cache.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/scene.h"
 #endif
 
 namespace vkb

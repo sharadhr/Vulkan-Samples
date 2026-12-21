@@ -18,8 +18,8 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <string>
-#include <vector>
+#	include <string>
+#	include <vector>
 #endif
 
 #include "platform/app_info.h"

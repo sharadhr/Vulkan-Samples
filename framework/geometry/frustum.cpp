@@ -1,4 +1,4 @@
-/* Copyright (c) 2019, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,7 +16,7 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "frustum.h"
+#	include "frustum.h"
 #endif
 
 namespace vkb

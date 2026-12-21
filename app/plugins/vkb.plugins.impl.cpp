@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include "common/vkb_module_prelude.h"
@@ -59,3 +61,5 @@ import vkb.framework;
 #include "stop_after/stop_after.cpp"
 #include "user_interface_options/user_interface_options.cpp"
 #include "window_options/window_options.cpp"
+
+// clang-format on

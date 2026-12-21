@@ -18,9 +18,9 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
-#include "rendering/render_pipeline.h"
-#include "scene_graph/components/camera.h"
+#	include "api_vulkan_sample.h"
+#	include "rendering/render_pipeline.h"
+#	include "scene_graph/components/camera.h"
 #endif
 
 #define CL_FUNCTION_DEFINITIONS

@@ -16,10 +16,10 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "framebuffer.h"
-#include "core/image_view.h"
-#include "device.h"
-#include "rendering/render_target.h"
+#	include "framebuffer.h"
+#	include "core/image_view.h"
+#	include "device.h"
+#	include "rendering/render_target.h"
 #endif
 
 namespace vkb

@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2024, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -29,7 +29,7 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include <hpp_api_vulkan_sample.h>
+#	include <hpp_api_vulkan_sample.h>
 
 #endif
 #define OBJECT_INSTANCES 125

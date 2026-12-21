@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2023, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,7 +16,7 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "debug_info.h"
+#	include "debug_info.h"
 #endif
 
 namespace vkb

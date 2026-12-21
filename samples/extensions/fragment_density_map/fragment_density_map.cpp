@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -31,10 +31,10 @@ import vkb.framework;
 
 #include "fragment_density_map.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
-#include "scene_graph/components/mesh.h"
-#include <string>
-#include <vulkan/vulkan_core.h>
+#	include "api_vulkan_sample.h"
+#	include "scene_graph/components/mesh.h"
+#	include <string>
+#	include <vulkan/vulkan_core.h>
 
 #endif
 template <typename THandle>

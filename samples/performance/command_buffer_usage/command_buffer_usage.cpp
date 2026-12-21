@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,18 +32,18 @@ import vkb.framework;
 #include "command_buffer_usage.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include <algorithm>
-#include <numeric>
+#	include <algorithm>
+#	include <numeric>
 
-#include "core/debug.h"
-#include "core/device.h"
-#include "core/pipeline_layout.h"
-#include "core/shader_module.h"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
+#	include "core/debug.h"
+#	include "core/device.h"
+#	include "core/pipeline_layout.h"
+#	include "core/shader_module.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
 
-#include "stats/stats.h"
+#	include "stats/stats.h"
 
 #endif
 CommandBufferUsage::CommandBufferUsage()

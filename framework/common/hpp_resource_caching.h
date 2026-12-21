@@ -18,7 +18,7 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/hpp_vk_common.h"
+#	include "common/hpp_vk_common.h"
 #endif
 #include "core/hpp_descriptor_set.h"
 #include "core/hpp_image_view.h"
@@ -26,7 +26,7 @@
 #include "hpp_resource_record.h"
 #include "resource_caching.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <vulkan/vulkan_hash.hpp>
+#	include <vulkan/vulkan_hash.hpp>
 #endif
 
 namespace std

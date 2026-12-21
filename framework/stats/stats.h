@@ -20,16 +20,16 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <future>
+#	include <future>
 
-#include "core/util/profiling.hpp"
+#	include "core/util/profiling.hpp"
 #endif
 #include "stats/frame_time_stats_provider.h"
 #include "stats/stats_common.h"
 #include "stats/stats_provider.h"
 #include "stats/vulkan_stats_provider.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "timer.h"
+#	include "timer.h"
 #endif
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
 #	include "stats/hwcpipe_stats_provider.h"

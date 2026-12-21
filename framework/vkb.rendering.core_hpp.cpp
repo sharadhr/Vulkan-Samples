@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -46,3 +48,5 @@ import vkb.common;
 #include "core/hpp_queue.cpp"
 #include "core/hpp_sampler.cpp"
 #include "core/hpp_swapchain.cpp"
+
+// clang-format on

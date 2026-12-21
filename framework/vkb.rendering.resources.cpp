@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -51,3 +53,5 @@ import vkb.common;
 #include "rendering/postprocessing_pipeline.cpp"
 #include "rendering/postprocessing_pass.cpp"
 #include "rendering/postprocessing_renderpass.cpp"
+
+// clang-format on

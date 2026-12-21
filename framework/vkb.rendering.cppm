@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -178,3 +180,5 @@ export
 #include "scene_graph/components/image/stb.h"
 #include "scene_graph/scripts/free_camera.h"
 #include "scene_graph/scripts/node_animation.h"
+
+// clang-format on

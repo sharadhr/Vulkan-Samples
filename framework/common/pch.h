@@ -36,8 +36,8 @@
 #include <unordered_map>
 #include <vector>
 
-#include <fmt/format.h>
 #include "core/util/logging.hpp"
+#include <fmt/format.h>
 
 #include <vulkan/vulkan.hpp>
 

@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #ifndef NOMINMAX
@@ -32,3 +34,5 @@ import std;
 #include "windows/context.hpp"
 #include "src/context.cpp"
 #include "src/entrypoint.cpp"
+
+// clang-format on

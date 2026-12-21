@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,9 +32,9 @@ import vkb.framework;
 #include "swapchain_present_timing.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
+#	include "common/vk_common.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
 
 #endif
 /**

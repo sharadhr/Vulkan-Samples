@@ -16,12 +16,12 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "resource_replay.h"
-#include "common/vk_common.h"
-#include "core/util/logging.hpp"
-#include "rendering/pipeline_state.h"
-#include "rendering/render_target.h"
-#include "resource_cache.h"
+#	include "resource_replay.h"
+#	include "common/vk_common.h"
+#	include "core/util/logging.hpp"
+#	include "rendering/pipeline_state.h"
+#	include "rendering/render_target.h"
+#	include "resource_cache.h"
 #endif
 
 namespace vkb

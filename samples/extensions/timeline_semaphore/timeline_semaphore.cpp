@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -31,7 +31,7 @@ import vkb.framework;
 
 #include "timeline_semaphore.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_initializers.h"
+#	include "common/vk_initializers.h"
 
 #endif
 // What we're trying to demonstrate here is:

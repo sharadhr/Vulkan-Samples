@@ -21,8 +21,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
-#include "vulkan_profiles.hpp"
+#	include "common/vkb_module_prelude.h"
+#	include "vulkan_profiles.hpp"
 
 import std.compat;
 import fmt;
@@ -38,10 +38,10 @@ import vkb.framework;
 #include "profiles.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "core/command_pool.h"
-#include "core/queue.h"
-#include "fence_pool.h"
+#	include "common/vk_common.h"
+#	include "core/command_pool.h"
+#	include "core/queue.h"
+#	include "fence_pool.h"
 
 // The Vulkan Profiles library is part of the SDK and has been copied to the sample's folder for convenience
 #include "vulkan_profiles.hpp"

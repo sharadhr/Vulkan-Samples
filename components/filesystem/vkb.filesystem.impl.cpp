@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -35,3 +37,5 @@ import vkb.core;
 #include "src/filesystem.cpp"
 #include "src/std_filesystem.cpp"
 #include "src/legacy.cpp"
+
+// clang-format on

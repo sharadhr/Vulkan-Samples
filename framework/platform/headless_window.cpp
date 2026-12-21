@@ -16,8 +16,8 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "headless_window.h"
-#include "common/macros.h"
+#	include "headless_window.h"
+#	include "common/macros.h"
 #endif
 
 namespace vkb

@@ -18,10 +18,10 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/optional.h"
+#	include "common/optional.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #include "core/instance.h"
 

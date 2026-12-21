@@ -1,5 +1,5 @@
-/* Copyright (c) 2023-2025, Sascha Willems
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2023-2026, Sascha Willems
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -19,7 +19,7 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "platform/plugins/plugin_base.h"
+#	include "platform/plugins/plugin_base.h"
 #endif
 
 namespace plugins

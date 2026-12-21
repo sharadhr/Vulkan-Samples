@@ -17,20 +17,20 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 
-#include "core/device.h"
-#include "core/swapchain.h"
-#include "gltf_loader.h"
-#include "scene_graph/components/image.h"
-#include "scene_graph/components/sampler.h"
-#include "scene_graph/components/sub_mesh.h"
-#include "scene_graph/components/texture.h"
+#	include "core/device.h"
+#	include "core/swapchain.h"
+#	include "gltf_loader.h"
+#	include "scene_graph/components/image.h"
+#	include "scene_graph/components/sampler.h"
+#	include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/components/texture.h"
 
-#ifndef VKB_USE_CXX_MODULES
-#	define VMA_IMPLEMENTATION
-#	include <vk_mem_alloc.h>
-#endif
+#	ifndef VKB_USE_CXX_MODULES
+#		define VMA_IMPLEMENTATION
+#		include <vk_mem_alloc.h>
+#	endif
 #endif
 
 bool ApiVulkanSample::prepare(const vkb::ApplicationOptions &options)

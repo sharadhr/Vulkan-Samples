@@ -19,7 +19,7 @@
 
 #include "buffer_pool.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "common/hpp_resource_caching.h"
+#	include "common/hpp_resource_caching.h"
 #endif
 #include "core/command_pool.h"
 #include "core/hpp_queue.h"

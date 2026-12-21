@@ -16,10 +16,10 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "sub_mesh.h"
+#	include "sub_mesh.h"
 
-#include "material.h"
-#include "rendering/subpass.h"
+#	include "material.h"
+#	include "rendering/subpass.h"
 #endif
 
 namespace vkb

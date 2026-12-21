@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,7 +32,7 @@ import vkb.framework;
 #include "simple_tensor_and_data_graph.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include <gui.h>
+#	include <gui.h>
 
 #endif
 SimpleTensorAndDataGraph::~SimpleTensorAndDataGraph()

@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, Sascha Willems
+/* Copyright (c) 2021-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -22,9 +22,9 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include <ktx.h>
+#	include <ktx.h>
 
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 #endif
 
 class SeparateImageSampler : public ApiVulkanSample

@@ -16,15 +16,15 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#define CL_USE_DEPRECATED_OPENCL_1_2_APIS
-#define CL_TARGET_OPENCL_VERSION 300
-#include <CL/cl_ext.h>
-#include <CL/opencl.h>
-#include "common/vkb_module_prelude.h"
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-#	include <aclapi.h>
-#	include <dxgi1_2.h>
-#endif
+#	define CL_USE_DEPRECATED_OPENCL_1_2_APIS
+#	define CL_TARGET_OPENCL_VERSION 300
+#	include "common/vkb_module_prelude.h"
+#	include <CL/cl_ext.h>
+#	include <CL/opencl.h>
+#	ifdef VK_USE_PLATFORM_WIN32_KHR
+#		include <aclapi.h>
+#		include <dxgi1_2.h>
+#	endif
 
 import std.compat;
 import fmt;
@@ -40,15 +40,15 @@ import vkb.framework;
 #include "open_cl_interop.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "gui.h"
+#	include "common/vk_common.h"
+#	include "gui.h"
 
-#include <sstream>
+#	include <sstream>
 
-#ifdef VK_USE_PLATFORM_WIN32_KHR
-#	include <aclapi.h>
-#	include <dxgi1_2.h>
-#endif
+#	ifdef VK_USE_PLATFORM_WIN32_KHR
+#		include <aclapi.h>
+#		include <dxgi1_2.h>
+#	endif
 #endif
 
 #ifdef _WIN32

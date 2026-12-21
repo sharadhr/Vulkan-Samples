@@ -1,5 +1,5 @@
-/* Copyright (c) 2022-2025, Sascha Willems
- * Copyright (c) 2024-2025, Arm Limited and Contributors
+/* Copyright (c) 2022-2026, Sascha Willems
+ * Copyright (c) 2024-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -23,9 +23,9 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 #endif
 
 class Profiles : public ApiVulkanSample

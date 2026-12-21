@@ -16,8 +16,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <spirv_glsl.hpp>
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
+#	include <spirv_glsl.hpp>
 
 import std.compat;
 import fmt;
@@ -33,9 +33,9 @@ import vkb.framework;
 #include "tensor_and_data_graph_common.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include <list>
-#include <rendering/render_context.h>
-#include <spirv_glsl.hpp>
+#	include <list>
+#	include <rendering/render_context.h>
+#	include <spirv_glsl.hpp>
 #endif
 
 void write_descriptor_set(VkDevice                                                 device,

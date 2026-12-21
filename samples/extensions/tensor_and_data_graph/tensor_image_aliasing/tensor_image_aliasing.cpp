@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,12 +32,12 @@ import vkb.framework;
 #include "tensor_image_aliasing.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "gltf_loader.h"
-#include "gui.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "stats/stats.h"
+#	include "common/vk_common.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "stats/stats.h"
 
 #endif
 uint32_t TensorImageAliasing::get_api_version() const

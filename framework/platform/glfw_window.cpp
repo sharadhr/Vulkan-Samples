@@ -16,17 +16,17 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "glfw_window.h"
+#	include "glfw_window.h"
 
-#include <unordered_map>
+#	include <unordered_map>
 
-#define GLFW_INCLUDE_NONE
-#include <GLFW/glfw3.h>
-#include <GLFW/glfw3native.h>
-#include <fmt/format.h>
+#	define GLFW_INCLUDE_NONE
+#	include <GLFW/glfw3.h>
+#	include <GLFW/glfw3native.h>
+#	include <fmt/format.h>
 
-#include "core/util/logging.hpp"
-#include "platform/platform.h"
+#	include "core/util/logging.hpp"
+#	include "platform/platform.h"
 #endif
 
 namespace vkb

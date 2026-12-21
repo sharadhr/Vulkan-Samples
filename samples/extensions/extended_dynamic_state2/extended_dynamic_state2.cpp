@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -30,17 +30,17 @@ import vkb.framework;
 #endif
 
 #ifndef VKB_USE_CXX_MODULES
-#include <memory>
-#include <string>
-#include <vector>
+#	include <memory>
+#	include <string>
+#	include <vector>
 
 #endif
 #include "extended_dynamic_state2.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "gltf_loader.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/sub_mesh.h"
+#	include "gltf_loader.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/sub_mesh.h"
 
 #endif
 ExtendedDynamicState2::ExtendedDynamicState2()

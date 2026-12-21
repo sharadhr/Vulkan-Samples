@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2023-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -20,7 +20,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -35,7 +35,7 @@ import vkb.framework;
 
 #include "hpp_timestamp_queries.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "core/hpp_queue.h"
+#	include "core/hpp_queue.h"
 
 #endif
 HPPTimestampQueries::HPPTimestampQueries()

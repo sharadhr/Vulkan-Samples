@@ -18,31 +18,31 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <algorithm>
-#include <array>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <fstream>
-#include <functional>
-#include <iterator>
-#include <map>
-#include <memory>
-#include <queue>
-#include <set>
-#include <sstream>
-#include <string>
-#include <unordered_map>
-#include <unordered_set>
-#include <vector>
+#	include <algorithm>
+#	include <array>
+#	include <cstdio>
+#	include <cstdlib>
+#	include <cstring>
+#	include <fstream>
+#	include <functional>
+#	include <iterator>
+#	include <map>
+#	include <memory>
+#	include <queue>
+#	include <set>
+#	include <sstream>
+#	include <string>
+#	include <unordered_map>
+#	include <unordered_set>
+#	include <vector>
 #endif
 
 #ifndef VKB_MODULE_PURVIEW
-#include "core/util/hash.hpp"
+#	include "core/util/hash.hpp"
 #endif
 #include "common/glm_common.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <glm/gtx/hash.hpp>
+#	include <glm/gtx/hash.hpp>
 #endif
 
 namespace vkb

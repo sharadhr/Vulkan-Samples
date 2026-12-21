@@ -16,9 +16,9 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "android_window.h"
+#	include "android_window.h"
 
-#include "platform/android/android_platform.h"
+#	include "platform/android/android_platform.h"
 #endif
 
 namespace vkb

@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2024, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,7 +16,7 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "camera.h"
+#	include "camera.h"
 #endif
 
 namespace vkb

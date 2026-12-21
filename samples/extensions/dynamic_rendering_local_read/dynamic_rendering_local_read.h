@@ -19,8 +19,8 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
-#include "gltf_loader.h"
+#	include "api_vulkan_sample.h"
+#	include "gltf_loader.h"
 
 #endif
 // Can be used to toggle between renderpasses + subpasses and dynamic rendering + local read

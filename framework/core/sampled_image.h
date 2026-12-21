@@ -20,7 +20,7 @@
 #include "core/image.h"
 #include "core/sampler.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <memory>
+#	include <memory>
 #endif
 
 namespace vkb

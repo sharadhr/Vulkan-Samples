@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2023-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,9 +17,9 @@
 
 #pragma once
 
-#include "descriptor_set.h"
 #include "core/hpp_descriptor_pool.h"
 #include "core/hpp_descriptor_set_layout.h"
+#include "descriptor_set.h"
 
 namespace vkb
 {

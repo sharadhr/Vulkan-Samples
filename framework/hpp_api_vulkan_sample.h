@@ -19,9 +19,9 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "camera.h"
-#include "scene_graph/components/hpp_image.h"
-#include "scene_graph/components/hpp_sub_mesh.h"
+#	include "camera.h"
+#	include "scene_graph/components/hpp_image.h"
+#	include "scene_graph/components/hpp_sub_mesh.h"
 #endif
 
 #include "vulkan_sample.h"

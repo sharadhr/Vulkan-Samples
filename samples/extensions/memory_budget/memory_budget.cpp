@@ -22,7 +22,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -38,7 +38,7 @@ import vkb.plugins;
 
 #include "memory_budget.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "benchmark_mode/benchmark_mode.h"
+#	include "benchmark_mode/benchmark_mode.h"
 #endif
 
 MemoryBudget::MemoryBudget()

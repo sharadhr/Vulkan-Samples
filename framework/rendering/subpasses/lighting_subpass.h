@@ -18,16 +18,16 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "buffer_pool.h"
+#	include "buffer_pool.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/glm_common.h"
+#	include "common/glm_common.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "rendering/subpass.h"
+#	include "rendering/subpass.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/scene.h"
+#	include "scene_graph/scene.h"
 #endif
 
 namespace vkb

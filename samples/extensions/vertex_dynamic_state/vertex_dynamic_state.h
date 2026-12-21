@@ -18,7 +18,7 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 
 #endif
 class VertexDynamicState : public ApiVulkanSample
