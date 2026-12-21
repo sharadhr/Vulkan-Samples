@@ -27,7 +27,7 @@ add_sample_with_tags(
         NAME "Memory Budget"
         DESCRIPTION "Modifications were created by Holochip Corporation. Physical device memory usage/budget are displayed using memory budget extension features."
     LIBS
-        plugins
+        $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>
     SHADER_FILES_GLSL
         "instancing/glsl/instancing.vert"
         "instancing/glsl/instancing.frag"

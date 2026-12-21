@@ -21,10 +21,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include "core/buffer.h"
 #include "geometry/frustum.h"
 
+#endif
 class TerrainTessellation : public ApiVulkanSample
 {
   public:

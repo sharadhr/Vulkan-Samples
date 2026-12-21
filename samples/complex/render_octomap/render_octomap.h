@@ -17,18 +17,21 @@
 #ifndef RENDER_OCTOMAP_H
 #define RENDER_OCTOMAP_H
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include "scene_graph/node.h"
 #include <chrono>
 #include <functional>
 #include <memory>
 #include <vector>
+#endif
 
 namespace octomap
 {
 class OcTree;
 }
 
+#ifndef VKB_USE_CXX_MODULES
 namespace vkb
 {
 namespace scene_graph
@@ -44,6 +47,7 @@ class SubMesh;
 }        // namespace sg
 
 }        // namespace vkb
+#endif
 
 class RenderOctomap : public ApiVulkanSample
 {

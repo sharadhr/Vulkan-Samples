@@ -17,9 +17,11 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <list>
 
+#endif
 class SparseImage : public ApiVulkanSample
 {
   public:

@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "rendering/render_pipeline.h"
 #include "scene_graph/components/perspective_camera.h"
 #include "vulkan_sample.h"
 
+#endif
 /**
  * @brief The Subpasses sample shows how a significant amount of bandwidth
  *        (L2 cache ext reads and writes) can be saved, by using sub-passes instead

@@ -17,11 +17,13 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "rendering/render_pipeline.h"
 #include "scene_graph/components/camera.h"
 #include "scene_graph/components/perspective_camera.h"
 #include "vulkan_sample.h"
 
+#endif
 class WaitIdle : public vkb::VulkanSampleC
 {
   public:

@@ -15,7 +15,27 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "octomap/octomap.h"
+#define TINYGLTF_NO_STB_IMAGE
+#define TINYGLTF_NO_STB_IMAGE_WRITE
+#define TINYGLTF_NO_EXTERNAL_IMAGE
+#include <tiny_gltf.h>
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "render_octomap.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "core/util/logging.hpp"
 #include "filesystem/legacy.h"
 #include "gltf_loader.h"
@@ -29,6 +49,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <tiny_gltf.h>
+#endif
 
 // KHR_gaussian_splatting extension name
 #define GLTF_KHR_GAUSSIAN_SPLATTING_EXTENSION "KHR_gaussian_splatting"

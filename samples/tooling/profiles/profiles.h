@@ -22,9 +22,11 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 
 #include "api_vulkan_sample.h"
+#endif
 
 class Profiles : public ApiVulkanSample
 {

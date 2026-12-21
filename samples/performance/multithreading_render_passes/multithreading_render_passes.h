@@ -17,12 +17,14 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "core/command_buffer.h"
 #include "rendering/render_pipeline.h"
 #include "rendering/subpasses/forward_subpass.h"
 #include "scene_graph/components/camera.h"
 #include "vulkan_sample.h"
 
+#endif
 struct alignas(16) ShadowUniform
 {
 	glm::mat4 shadowmap_projection_matrix;        // Projection matrix used to render shadowmap

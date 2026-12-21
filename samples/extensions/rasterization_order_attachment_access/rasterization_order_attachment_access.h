@@ -17,9 +17,11 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <vector>
 
+#endif
 /**
  * @brief Demonstrates VK_EXT_rasterization_order_attachment_access
  *

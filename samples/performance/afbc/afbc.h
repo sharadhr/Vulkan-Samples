@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "rendering/render_pipeline.h"
 #include "scene_graph/components/camera.h"
 #include "timer.h"
 #include "vulkan_sample.h"
+#endif
 
 /**
  * @brief Using framebuffer compression to reduce bandwidth

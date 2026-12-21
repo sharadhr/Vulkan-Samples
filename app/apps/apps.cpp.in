@@ -16,7 +16,7 @@
  */
 
 // Generated file by CMake. Don't edit.
-#include "apps.h"
+@APPS_MODULE_PREAMBLE@
 
 @SAMPLE_INCLUDE_FILES@
 

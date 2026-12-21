@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <random>
 #include <vector>
 
+#endif
 class DescriptorIndexing : public ApiVulkanSample
 {
   public:

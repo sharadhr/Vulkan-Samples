@@ -17,9 +17,11 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <string>
 
+#endif
 // Minimal sample that demonstrates VK_KHR_pipeline_binary usage by creating a
 // trivial compute pipeline, querying the pipeline key, and (if supported)
 // capturing its pipeline binary.

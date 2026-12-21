@@ -19,6 +19,21 @@
  * Separate samplers and image to draw a single image with different sampling options
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include <ktx.h>
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "separate_image_sampler.h"
 
 SeparateImageSampler::SeparateImageSampler()

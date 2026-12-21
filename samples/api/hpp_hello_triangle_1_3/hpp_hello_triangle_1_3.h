@@ -17,11 +17,13 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "platform/application.h"
 #include "platform/window.h"
 
 #include <vulkan/vulkan.hpp>
 
+#endif
 /**
  * @brief A self-contained (minimal use of framework) sample that illustrates
  * the rendering of a triangle

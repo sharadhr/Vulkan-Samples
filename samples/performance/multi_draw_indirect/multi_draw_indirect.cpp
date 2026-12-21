@@ -15,7 +15,22 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "multi_draw_indirect.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "gltf_loader.h"
 #include "ktx.h"
 #include "scene_graph/components/camera.h"
@@ -24,6 +39,7 @@
 #include "scene_graph/components/mesh.h"
 #include "scene_graph/components/pbr_material.h"
 
+#endif
 namespace
 {
 template <typename T>
@@ -123,7 +139,7 @@ void MultiDrawIndirect::request_gpu_features(vkb::core::PhysicalDeviceC &gpu)
 
 	if (physical_device_properties.limits.maxPerStageDescriptorSamplers < 128)
 	{
-		throw std::runtime_error(fmt::format(FMT_STRING("This sample requires at least 128 descriptor samplers, but device only supports {:d}"), physical_device_properties.limits.maxPerStageDescriptorSamplers));
+		throw std::runtime_error(fmt::format("This sample requires at least 128 descriptor samplers, but device only supports {:d}", physical_device_properties.limits.maxPerStageDescriptorSamplers));
 	}
 }
 

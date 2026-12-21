@@ -17,9 +17,11 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "vulkan_sample.h"
 #include <scene_graph/components/camera.h>
 
+#endif
 /**
  * @brief Using triple buffering over double buffering, using Vulkan-Hpp
  */

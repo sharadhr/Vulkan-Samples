@@ -17,12 +17,14 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "rendering/render_pipeline.h"
 #include "rendering/subpasses/forward_subpass.h"
 #include "scene_graph/components/camera.h"
 #include "timer.h"
 #include "vulkan_sample.h"
 
+#endif
 /**
  * @brief Using multiple queues to achieve more parallelism on the GPU
  */

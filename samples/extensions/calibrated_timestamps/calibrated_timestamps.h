@@ -21,8 +21,10 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 
+#endif
 static std::string time_domain_to_string(VkTimeDomainEXT input_time_domain);        // this returns a string the input time domain Enum value
 
 class CalibratedTimestamps : public ApiVulkanSample

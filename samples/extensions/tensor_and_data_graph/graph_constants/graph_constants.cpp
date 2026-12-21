@@ -15,12 +15,28 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "graph_constants.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include <gui.h>
 #include <iomanip>
 #include <sstream>
 
+#endif
 GraphConstants::~GraphConstants()
 {
 	if (data_graph_pipeline_descriptor_set != VK_NULL_HANDLE)

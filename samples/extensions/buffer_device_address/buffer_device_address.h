@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <memory>
 #include <vector>
 
+#endif
 class BufferDeviceAddress : public ApiVulkanSample
 {
   public:

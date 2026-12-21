@@ -18,9 +18,11 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "ktx.h"
 #include "vulkan_sample.h"
 
+#endif
 class HPPTextureCompressionComparison : public vkb::VulkanSample<vkb::BindingType::Cpp>
 {
   public:

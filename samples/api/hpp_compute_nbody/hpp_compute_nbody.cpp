@@ -19,11 +19,30 @@
  * Compute shader N-body simulation using two passes and shared compute shader memory, using vulkan.hpp
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+import vkb.plugins;
+#endif
+
 #include "hpp_compute_nbody.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "benchmark_mode/benchmark_mode.h"
+#endif
+#ifndef VKB_USE_CXX_MODULES
 #include "core/command_pool.h"
 #include <random>
 
+#endif
 HPPComputeNBody::HPPComputeNBody()
 {
 	title = "Compute shader N-body system";

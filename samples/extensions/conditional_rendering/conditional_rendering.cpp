@@ -19,13 +19,29 @@
  * Using VK_EXT_conditional_rendering, which executes or discards draw commands based on values sourced from a buffer
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "conditional_rendering.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "gltf_loader.h"
 #include "scene_graph/components/mesh.h"
 #include "scene_graph/components/pbr_material.h"
 #include "scene_graph/components/sub_mesh.h"
 
+#endif
 ConditionalRendering::ConditionalRendering()
 {
 	title = "Conditional rendering";

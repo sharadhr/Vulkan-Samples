@@ -23,9 +23,11 @@
 
 #define USE_FRAMEWORK_ACCELERATION_STRUCTURE
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <core/acceleration_structure.h>
 
+#endif
 class RaytracingExtended : public ApiVulkanSample
 {
   public:

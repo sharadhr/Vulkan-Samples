@@ -17,13 +17,16 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <core/acceleration_structure.h>
 
 #include <json.hpp>
+#endif
 
 using json = nlohmann::json;
 
+#ifndef VKB_USE_CXX_MODULES
 namespace vkb
 {
 namespace sg
@@ -35,6 +38,7 @@ class SubMesh;
 class Camera;
 }        // namespace sg
 }        // namespace vkb
+#endif
 
 class MobileNerf : public ApiVulkanSample
 {

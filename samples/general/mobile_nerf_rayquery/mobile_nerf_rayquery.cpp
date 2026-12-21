@@ -15,7 +15,23 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include <json.hpp>
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "mobile_nerf_rayquery.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "filesystem/legacy.h"
 #include "glm/gtx/matrix_decompose.hpp"
 #include "gltf_loader.h"
@@ -24,6 +40,7 @@
 #include "scene_graph/components/material.h"
 #include "scene_graph/components/mesh.h"
 #include "scene_graph/components/perspective_camera.h"
+#endif
 
 namespace
 {

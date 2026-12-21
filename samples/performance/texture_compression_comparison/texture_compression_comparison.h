@@ -17,11 +17,13 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "ktx.h"
 
 #include "api_vulkan_sample.h"
 #include "scene_graph/components/camera.h"
 
+#endif
 class TextureCompressionComparison : public vkb::VulkanSampleC
 {
   public:

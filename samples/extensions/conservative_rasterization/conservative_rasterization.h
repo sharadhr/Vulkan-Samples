@@ -25,8 +25,10 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 
+#endif
 #define FB_COLOR_FORMAT VK_FORMAT_R8G8B8A8_UNORM
 #define ZOOM_FACTOR 16
 

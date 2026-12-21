@@ -19,11 +19,28 @@
  * Runtime mip map generation, using vulkan.hpp
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include <ktx.h>
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "hpp_texture_mipmap_generation.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "common/hpp_vk_common.h"
 #include "common/ktx_common.h"
 #include "common/vk_initializers.h"
 #include "core/command_pool.h"
+#endif
 
 HPPTextureMipMapGeneration::HPPTextureMipMapGeneration()
 {
