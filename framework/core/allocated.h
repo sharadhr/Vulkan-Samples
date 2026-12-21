@@ -20,14 +20,14 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/macros.h"
-#include "common/vk_common.h"
-#include "common/vulkan_exception.h"
+#	include "common/macros.h"
+#	include "common/vk_common.h"
+#	include "common/vulkan_exception.h"
 #endif
 #include "core/physical_device.h"
 #include "core/vulkan_resource.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <vk_mem_alloc.hpp>
+#	include <vk_mem_alloc.hpp>
 #endif
 
 namespace vkb
@@ -58,9 +58,8 @@ void init(const vma::AllocatorCreateInfo &create_info);
 template <typename DeviceType = vkb::core::DeviceC>
 void init(const DeviceType &device)
 {
-	vma::VulkanFunctions vma_vulkan_func{
-	    .vkGetInstanceProcAddr = vkGetInstanceProcAddr,
-	    .vkGetDeviceProcAddr   = vkGetDeviceProcAddr};
+	vma::VulkanFunctions vma_vulkan_func{.vkGetInstanceProcAddr = vkGetInstanceProcAddr,
+	                                     .vkGetDeviceProcAddr   = vkGetDeviceProcAddr};
 
 	vma::AllocatorCreateInfo allocator_info{
 	    .physicalDevice   = vk::PhysicalDevice{static_cast<VkPhysicalDevice>(device.get_gpu().get_handle())},
@@ -429,14 +428,15 @@ inline Allocated<bindingType, HandleType>::Allocated(Allocated &&other) noexcept
 
 template <vkb::BindingType bindingType, typename HandleType>
 template <typename... Args>
-inline Allocated<bindingType, HandleType>::Allocated(const vma::AllocationCreateInfo &allocation_create_info, Args &&...args) :
-    ParentType{std::forward<Args>(args)...},
-    allocation_create_info(allocation_create_info)
+inline Allocated<bindingType, HandleType>::Allocated(const vma::AllocationCreateInfo &allocation_create_info,
+                                                     Args &&...args) :
+    ParentType{std::forward<Args>(args)...}, allocation_create_info(allocation_create_info)
 {}
 
 template <vkb::BindingType bindingType, typename HandleType>
 template <typename... Args>
-inline Allocated<bindingType, HandleType>::Allocated(const VmaAllocationCreateInfo &allocation_create_info, Args &&...args) :
+inline Allocated<bindingType, HandleType>::Allocated(const VmaAllocationCreateInfo &allocation_create_info,
+                                                     Args &&...args) :
     Allocated(reinterpret_cast<const vma::AllocationCreateInfo &>(allocation_create_info), std::forward<Args>(args)...)
 {}
 
@@ -456,7 +456,7 @@ inline void Allocated<bindingType, HandleType>::clear()
 {
 	mapped_data            = nullptr;
 	persistent             = false;
-	allocation_create_info = {};
+	allocation_create_info = vma::AllocationCreateInfo{};
 }
 
 template <vkb::BindingType bindingType, typename HandleType>
@@ -485,21 +485,12 @@ inline vk::Buffer Allocated<bindingType, HandleType>::create_buffer_impl(vk::Buf
 	if (alignment == 0)
 	{
 		result = get_memory_allocator().createBuffer(
-		    &create_info,
-		    &allocation_create_info,
-		    &buffer,
-		    &allocation,
-		    &allocation_info);
+		    &create_info, &allocation_create_info, &buffer, &allocation, &allocation_info);
 	}
 	else
 	{
 		result = get_memory_allocator().createBufferWithAlignment(
-		    &create_info,
-		    &allocation_create_info,
-		    alignment,
-		    &buffer,
-		    &allocation,
-		    &allocation_info);
+		    &create_info, &allocation_create_info, alignment, &buffer, &allocation, &allocation_info);
 	}
 
 	if (result != vk::Result::eSuccess)
@@ -535,11 +526,7 @@ inline vk::Image Allocated<bindingType, HandleType>::create_image_impl(vk::Image
 	vma::AllocationInfo allocation_info{};
 
 	vk::Result result = get_memory_allocator().createImage(
-	    &create_info,
-	    &allocation_create_info,
-	    &image,
-	    &allocation,
-	    &allocation_info);
+	    &create_info, &allocation_create_info, &image, &allocation, &allocation_info);
 
 	if (result != vk::Result::eSuccess)
 	{
@@ -591,7 +578,8 @@ inline void Allocated<bindingType, HandleType>::flush(DeviceSizeType offset, Dev
 {
 	if (!coherent)
 	{
-		static_cast<void>(get_memory_allocator().flushAllocation(allocation, static_cast<vk::DeviceSize>(offset), static_cast<vk::DeviceSize>(size)));
+		static_cast<void>(get_memory_allocator().flushAllocation(
+		    allocation, static_cast<vk::DeviceSize>(offset), static_cast<vk::DeviceSize>(size)));
 	}
 }
 
@@ -642,7 +630,8 @@ inline uint8_t *Allocated<bindingType, HandleType>::map()
 {
 	if (!persistent && !mapped())
 	{
-		VK_CHECK(static_cast<VkResult>(get_memory_allocator().mapMemory(allocation, reinterpret_cast<void **>(&mapped_data))));
+		VK_CHECK(static_cast<VkResult>(
+		    get_memory_allocator().mapMemory(allocation, reinterpret_cast<void **>(&mapped_data))));
 		assert(mapped_data);
 	}
 	return mapped_data;
@@ -670,9 +659,10 @@ template <vkb::BindingType bindingType, typename HandleType>
 inline void Allocated<bindingType, HandleType>::post_create(vma::AllocationInfo const &allocation_info)
 {
 	vk::MemoryPropertyFlags memory_properties = get_memory_allocator().getAllocationMemoryProperties(allocation);
-	coherent                                  = (memory_properties & vk::MemoryPropertyFlagBits::eHostCoherent) == vk::MemoryPropertyFlagBits::eHostCoherent;
-	mapped_data                               = static_cast<uint8_t *>(allocation_info.pMappedData);
-	persistent                                = mapped();
+	coherent =
+	    (memory_properties & vk::MemoryPropertyFlagBits::eHostCoherent) == vk::MemoryPropertyFlagBits::eHostCoherent;
+	mapped_data = static_cast<uint8_t *>(allocation_info.pMappedData);
+	persistent  = mapped();
 }
 
 template <vkb::BindingType bindingType, typename HandleType>
