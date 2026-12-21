@@ -98,8 +98,8 @@ bool KHR16BitArithmeticSample::prepare(const vkb::ApplicationOptions &options)
 	glm::uvec2 initial_data_fp16[NumBlobs];
 	for (unsigned i = 0; i < NumBlobs; i++)
 	{
-		initial_data_fp16[i].x = glm::packHalf2x16(initial_data_fp32[i].xy);
-		initial_data_fp16[i].y = glm::packHalf2x16(initial_data_fp32[i].zw);
+		initial_data_fp16[i].x = glm::packHalf2x16(glm::vec2(initial_data_fp32[i].x, initial_data_fp32[i].y));
+		initial_data_fp16[i].y = glm::packHalf2x16(glm::vec2(initial_data_fp32[i].z, initial_data_fp32[i].w));
 	}
 
 	// Upload the blob buffer.
