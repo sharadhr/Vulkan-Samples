@@ -17,7 +17,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -33,11 +33,11 @@ import vkb.framework;
 #include "hello_triangle.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/macros.h"
-#include "common/vk_common.h"
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
-#include "platform/window.h"
+#	include "common/macros.h"
+#	include "common/vk_common.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
+#	include "platform/window.h"
 
 #endif
 #if defined(VKB_DEBUG) || defined(VKB_VALIDATION_LAYERS)

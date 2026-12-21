@@ -17,14 +17,14 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "vk_common.h"
-#include "common/helpers.h"
-#include "common/macros.h"
-#include "core/util/logging.hpp"
+#	include "vk_common.h"
+#	include "common/helpers.h"
+#	include "common/macros.h"
+#	include "core/util/logging.hpp"
 
-#include <fmt/format.h>
+#	include <fmt/format.h>
 
-#include "filesystem/legacy.h"
+#	include "filesystem/legacy.h"
 #endif
 
 std::ostream &operator<<(std::ostream &os, const VkResult result)

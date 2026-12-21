@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -49,3 +51,5 @@ import vkb.filesystem;
 #include "platform/input_events.cpp"
 #include "platform/configuration.cpp"
 #include "debug_info.cpp"
+
+// clang-format on

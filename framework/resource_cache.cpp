@@ -16,10 +16,10 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "resource_cache.h"
+#	include "resource_cache.h"
 
-#include "common/resource_caching.h"
-#include "core/device.h"
+#	include "common/resource_caching.h"
+#	include "core/device.h"
 #endif
 
 namespace vkb

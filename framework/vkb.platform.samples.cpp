@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -47,3 +49,5 @@ import vkb.stats;
 #define VKB_MODULE_PURVIEW 1
 #include "api_vulkan_sample.cpp"
 #include "hpp_api_vulkan_sample.cpp"
+
+// clang-format on

@@ -17,14 +17,14 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "hpp_api_vulkan_sample.h"
-#include "core/hpp_queue.h"
-#include "gui.h"
+#	include "hpp_api_vulkan_sample.h"
+#	include "core/hpp_queue.h"
+#	include "gui.h"
 
-#ifndef VKB_USE_CXX_MODULES
+#	ifndef VKB_USE_CXX_MODULES
 // Instantiate the default dispatcher (vulkan-module owns the storage in modular builds)
 VULKAN_HPP_DEFAULT_DISPATCH_LOADER_DYNAMIC_STORAGE
-#endif
+#	endif
 #endif
 
 bool HPPApiVulkanSample::prepare(const vkb::ApplicationOptions &options)

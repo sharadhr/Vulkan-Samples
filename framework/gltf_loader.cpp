@@ -17,39 +17,39 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#define TINYGLTF_IMPLEMENTATION
-#include "gltf_loader.h"
+#	define TINYGLTF_IMPLEMENTATION
+#	include "gltf_loader.h"
 
-#include <future>
-#include <limits>
-#include <queue>
+#	include <future>
+#	include <limits>
+#	include <queue>
 
-#include "common/glm_common.h"
-#include <glm/gtc/type_ptr.hpp>
+#	include "common/glm_common.h"
+#	include <glm/gtc/type_ptr.hpp>
 
-#include <core/util/profiling.hpp>
+#	include <core/util/profiling.hpp>
 
-#include "api_vulkan_sample.h"
-#include "common/utils.h"
-#include "common/vk_common.h"
-#include "core/device.h"
-#include "core/image.h"
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/image.h"
-#include "scene_graph/components/image/astc.h"
-#include "scene_graph/components/light.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "scene_graph/components/sampler.h"
-#include "scene_graph/components/sub_mesh.h"
-#include "scene_graph/components/texture.h"
-#include "scene_graph/components/transform.h"
-#include "scene_graph/node.h"
-#include "scene_graph/scene.h"
-#include "scene_graph/scripts/animation.h"
+#	include "api_vulkan_sample.h"
+#	include "common/utils.h"
+#	include "common/vk_common.h"
+#	include "core/device.h"
+#	include "core/image.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/image.h"
+#	include "scene_graph/components/image/astc.h"
+#	include "scene_graph/components/light.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "scene_graph/components/sampler.h"
+#	include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/components/texture.h"
+#	include "scene_graph/components/transform.h"
+#	include "scene_graph/node.h"
+#	include "scene_graph/scene.h"
+#	include "scene_graph/scripts/animation.h"
 #endif
 
 namespace vkb

@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2020, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,7 +18,7 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <chrono>
+#	include <chrono>
 #endif
 
 namespace vkb

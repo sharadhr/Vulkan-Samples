@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -83,3 +85,5 @@ import vkb.stats;
 #		include "platform/unix/unix_platform.cpp"
 #	endif
 #endif
+
+// clang-format on

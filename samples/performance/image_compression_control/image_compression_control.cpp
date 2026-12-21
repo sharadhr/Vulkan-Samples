@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,13 +32,13 @@ import vkb.framework;
 #include "image_compression_control.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "gltf_loader.h"
-#include "gui.h"
-#include "platform/platform.h"
-#include "rendering/postprocessing_renderpass.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "stats/stats.h"
+#	include "common/vk_common.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
+#	include "platform/platform.h"
+#	include "rendering/postprocessing_renderpass.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "stats/stats.h"
 
 #endif
 ImageCompressionControlSample::ImageCompressionControlSample()

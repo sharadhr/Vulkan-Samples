@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,21 +32,21 @@ import vkb.framework;
 #include "afbc.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
+#	include "common/vk_common.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
 
-#include "rendering/subpasses/forward_subpass.h"
-#include "stats/stats.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "stats/stats.h"
 
-#if defined(VK_USE_PLATFORM_ANDROID_KHR)
-#	include "platform/android/android_platform.h"
-#endif
+#	if defined(VK_USE_PLATFORM_ANDROID_KHR)
+#		include "platform/android/android_platform.h"
+#	endif
 
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/transform.h"
-#include "scene_graph/node.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/transform.h"
+#	include "scene_graph/node.h"
 #endif
 
 AFBCSample::AFBCSample()

@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2024, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,10 +16,10 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
-#if defined(PLATFORM__MACOS)
-#	include <TargetConditionals.h>
-#endif
+#	include "common/vkb_module_prelude.h"
+#	if defined(PLATFORM__MACOS)
+#		include <TargetConditionals.h>
+#	endif
 
 import std.compat;
 import vkb.core;
@@ -27,30 +27,30 @@ import vkb.filesystem;
 import vkb.framework;
 import vkb.plugins;
 #else
-#include "core/util/logging.hpp"
-#include "platform/platform.h"
-#include "plugins/plugins.h"
+#	include "core/util/logging.hpp"
+#	include "platform/platform.h"
+#	include "plugins/plugins.h"
 
-#include <core/platform/entrypoint.hpp>
-#include <filesystem/filesystem.hpp>
+#	include <core/platform/entrypoint.hpp>
+#	include <filesystem/filesystem.hpp>
 
-#if defined(PLATFORM__MACOS)
-#	include <TargetConditionals.h>
-#endif
+#	if defined(PLATFORM__MACOS)
+#		include <TargetConditionals.h>
+#	endif
 
-#if defined(PLATFORM__ANDROID)
-#	include "platform/android/android_platform.h"
-#elif defined(PLATFORM__WINDOWS)
-#	include "platform/windows/windows_platform.h"
-#elif defined(PLATFORM__LINUX_D2D)
-#	include "platform/unix/unix_d2d_platform.h"
-#elif defined(PLATFORM__LINUX) || defined(PLATFORM__MACOS) && !(TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
-#	include "platform/unix/unix_platform.h"
-#elif defined(PLATFORM__MACOS) && (TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
-#	include "platform/ios/ios_platform.h"
-#else
-#	error "Platform not supported"
-#endif
+#	if defined(PLATFORM__ANDROID)
+#		include "platform/android/android_platform.h"
+#	elif defined(PLATFORM__WINDOWS)
+#		include "platform/windows/windows_platform.h"
+#	elif defined(PLATFORM__LINUX_D2D)
+#		include "platform/unix/unix_d2d_platform.h"
+#	elif defined(PLATFORM__LINUX) || defined(PLATFORM__MACOS) && !(TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
+#		include "platform/unix/unix_platform.h"
+#	elif defined(PLATFORM__MACOS) && (TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
+#		include "platform/ios/ios_platform.h"
+#	else
+#		error "Platform not supported"
+#	endif
 #endif
 
 CUSTOM_MAIN(context)

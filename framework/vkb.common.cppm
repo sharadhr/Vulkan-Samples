@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -73,3 +75,5 @@ export
 #include "platform/configuration.h"
 #include "debug_info.h"
 }
+
+// clang-format on

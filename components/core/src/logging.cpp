@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, Thomas Atkinson
+/* Copyright (c) 2024-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *

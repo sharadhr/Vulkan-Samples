@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,10 +32,10 @@ import vkb.framework;
 #include "compute_shaders_with_tensors.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include <chrono>
-#include <gui.h>
-#include <iomanip>
-#include <sstream>
+#	include <chrono>
+#	include <gui.h>
+#	include <iomanip>
+#	include <sstream>
 
 #endif
 ComputeShadersWithTensors::ComputeShadersWithTensors()

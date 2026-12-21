@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2024, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -32,8 +32,7 @@
 #endif
 
 // The type of plot to use
-VKB_EXPORT enum class PlotType
-{
+VKB_EXPORT enum class PlotType {
 	Number,
 	Percentage,
 	Memory,

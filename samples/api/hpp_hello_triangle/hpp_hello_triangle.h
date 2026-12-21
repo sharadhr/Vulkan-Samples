@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,10 +18,10 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include <vk_mem_alloc.hpp>
-#include <vulkan/vulkan.hpp>
+#	include <vk_mem_alloc.hpp>
+#	include <vulkan/vulkan.hpp>
 
-#include <platform/application.h>
+#	include <platform/application.h>
 
 #endif
 /**
@@ -103,8 +103,8 @@ class HPPHelloTriangle : public vkb::Application
 	std::vector<vk::Semaphore> recycled_semaphores;                              // A set of semaphores that can be reused.
 	std::vector<FrameData>     per_frame_data;                                   // A set of per-frame data.
 	vk::Buffer                 vertex_buffer;                                    // The Vulkan buffer object that holds the vertex data for the triangle.
-	vma::Allocation            vertex_buffer_allocation{};        // Vulkan Memory Allocator (VMA) allocation info for the vertex buffer.
-	vma::Allocator             vma_allocator{};                   // The VMA allocator for memory management.
+	vma::Allocation            vertex_buffer_allocation{};                       // Vulkan Memory Allocator (VMA) allocation info for the vertex buffer.
+	vma::Allocator             vma_allocator{};                                  // The VMA allocator for memory management.
 
 #if defined(VKB_DEBUG) || defined(VKB_VALIDATION_LAYERS)
 	vk::DebugUtilsMessengerCreateInfoEXT debug_utils_create_info;

@@ -17,15 +17,15 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "free_camera.h"
+#	include "free_camera.h"
 
-#include "common/glm_common.h"
-#include <glm/gtx/euler_angles.hpp>
-#include <glm/gtx/quaternion.hpp>
+#	include "common/glm_common.h"
+#	include <glm/gtx/euler_angles.hpp>
+#	include <glm/gtx/quaternion.hpp>
 
-#include "scene_graph/components/perspective_camera.h"
-#include "scene_graph/components/transform.h"
-#include "scene_graph/node.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "scene_graph/components/transform.h"
+#	include "scene_graph/node.h"
 #endif
 
 namespace vkb

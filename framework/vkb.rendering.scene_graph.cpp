@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -55,3 +57,5 @@ import vkb.common;
 #include "scene_graph/scripts/free_camera.cpp"
 #include "scene_graph/scripts/node_animation.cpp"
 #include "scene_graph/scripts/animation.cpp"
+
+// clang-format on

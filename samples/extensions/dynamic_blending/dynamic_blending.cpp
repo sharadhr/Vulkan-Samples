@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,8 +32,8 @@ import vkb.framework;
 #include "dynamic_blending.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "gui.h"
+#	include "common/vk_common.h"
+#	include "gui.h"
 
 #endif
 DynamicBlending::DynamicBlending()

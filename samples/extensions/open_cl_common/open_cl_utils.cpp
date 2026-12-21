@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2023, Arm Limited and Contributors
+/* Copyright (c) 2021-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,15 +16,15 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#define CL_USE_DEPRECATED_OPENCL_1_2_APIS
-#define CL_TARGET_OPENCL_VERSION 300
-#include <CL/cl_ext.h>
-#include <CL/opencl.h>
-#if defined(__linux__)
-#	include <dlfcn.h>
-#elif defined(_WIN32)
-#	include <windows.h>
-#endif
+#	define CL_USE_DEPRECATED_OPENCL_1_2_APIS
+#	define CL_TARGET_OPENCL_VERSION 300
+#	include <CL/cl_ext.h>
+#	include <CL/opencl.h>
+#	if defined(__linux__)
+#		include <dlfcn.h>
+#	elif defined(_WIN32)
+#		include <windows.h>
+#	endif
 
 import std.compat;
 #endif
@@ -32,13 +32,13 @@ import std.compat;
 #include "open_cl_utils.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#if defined(__linux__)
-#	include <dlfcn.h>
-#elif defined(_WIN32)
-#	include <windows.h>
-#endif
-#include <string>
-#include <vector>
+#	if defined(__linux__)
+#		include <dlfcn.h>
+#	elif defined(_WIN32)
+#		include <windows.h>
+#	endif
+#	include <string>
+#	include <vector>
 #endif
 
 #define OPENCL_EXPORTED_FUNCTION(func_name) std::function<decltype(func_name)> func_name##_ptr = nullptr

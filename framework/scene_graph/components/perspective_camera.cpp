@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,9 +16,9 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "perspective_camera.h"
+#	include "perspective_camera.h"
 
-#include <glm/gtc/matrix_transform.hpp>
+#	include <glm/gtc/matrix_transform.hpp>
 #endif
 
 namespace vkb

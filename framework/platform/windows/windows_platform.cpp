@@ -16,15 +16,15 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "windows_platform.h"
+#	include "windows_platform.h"
 
-#include <Windows.h>
-#include <iostream>
-#include <shellapi.h>
-#include <stdexcept>
+#	include <Windows.h>
+#	include <iostream>
+#	include <shellapi.h>
+#	include <stdexcept>
 
-#include "platform/glfw_window.h"
-#include "platform/headless_window.h"
+#	include "platform/glfw_window.h"
+#	include "platform/headless_window.h"
 #endif
 
 namespace vkb

@@ -25,7 +25,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -41,7 +41,7 @@ import vkb.framework;
 #include "graphics_pipeline_library.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/components/sub_mesh.h"
 
 #endif
 void GraphicsPipelineLibrary::pipeline_creation_threadfn()

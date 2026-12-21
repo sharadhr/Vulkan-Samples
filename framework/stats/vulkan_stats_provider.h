@@ -18,7 +18,7 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "core/query_pool.h"
+#	include "core/query_pool.h"
 #endif
 #include "stats_provider.h"
 

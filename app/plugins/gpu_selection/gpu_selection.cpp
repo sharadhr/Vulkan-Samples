@@ -17,12 +17,12 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "gpu_selection.h"
+#	include "gpu_selection.h"
 
-#include "core/instance.h"
-#include "vulkan_sample.h"
+#	include "core/instance.h"
+#	include "vulkan_sample.h"
 
-#include <algorithm>
+#	include <algorithm>
 #endif
 
 namespace plugins

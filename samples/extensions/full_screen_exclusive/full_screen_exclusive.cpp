@@ -17,7 +17,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -33,9 +33,9 @@ import vkb.framework;
 #include "full_screen_exclusive.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/macros.h"
-#include "filesystem/legacy.h"
-#include "platform/window.h"
+#	include "common/macros.h"
+#	include "filesystem/legacy.h"
+#	include "platform/window.h"
 
 #endif
 #if defined(VKB_DEBUG) || defined(VKB_VALIDATION_LAYERS)

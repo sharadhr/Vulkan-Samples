@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,12 +18,12 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #include "core/hpp_image.h"
 #include "scene_graph/component.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <vulkan/vulkan.hpp>
+#	include <vulkan/vulkan.hpp>
 #endif
 
 namespace vkb

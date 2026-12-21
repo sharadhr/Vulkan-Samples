@@ -18,14 +18,14 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <memory>
-#include <string>
-#include <typeinfo>
-#include <vector>
+#	include <memory>
+#	include <string>
+#	include <typeinfo>
+#	include <vector>
 #endif
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/glm_common.h"
+#	include "common/glm_common.h"
 #endif
 
 #include "scene_graph/component.h"

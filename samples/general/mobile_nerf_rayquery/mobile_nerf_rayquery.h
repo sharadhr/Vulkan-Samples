@@ -18,10 +18,10 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
-#include <core/acceleration_structure.h>
+#	include "api_vulkan_sample.h"
+#	include <core/acceleration_structure.h>
 
-#include <json.hpp>
+#	include <json.hpp>
 #endif
 
 using json = nlohmann::json;

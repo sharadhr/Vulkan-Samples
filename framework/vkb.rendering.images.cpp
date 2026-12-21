@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -49,3 +51,5 @@ import vkb.common;
 #include "scene_graph/components/image/stb.cpp"
 #include "scene_graph/components/image.cpp"
 #include "scene_graph/components/hpp_image.cpp"
+
+// clang-format on

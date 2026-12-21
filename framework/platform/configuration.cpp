@@ -16,7 +16,7 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "configuration.h"
+#	include "configuration.h"
 #endif
 
 namespace vkb

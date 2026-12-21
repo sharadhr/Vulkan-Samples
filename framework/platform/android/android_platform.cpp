@@ -16,22 +16,22 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "android_platform.h"
+#	include "android_platform.h"
 
-#include <chrono>
-#include <unistd.h>
-#include <unordered_map>
+#	include <chrono>
+#	include <unistd.h>
+#	include <unordered_map>
 
-#include <android/context.hpp>
+#	include <android/context.hpp>
 
-#include <fmt/format.h>
-#include <imgui.h>
-#include <jni.h>
+#	include <fmt/format.h>
+#	include <imgui.h>
+#	include <jni.h>
 
-#include "common/strings.h"
-#include "core/util/logging.hpp"
-#include "platform/android/android_window.h"
-#include "platform/input_events.h"
+#	include "common/strings.h"
+#	include "core/util/logging.hpp"
+#	include "platform/android/android_window.h"
+#	include "platform/input_events.h"
 #endif
 
 namespace vkb

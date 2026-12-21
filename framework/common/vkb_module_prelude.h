@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 #pragma once
 
 #include <cassert>
@@ -28,3 +30,5 @@
 #include "core/util/error_macros.hpp"
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
+
+// clang-format on

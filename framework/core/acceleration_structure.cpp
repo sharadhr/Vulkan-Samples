@@ -16,9 +16,9 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "acceleration_structure.h"
+#	include "acceleration_structure.h"
 
-#include "device.h"
+#	include "device.h"
 #endif
 
 namespace vkb

@@ -18,10 +18,10 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/hpp_vk_common.h"
+#	include "common/hpp_vk_common.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #include "core/buffer.h"
 #include "core/physical_device.h"
@@ -31,8 +31,8 @@
 #include "hpp_resource_cache.h"
 #include "queue.h"
 #ifndef VKB_MODULE_PURVIEW
-#include <utility>
-#include <vulkan/vulkan.hpp>
+#	include <utility>
+#	include <vulkan/vulkan.hpp>
 #endif
 
 namespace vkb

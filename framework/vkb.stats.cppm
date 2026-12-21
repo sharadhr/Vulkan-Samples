@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -61,3 +63,5 @@ export
 #endif
 #include "stats/stats.h"
 }
+
+// clang-format on

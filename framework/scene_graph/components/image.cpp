@@ -16,19 +16,19 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "image.h"
+#	include "image.h"
 
-#include <cstddef>
-#include <mutex>
+#	include <cstddef>
+#	include <mutex>
 
-#define STB_IMAGE_RESIZE_IMPLEMENTATION
-#include <stb_image_resize.h>
+#	define STB_IMAGE_RESIZE_IMPLEMENTATION
+#	include <stb_image_resize.h>
 
-#include "common/utils.h"
-#include "filesystem/legacy.h"
-#include "scene_graph/components/image/astc.h"
-#include "scene_graph/components/image/ktx.h"
-#include "scene_graph/components/image/stb.h"
+#	include "common/utils.h"
+#	include "filesystem/legacy.h"
+#	include "scene_graph/components/image/astc.h"
+#	include "scene_graph/components/image/ktx.h"
+#	include "scene_graph/components/image/stb.h"
 #endif
 
 namespace vkb

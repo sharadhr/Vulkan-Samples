@@ -16,8 +16,8 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "hpp_sampler.h"
-#include "core/device.h"
+#	include "hpp_sampler.h"
+#	include "core/device.h"
 #endif
 
 namespace vkb

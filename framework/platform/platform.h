@@ -19,28 +19,28 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <map>
-#include <memory>
-#include <string>
-#include <vector>
+#	include <map>
+#	include <memory>
+#	include <string>
+#	include <vector>
 
-#include <core/platform/context.hpp>
+#	include <core/platform/context.hpp>
 #endif
 
 #include "apps.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "common/optional.h"
-#include "common/utils.h"
-#include "common/vk_common.h"
+#	include "common/optional.h"
+#	include "common/utils.h"
+#	include "common/vk_common.h"
 #endif
 #include "platform/app_info.h"
 #include "platform/application.h"
 #include "platform/plugins/plugin.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "platform/window.h"
+#	include "platform/window.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "rendering/render_context.h"
+#	include "rendering/render_context.h"
 #endif
 
 #if defined(VK_USE_PLATFORM_XLIB_KHR)

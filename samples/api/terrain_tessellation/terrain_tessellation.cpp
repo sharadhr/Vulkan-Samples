@@ -20,7 +20,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -36,7 +36,7 @@ import vkb.framework;
 #include "terrain_tessellation.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "heightmap.h"
+#	include "heightmap.h"
 
 #endif
 TerrainTessellation::TerrainTessellation()

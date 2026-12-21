@@ -16,8 +16,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <ktx.h>
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
 
 import std.compat;
 import fmt;
@@ -32,11 +32,11 @@ import vkb.framework;
 
 #include "texture_compression_comparison.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/image.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/mesh.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/image.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/mesh.h"
 
 #endif
 namespace

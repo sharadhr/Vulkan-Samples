@@ -16,12 +16,12 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "core/swapchain.h"
+#	include "core/swapchain.h"
 
-#include "common/strings.h"
-#include "core/util/logging.hpp"
-#include "device.h"
-#include "image.h"
+#	include "common/strings.h"
+#	include "core/util/logging.hpp"
+#	include "device.h"
+#	include "image.h"
 #endif
 
 namespace vkb

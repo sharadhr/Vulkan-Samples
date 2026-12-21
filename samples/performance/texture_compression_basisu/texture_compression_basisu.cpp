@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, Sascha Willems
+/* Copyright (c) 2021-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -20,8 +20,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <ktx.h>
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
 
 import std.compat;
 import fmt;

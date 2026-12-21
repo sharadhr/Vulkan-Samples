@@ -16,16 +16,16 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "scene_graph/components/image/astc.h"
+#	include "scene_graph/components/image/astc.h"
 
-#include <filesystem>
-#include <mutex>
+#	include <filesystem>
+#	include <mutex>
 
-#include "core/util/hash.hpp"
-#include "core/util/profiling.hpp"
+#	include "core/util/hash.hpp"
+#	include "core/util/profiling.hpp"
 
-#include "common/glm_common.h"
-#if defined(_WIN32) || defined(_WIN64)
+#	include "common/glm_common.h"
+#	if defined(_WIN32) || defined(_WIN64)
 // Windows.h defines IGNORE, so we must #undef it to avoid clashes with astc header
 #	undef IGNORE
 #endif

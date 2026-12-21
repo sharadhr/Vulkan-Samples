@@ -19,12 +19,12 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
-#include "common/vulkan_exception.h"
+#	include "common/vk_common.h"
+#	include "common/vulkan_exception.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "filesystem/legacy.h"
-#include <vulkan/vulkan.hpp>
+#	include "filesystem/legacy.h"
+#	include <vulkan/vulkan.hpp>
 #endif
 
 namespace vkb

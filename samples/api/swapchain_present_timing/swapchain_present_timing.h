@@ -18,9 +18,9 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "platform/application.h"
-#include "vulkan_sample.h"
+#	include "common/vk_common.h"
+#	include "platform/application.h"
+#	include "vulkan_sample.h"
 
 #endif
 /**

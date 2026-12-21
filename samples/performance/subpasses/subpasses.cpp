@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,15 +32,15 @@ import vkb.framework;
 #include "subpasses.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 
-#include "gui.h"
-#include "rendering/pipeline_state.h"
-#include "rendering/render_context.h"
-#include "rendering/render_pipeline.h"
-#include "rendering/subpasses/geometry_subpass.h"
-#include "rendering/subpasses/lighting_subpass.h"
-#include "scene_graph/node.h"
+#	include "gui.h"
+#	include "rendering/pipeline_state.h"
+#	include "rendering/render_context.h"
+#	include "rendering/render_pipeline.h"
+#	include "rendering/subpasses/geometry_subpass.h"
+#	include "rendering/subpasses/lighting_subpass.h"
+#	include "scene_graph/node.h"
 
 #endif
 Subpasses::Subpasses()

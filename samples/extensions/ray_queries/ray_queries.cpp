@@ -17,7 +17,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,13 +32,13 @@ import vkb.framework;
 
 #include "ray_queries.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
 
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/perspective_camera.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/perspective_camera.h"
 
 #endif
 namespace

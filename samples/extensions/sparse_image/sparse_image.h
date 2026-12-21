@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2025, Mobica Limited
+/* Copyright (c) 2023-2026, Mobica Limited
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,8 +18,8 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include "api_vulkan_sample.h"
-#include <list>
+#	include "api_vulkan_sample.h"
+#	include <list>
 
 #endif
 class SparseImage : public ApiVulkanSample

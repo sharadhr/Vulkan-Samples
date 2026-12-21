@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -55,3 +57,5 @@ import vkb.rendering;
 #if defined(PLATFORM__ANDROID)
 #	include "stats/hwcpipe_stats_provider.cpp"
 #endif
+
+// clang-format on

@@ -16,9 +16,9 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "core/hpp_queue.h"
-#include "core/command_buffer.h"
-#include "core/device.h"
+#	include "core/hpp_queue.h"
+#	include "core/command_buffer.h"
+#	include "core/device.h"
 #endif
 
 namespace vkb

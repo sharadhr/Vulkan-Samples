@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2023, Arm Limited and Contributors
+/* Copyright (c) 2021-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -21,9 +21,9 @@
 
 #define CL_TARGET_OPENCL_VERSION 300
 #ifndef VKB_USE_CXX_MODULES
-#include <CL/cl_ext.h>
-#include <CL/opencl.h>
-#include <functional>
+#	include <CL/cl_ext.h>
+#	include <CL/opencl.h>
+#	include <functional>
 #endif
 
 #define OPENCL_EXPORTED_FUNCTION(func_name) extern std::function<decltype(func_name)> func_name##_ptr

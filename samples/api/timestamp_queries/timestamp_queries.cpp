@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, Sascha Willems
+/* Copyright (c) 2022-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -20,7 +20,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -36,7 +36,7 @@ import vkb.framework;
 #include "timestamp_queries.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/components/sub_mesh.h"
 
 #endif
 TimestampQueries::TimestampQueries()

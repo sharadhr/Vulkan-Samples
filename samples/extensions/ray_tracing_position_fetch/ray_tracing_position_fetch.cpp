@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -31,7 +31,7 @@ import vkb.framework;
 
 #include "ray_tracing_position_fetch.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/mesh.h"
 
 #endif
 RayTracingPositionFetch::RayTracingPositionFetch()

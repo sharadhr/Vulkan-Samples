@@ -20,8 +20,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <ktx.h>
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
 
 import std.compat;
 import fmt;

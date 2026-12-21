@@ -16,12 +16,12 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "octomap/octomap.h"
-#define TINYGLTF_NO_STB_IMAGE
-#define TINYGLTF_NO_STB_IMAGE_WRITE
-#define TINYGLTF_NO_EXTERNAL_IMAGE
-#include <tiny_gltf.h>
-#include "common/vkb_module_prelude.h"
+#	include "octomap/octomap.h"
+#	define TINYGLTF_NO_STB_IMAGE
+#	define TINYGLTF_NO_STB_IMAGE_WRITE
+#	define TINYGLTF_NO_EXTERNAL_IMAGE
+#	include "common/vkb_module_prelude.h"
+#	include <tiny_gltf.h>
 
 import std.compat;
 import fmt;
@@ -36,19 +36,19 @@ import vkb.framework;
 
 #include "render_octomap.h"
 #ifndef VKB_USE_CXX_MODULES
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "octomap/octomap.h"
-#include "platform/input_events.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include "scene_graph/components/sub_mesh.h"
-#include "scene_graph/scene.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "octomap/octomap.h"
+#	include "platform/input_events.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/scene.h"
 
-#include <algorithm>
-#include <filesystem>
-#include <tiny_gltf.h>
+#	include <algorithm>
+#	include <filesystem>
+#	include <tiny_gltf.h>
 #endif
 
 // KHR_gaussian_splatting extension name

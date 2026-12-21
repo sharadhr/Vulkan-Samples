@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -107,3 +109,5 @@ export
 #else
 #	include "platform/glfw_window.h"
 #endif
+
+// clang-format on

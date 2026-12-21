@@ -16,19 +16,19 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "utils.h"
+#	include "utils.h"
 
-#include <queue>
-#include <stdexcept>
+#	include <queue>
+#	include <stdexcept>
 
-#include "core/command_buffer.h"
-#include "rendering/render_frame.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "scene_graph/components/sub_mesh.h"
-#include "scene_graph/node.h"
-#include "scene_graph/script.h"
-#include "scene_graph/scripts/free_camera.h"
+#	include "core/command_buffer.h"
+#	include "rendering/render_frame.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/node.h"
+#	include "scene_graph/script.h"
+#	include "scene_graph/scripts/free_camera.h"
 #endif
 
 namespace vkb

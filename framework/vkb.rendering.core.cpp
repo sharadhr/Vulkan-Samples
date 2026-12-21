@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+// clang-format off
+
 module;
 
 #include <cassert>
@@ -57,3 +59,5 @@ import vkb.common;
 #include "core/render_pass.cpp"
 #include "core/query_pool.cpp"
 #include "core/acceleration_structure.cpp"
+
+// clang-format on

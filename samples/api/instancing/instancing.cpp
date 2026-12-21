@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -20,7 +20,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -37,7 +37,7 @@ import vkb.plugins;
 #include "instancing.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "benchmark_mode/benchmark_mode.h"
+#	include "benchmark_mode/benchmark_mode.h"
 #endif
 
 Instancing::Instancing()

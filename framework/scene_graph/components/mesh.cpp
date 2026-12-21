@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,7 +16,7 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "mesh.h"
+#	include "mesh.h"
 #endif
 
 namespace vkb

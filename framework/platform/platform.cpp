@@ -17,19 +17,19 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "platform.h"
+#	include "platform.h"
 
-#include <algorithm>
-#include <ctime>
-#include <iostream>
-#include <mutex>
-#include <vector>
+#	include <algorithm>
+#	include <ctime>
+#	include <iostream>
+#	include <mutex>
+#	include <vector>
 
-#include <fmt/format.h>
+#	include <fmt/format.h>
 
-#include "core/util/logging.hpp"
-#include "platform/plugins/plugin.h"
-#include "vulkan_sample.h"
+#	include "core/util/logging.hpp"
+#	include "platform/plugins/plugin.h"
+#	include "vulkan_sample.h"
 #endif
 
 namespace vkb

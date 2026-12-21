@@ -18,15 +18,15 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <memory>
-#include <string>
-#include <typeinfo>
-#include <unordered_map>
-#include <vector>
+#	include <memory>
+#	include <string>
+#	include <typeinfo>
+#	include <unordered_map>
+#	include <vector>
 #endif
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #include "core/buffer.h"
 #include "core/shader_module.h"

@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,9 +32,9 @@ import vkb.framework;
 #include "swapchain_recreation.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
+#	include "common/vk_common.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
 
 #endif
 static constexpr uint32_t INVALID_IMAGE_INDEX = std::numeric_limits<uint32_t>::max();

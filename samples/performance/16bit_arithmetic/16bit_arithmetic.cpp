@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -32,10 +32,10 @@ import vkb.framework;
 #include "16bit_arithmetic.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "gui.h"
-#include "stats/stats.h"
-#include <random>
-#include <scene_graph/components/camera.h>
+#	include "gui.h"
+#	include "stats/stats.h"
+#	include <random>
+#	include <scene_graph/components/camera.h>
 
 #endif
 static constexpr unsigned Width    = 1024;

@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, Sascha Willems
+/* Copyright (c) 2021-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -22,10 +22,10 @@
 #pragma once
 
 #ifndef VKB_USE_CXX_MODULES
-#include <ktx.h>
-#include <vector>
+#	include <ktx.h>
+#	include <vector>
 
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 #endif
 
 class TextureCompressionBasisu : public ApiVulkanSample

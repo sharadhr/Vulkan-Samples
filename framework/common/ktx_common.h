@@ -1,4 +1,4 @@
-/* Copyright (c) 2023, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2023-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,8 +18,8 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include <ktx.h>
-#include <string>
+#	include <ktx.h>
+#	include <string>
 #endif
 
 namespace vkb

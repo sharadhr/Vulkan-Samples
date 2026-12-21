@@ -16,9 +16,9 @@
  */
 
 #ifndef VKB_MODULE_PURVIEW
-#include "strings.h"
+#	include "strings.h"
 
-#include <fmt/format.h>
+#	include <fmt/format.h>
 #endif
 
 namespace vkb

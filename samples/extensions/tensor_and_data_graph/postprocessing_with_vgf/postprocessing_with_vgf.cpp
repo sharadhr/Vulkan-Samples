@@ -16,8 +16,8 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include <vgf/decoder.h>
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
+#	include <vgf/decoder.h>
 
 import std.compat;
 import fmt;
@@ -33,15 +33,15 @@ import vkb.framework;
 #include "postprocessing_with_vgf.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#include "common/vk_common.h"
-#include "filesystem/filesystem.hpp"
-#include "gltf_loader.h"
-#include "gui.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "stats/stats.h"
+#	include "common/vk_common.h"
+#	include "filesystem/filesystem.hpp"
+#	include "gltf_loader.h"
+#	include "gui.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "stats/stats.h"
 
-#include <vgf/decoder.h>
+#	include <vgf/decoder.h>
 #endif
 
 uint32_t PostprocessingWithVgf::get_api_version() const

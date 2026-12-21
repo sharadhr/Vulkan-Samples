@@ -1,4 +1,4 @@
-/* Copyright (c) 2024-2025, Google
+/* Copyright (c) 2024-2026, Google
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,7 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
-#include "common/vkb_module_prelude.h"
+#	include "common/vkb_module_prelude.h"
 
 import std.compat;
 import fmt;
@@ -31,7 +31,7 @@ import vkb.framework;
 
 #include "oit_depth_peeling.h"
 #ifndef VKB_USE_CXX_MODULES
-#include <algorithm>
+#	include <algorithm>
 
 #endif
 OITDepthPeeling::OITDepthPeeling()

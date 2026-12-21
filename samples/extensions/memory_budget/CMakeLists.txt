@@ -1,5 +1,5 @@
-# Copyright (c) 2019-2025, Sascha Willems
-# Copyright (c) 2024-2025, Holochip Corporation
+# Copyright (c) 2019-2026, Sascha Willems
+# Copyright (c) 2024-2026, Holochip Corporation
 #
 # SPDX-License-Identifier: Apache-2.0
 #

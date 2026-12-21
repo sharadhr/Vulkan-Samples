@@ -20,41 +20,41 @@
 #pragma once
 
 #ifndef VKB_MODULE_PURVIEW
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/command_buffer.h"
+#	include "core/command_buffer.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/hpp_debug.h"
+#	include "core/hpp_debug.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "core/hpp_sampler.h"
+#	include "core/hpp_sampler.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "debug_info.h"
+#	include "debug_info.h"
 #endif
 #include "drawer.h"
 #ifndef VKB_MODULE_PURVIEW
-#include "filesystem/legacy.h"
+#	include "filesystem/legacy.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "platform/input_events.h"
+#	include "platform/input_events.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "platform/window.h"
+#	include "platform/window.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include "stats/stats.h"
+#	include "stats/stats.h"
 #endif
 #ifndef VKB_MODULE_PURVIEW
-#include <glm/glm.hpp>
-#include <imgui.h>
-#include <numeric>
+#	include <glm/glm.hpp>
+#	include <imgui.h>
+#	include <numeric>
 
-#if defined(PLATFORM__MACOS)
-#	include <TargetConditionals.h>
-#endif
+#	if defined(PLATFORM__MACOS)
+#		include <TargetConditionals.h>
+#	endif
 #endif
 
 namespace vkb
@@ -901,15 +901,32 @@ inline bool Gui<bindingType>::input_event(const InputEvent &input_event)
 		ImGuiKey key = ImGuiKey_None;
 		switch (key_event.get_code())
 		{
-			case KeyCode::Space: key = ImGuiKey_Space; break;
-			case KeyCode::Enter: key = ImGuiKey_Enter; break;
-			case KeyCode::Left: key = ImGuiKey_LeftArrow; break;
-			case KeyCode::Right: key = ImGuiKey_RightArrow; break;
-			case KeyCode::Up: key = ImGuiKey_UpArrow; break;
-			case KeyCode::Down: key = ImGuiKey_DownArrow; break;
-			case KeyCode::Tab: key = ImGuiKey_Tab; break;
-			case KeyCode::Backspace: key = ImGuiKey_Escape; break;
-			default: break;
+			case KeyCode::Space:
+				key = ImGuiKey_Space;
+				break;
+			case KeyCode::Enter:
+				key = ImGuiKey_Enter;
+				break;
+			case KeyCode::Left:
+				key = ImGuiKey_LeftArrow;
+				break;
+			case KeyCode::Right:
+				key = ImGuiKey_RightArrow;
+				break;
+			case KeyCode::Up:
+				key = ImGuiKey_UpArrow;
+				break;
+			case KeyCode::Down:
+				key = ImGuiKey_DownArrow;
+				break;
+			case KeyCode::Tab:
+				key = ImGuiKey_Tab;
+				break;
+			case KeyCode::Backspace:
+				key = ImGuiKey_Escape;
+				break;
+			default:
+				break;
 		}
 		if (key != ImGuiKey_None)
 		{
