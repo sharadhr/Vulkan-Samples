@@ -16,11 +16,14 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "user_interface_options.h"
+
 
 #include <algorithm>
 
 #include "gui.h"
+#endif
 
 namespace plugins
 {

@@ -16,8 +16,11 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "batch_mode.h"
+
 #include "vulkan_sample.h"
+#endif
 
 namespace plugins
 {

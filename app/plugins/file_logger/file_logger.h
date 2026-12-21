@@ -19,7 +19,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/plugins/plugin_base.h"
+#endif
 
 namespace plugins
 {

@@ -18,12 +18,14 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <chrono>
 #include <vector>
 
 #include "apps.h"
 #include "platform/plugins/plugin_base.h"
 #include "timer.h"
+#endif
 
 using namespace std::chrono_literals;
 

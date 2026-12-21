@@ -16,9 +16,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "data_path.h"
 
+
 #include "filesystem/filesystem.hpp"
+#endif
 
 namespace plugins
 {

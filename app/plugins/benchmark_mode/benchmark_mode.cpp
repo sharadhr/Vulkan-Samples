@@ -16,9 +16,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "benchmark_mode.h"
 
+
 #include "platform/platform.h"
+#endif
 
 namespace plugins
 {

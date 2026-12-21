@@ -16,7 +16,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "stop_after.h"
+#endif
 
 namespace plugins
 {

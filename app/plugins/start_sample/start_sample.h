@@ -18,8 +18,10 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/platform.h"
 #include "platform/plugins/plugin_base.h"
+#endif
 
 namespace plugins
 {

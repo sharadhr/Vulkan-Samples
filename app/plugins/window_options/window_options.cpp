@@ -16,12 +16,15 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "window_options.h"
+
 
 #include <algorithm>
 
 #include "platform/platform.h"
 #include "platform/window.h"
+#endif
 
 namespace plugins
 {
@@ -106,7 +109,7 @@ bool WindowOptions::handle_option(std::deque<std::string> &arguments)
 			return false;
 		}
 		std::string value = arguments[1];
-		std::transform(value.begin(), value.end(), value.begin(), ::tolower);
+		std::transform(value.begin(), value.end(), value.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 		if (value == "on")
 		{
 			properties.vsync = vkb::Window::Vsync::ON;
