@@ -22,6 +22,296 @@ Vulkan-Samples builds as C++20 named modules when the toolchain supports `import
 and a standard library that ships module sources). Otherwise, the same sources build as classic headers.
 The `VKB_BUILD_CXX_MODULES` option is `ON` by default when modules are available, and can be turned `OFF`.
 
+== Building
+
+Configure with Ninja Multi-Config and CMake ≥ 4.5. Pass `-DVKB_BUILD_CXX_MODULES=ON` (default when the toolchain
+supports `import std`) or `-DVKB_BUILD_CXX_MODULES=OFF` for classic headers:
+
+[source,sh]
+----
+# Clang-CL with C++20 named modules
+cmake -S . -B out/build/clang-cl-modules -G "Ninja Multi-Config" ^
+  -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl ^
+  -DVKB_BUILD_SAMPLES=ON -DVKB_BUILD_CXX_MODULES=ON
+cmake --build out/build/clang-cl-modules --config Debug --target vulkan_samples --parallel 16
+
+# Clang-CL with classic headers
+cmake -S . -B out/build/clang-cl -G "Ninja Multi-Config" ^
+  -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl ^
+  -DVKB_BUILD_SAMPLES=ON -DVKB_BUILD_CXX_MODULES=OFF
+cmake --build out/build/clang-cl --config Debug --target vulkan_samples --parallel 16
+----
+
+For MSVC with Ninja, substitute `-DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl`. For Visual Studio generators,
+`VKB_BUILD_CXX_MODULES` automatically falls back to `OFF`.
+
+== Module Architecture
+
+First-party libraries provide sibling `*_module` targets alongside the classic header targets so both build modes share
+the exact same `.h` and `.cpp` sources without mixing `#include` and `import` of the same library in one executable.
+
+=== Third-party modules
+
+* `std` / `std.compat` — CMake `CMAKE_CXX_MODULE_STD`
+* `fmt` (`fmt-module`, v12.2.1 with `FMT_ATTACH_TO_GLOBAL_MODULE` and private `FMT_IMPORT_STD`)
+* `glm` (`glm-module`, v1.0.3)
+* `vulkan` / `vulkan_video` (`vulkan-module`, Vulkan-Headers v1.4.365)
+* `vk_mem_alloc` (`vk_mem_alloc-module`, VulkanMemoryAllocator-Hpp v3.4.0)
+* `imgui` (`imgui-module`, `sharadhr/imgui@cxx-modules`, consumed via `#include <imgui_macros.h>` + `import imgui;`)
+* `spdlog` (upstream v1.17.0) stays encapsulated inside `vkb.core`'s logging implementation unit, backed by
+  `spdlog-fmt-module` in modular builds so classic `fmt.lib` is never linked alongside `fmt-module.lib`.
+
+=== First-party module graph
+
+`framework_module` splits the framework into five acyclic sub-modules behind a thin umbrella (`vkb.framework`, 20 KB BMI):
+
+[source]
+----
+vkb.core  vkb.filesystem  vkb.windows_platform
+    \          |              /
+     +----> vkb.common <-----+
+                |
+          vkb.rendering
+           /          \
+     vkb.scene      vkb.stats
+           \          /
+          vkb.platform
+                |
+         vkb.framework (umbrella: export import all 5)
+                |
+          vkb.plugins (:benchmark_mode + 13 internal partitions)
+                |
+        samples (117) & app
+----
+
+* `vkb.common` — errors, strings, helpers, Vulkan/KTX/GLM common types, vertex structs, timers, input events, camera/frustum.
+  Zero dependency on `imgui`, `tinygltf`, `spirv-cross`, GLFW, or Win32.
+* `vkb.rendering` — `core/*` Vulkan wrappers, SPIRV-Cross reflection, pools, resource cache/record, `platform/window.h`,
+  `scene_graph/*`, `rendering/{pipeline_state,render_target,render_frame,render_context,subpass,render_pipeline,postprocessing_*}`.
+  Internal caching headers (`common/resource_caching.h`, `common/hpp_resource_caching.h`) stay unexported outside `export { ... }`.
+* `vkb.scene` — isolates `<tiny_gltf.h>` in its GMF; exports `gltf_loader`, `hpp_gltf_loader`, and `rendering/subpasses/*`.
+* `vkb.stats` — stats providers and `vkb::Stats` (builds in parallel with `vkb.scene`).
+* `vkb.platform` — isolates GLFW/Win32/`imgui_macros.h`; exports `drawer`, `application`, `apps`, `gui`, `plugin`,
+  `plugin_base`, `platform`, OS platforms, `vulkan_sample`, `api_vulkan_sample`, `hpp_api_vulkan_sample`.
+* `vkb.plugins` — exports `plugins::get_all()` and `:benchmark_mode`; all other 13 plugins are private internal partitions
+  (`module vkb.plugins:<name>;`) imported only by the registry implementation unit.
+
+== Rules
+
+* In every translation unit, all textual `#include` directives come before the first `import`
+  (MSVC rejects `#include <string>` or `<algorithm>`/`<functional>` after `import std;`, emitting `C2995`/`C4348`).
+  For the same reason, `import` must not be placed inside textual `.h` headers that can be followed by other headers
+  (or non-modular C++ third-party headers like `<tiny_gltf.h>` or `<spirv_glsl.hpp>`); instead, libraries are migrated
+  via sibling `*_module` targets whose `.cppm` global module fragment holds all textual headers before any `import`.
+* Purview-style modules (`vulkan`, `vk_mem_alloc`, `imgui`, `spdlog`, the Vulkan-Samples modules) must never be mixed
+  with `#include` of the same library in one program.
+* Two distinct macros guard dual-mode code:
+  ** `VKB_USE_CXX_MODULES` — defined globally on module-consuming targets (`PUBLIC` via `VKB_MODULE_PUBLIC_OPTIONS`);
+     used by consumer `.cpp`/`.h` files to switch `#include` blocks to `import` statements.
+  ** `VKB_MODULE_PURVIEW` — defined locally inside `.cppm` interfaces and module implementation units right before
+     `#include`ing shared `.h`/`.cpp` sources; suppresses redundant cross-module `#include`s and cross-module forward
+     declarations inside module purview.
+* `detail` namespaces must never be exported or leaked from module interfaces (verified via Clang AST dump audit).
+  Non-modular GMF symbols that must be visible to module consumers (e.g. `ktxTexture*`) are re-exported explicitly in an
+  `export { using ...; }` block.
+* Use one C++ standard for every target; mixed standards make CMake synthesize duplicate BMIs. Similarly, generator-only
+  options like MSVC `/MP` must stay gated on `MSVC_IDE` and per-TU flags like `/bigobj` must be scoped per source file
+  so Ninja module builds do not synthesize extra BMIs.
+* Warnings-as-errors flags stay private to first-party targets and never reach module targets or the BMIs CMake
+  synthesizes for imported third-party modules (`VKB_MODULE_THIRD_PARTY_OPTIONS` appends `/W0 /WX-` and `-Wno-error`).
+* On Clang 23, reduced BMIs are already enabled by default under CMake's `-fmodule-output=`; passing `-fmodules-reduced-bmi`
+  explicitly saves 0 bytes while emitting `-Wreduced-bmi-output-overrided` warnings on CMake's `--precompile` targets.
+
+== Build-Time Benchmarks (Headers vs. C++20 Modules)
+
+Measured on Windows 11 (16 logical processors, Normal priority, `--parallel 16`, sequential execution) with
+**Clang-CL 23.1.7** + Ninja Multi-Config (Debug, all 117 samples -> `vulkan_samples.exe`) using
+**CMake 4.5 Instrumentation API v1.2** (`processMetrics` + Google Trace JSON) across 5 interleaved trials
+(alternating header/module order per trial to cancel thermal/OS drift; 10 repeats for fast incremental steps).
+
+=== Wall-Clock, CPU Time, and Peak Memory
+
+[options="header",cols="3,1,2,2,1,2,2,1"]
+|===
+| Scenario | N | Classic Headers (wall) | C++20 Modules (wall) | Wall Speedup | Headers CPU | Modules CPU | Welch _p_
+
+| Clean Configure + Generate (`S1`)
+| 5
+| 18.52 ± 1.12 s
+| 20.97 ± 1.16 s
+| 0.88×
+| —
+| —
+| 9.3e-3
+
+| Clean Build Only (`S2`, 117 samples)
+| 5
+| 267.75 ± 8.19 s
+| 154.55 ± 2.54 s
+| *1.73×* (-42.3%)
+| 3,977.7 s
+| 1,763.1 s
+| 1.4e-6
+
+| Clean Configure + Build (`S1+S2`)
+| 5
+| 286.27 ± 7.57 s
+| 175.51 ± 3.61 s
+| *1.63×* (-38.7%)
+| 3,977.7 s
+| 1,763.1 s
+| 1.8e-7
+
+| Incremental: Single Sample `.cpp` (`S3`, `hpp_oit_depth_peeling.cpp`)
+| 10
+| 13.19 ± 0.51 s
+| 8.30 ± 0.39 s
+| *1.59×* (-37.1%)
+| 10.4 s
+| 5.3 s
+| 1.3e-14
+
+| Incremental: Shader Touch / No-op (`S4`)
+| 10
+| 0.19 ± 0.02 s
+| 0.27 ± 0.01 s
+| 0.71× (+80 ms)
+| —
+| —
+| 1.0e-9
+
+| Incremental: Framework Impl (`S5`, `gltf_loader.cpp`)
+| 10
+| 14.93 ± 0.79 s
+| 9.22 ± 0.44 s
+| *1.62×* (-38.2%)
+| 11.9 s
+| 6.1 s
+| 8.7e-12
+
+| Incremental: Comment in `gui.h` (`S6a`)
+| 5
+| 195.85 ± 2.25 s
+| 98.44 ± 1.19 s
+| *1.99×* (-49.7%)
+| 2,901.3 s
+| 1,313.3 s
+| 1.4e-10
+
+| Incremental: API Edit in `gui.h` (`S6b`, `vkb.platform`)
+| 5
+| 200.32 ± 2.31 s
+| 99.57 ± 1.51 s
+| *2.01×* (-50.3%)
+| 2,964.5 s
+| 1,332.8 s
+| 1.5e-11
+
+| Incremental: API Edit in `gltf_loader.h` (`S6c`, `vkb.scene`)
+| 5
+| 182.87 ± 2.59 s
+| 104.00 ± 1.24 s
+| *1.76×* (-43.1%)
+| 2,682.0 s
+| 1,344.1 s
+| 2.6e-9
+
+| Incremental: API Edit in `common/error.h` (`S6d`, `vkb.common`)
+| 5
+| 253.99 ± 1.98 s
+| 115.02 ± 1.84 s
+| *2.21×* (-54.7%)
+| 3,806.6 s
+| 1,396.2 s
+| 4.1e-14
+|===
+
+Peak per-process RSS also dropped significantly on incremental builds:
+
+* `hpp_oit_depth_peeling.cpp`: `1,145 MB` → `904 MB` (*-21.0%*)
+* `gltf_loader.cpp` / `vkb.scene.impl.cpp`: `1,255 MB` → `912 MB` (*-27.4%*)
+* Full clean build peak: `1,299 MB` → `1,257 MB` (*-3.2%*)
+
+=== Clean Build CPU Breakdown by Category (Trial 1)
+
+[options="header",cols="2,1,1,1"]
+|===
+| Target Category | Classic Headers CPU | C++20 Modules CPU | Reduction
+
+| Samples (117 targets)
+| 2,746.7 s
+| 1,310.8 s (incl. 117 scans)
+| *2.10×*
+
+| Framework
+| 775.8 s
+| 91.3 s
+| *8.50×*
+
+| Plugins & Apps
+| 287.4 s
+| 98.9 s
+| *2.90×*
+
+| Components (`core`, `filesystem`, `windows`)
+| 173.6 s
+| 8.6 s
+| *20.16×*
+
+| Third-Party & Stdlib BMIs
+| 199.6 s
+| 279.1 s
+| 0.72× (+79.6 s upfront)
+|===
+
+=== Clang `-ftime-trace` Compiler Phase Breakdown (mean of 5 runs)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Translation Unit | Mode | Total Wall | Frontend | Backend | `InstantiateFunction`
+
+| `hello_triangle.cpp`
+| Headers / Modules
+| 6.53 s / *1.79 s* (*3.65×*)
+| 6,182 ms / *1,424 ms* (*4.34×*)
+| 224 ms / 271 ms
+| 873 ms / *198 ms* (*4.41×*)
+
+| `hpp_oit_depth_peeling.cpp`
+| Headers / Modules
+| 13.99 s / *5.79 s* (*2.42×*)
+| 11,203 ms / *3,427 ms* (*3.27×*)
+| 2,581 ms / 2,194 ms
+| 3,100 ms / *592 ms* (*5.24×*)
+
+| `apps.cpp` (117 sample headers)
+| Headers / Modules
+| 10.87 s / *5.09 s* (*2.14×*)
+| 10,398 ms / *4,676 ms* (*2.22×*)
+| 279 ms / 255 ms
+| 3,585 ms / *1,736 ms* (*2.07×*)
+
+| `gltf_loader.cpp` vs `vkb.scene.impl.cpp` (5 files)
+| Headers / Modules
+| 13.69 s / *6.30 s* (*2.17×*)
+| 11,094 ms / *4,393 ms* (*2.53×*)
+| 2,397 ms / 1,731 ms
+| 3,415 ms / *1,306 ms* (*2.62×*)
+|===
+
+=== Observations and Disk Footprint
+
+* *Object/archive deduplication offsets BMI storage:* Total `.obj` + `.lib` size shrank from `5.25 GB` (headers) to
+  `4.82 GB` (modules, *-430 MB*). Adding all 28 `.pcm` BMIs (`689 MB`, including 5 framework sub-modules totaling
+  `174 MB` and `vkb.framework.pcm` at `20 KB`) results in only `+259 MB` (+4.9%) net build-directory size.
+* *5-module split layering:* Editing `gui.h` (`vkb.platform`, `99.6 s`) skips rebuilding `vkb.common`, `vkb.rendering`,
+  `vkb.scene`, and `vkb.stats`; editing `gltf_loader.h` (`vkb.scene`, `104.0 s`) skips `vkb.common`, `vkb.rendering`, and
+  `vkb.stats`; editing `common/error.h` (`vkb.common`, `115.0 s`) rebuilds the full stack and is still *2.21×* faster
+  than headers (`254.0 s`). Because samples currently import the `vkb.framework` umbrella, further incremental wins on
+  mid-layer edits are available as a follow-up by having samples import only the specific sub-modules they use.
+* *Comment-only header edits (`S6a`):* Adding a comment to `gui.h` in Debug (`-Z7`) still changes embedded source-table
+  offsets in `vkb.platform.pcm`, triggering downstream recompilation, though modules remain *1.99×* faster than headers.
+
 == Toolchain probe results
 
 Minimal CMake 4.5.0-rc1 + Ninja 1.13.2 projects, C++20, Debug and Release, run on Windows 11 (NVIDIA RTX 3080 Laptop GPU).
@@ -33,9 +323,9 @@ Minimal CMake 4.5.0-rc1 + Ninja 1.13.2 projects, C++20, Debug and Release, run o
 | `import std` + `vulkan` module + volk
 | MSVC 19.51 (VS 2026)
 | Pass, warning-free. Vulkan-Headers v1.4.365 `vulkan.cppm` / `vulkan_video.cppm` built by our own targets.
-  The purview-include pattern (interface unit with a global module fragment, a CMake-generated implementation unit
-  wrapper `module x; #include "x.cpp"`, and plain TUs that `#include <volk.h>` then `import`) works.
-  The dispatcher storage defined inside the `vulkan` module causes no duplicate definitions.
+  The purview-include pattern (interface unit with a global module fragment, an implementation unit wrapper, and plain
+  TUs that `#include <volk.h>` then `import`) works. The dispatcher storage defined inside the `vulkan` module causes no
+  duplicate definitions.
 
 | `import std` + `vulkan` module
 | clang-cl 23.1 + MSVC STL
@@ -61,17 +351,3 @@ Minimal CMake 4.5.0-rc1 + Ninja 1.13.2 projects, C++20, Debug and Release, run o
 | Pass in Debug and Release (`/W4`), consumed as `#include <imgui_macros.h>` + `import imgui;`, including a second
   module exporting functions with `ImVec2` / `ImDrawData` in their signatures.
 |===
-
-== Rules
-
-* In every translation unit, all textual `#include` directives come before the first `import`
-  (MSVC rejects `#include <string>` or `<algorithm>`/`<functional>` after `import std;`, emitting `C2995`/`C4348`).
-  For the same reason, `import` must not be placed inside textual `.h` headers that can be followed by other headers
-  (or non-modular C++ third-party headers like `<tiny_gltf.h>` or `<spirv_glsl.hpp>`); instead, libraries are migrated
-  via sibling `*_module` targets whose `.cppm` global module fragment holds all textual headers before any `import`.
-* Purview-style modules (`vulkan`, `vk_mem_alloc`, `imgui`, `spdlog`, the Vulkan-Samples modules) must never be mixed
-  with `#include` of the same library in one program.
-* Use one C++ standard for every target; mixed standards make CMake synthesize duplicate BMIs. Similarly, generator-only
-  options like MSVC `/MP` must stay gated on `MSVC_IDE` so Ninja module builds do not synthesize extra BMIs.
-* Warnings-as-errors flags stay private to first-party targets and never reach module targets or the BMIs CMake
-  synthesizes for imported third-party modules (`VKB_MODULE_THIRD_PARTY_OPTIONS` appends `/W0 /WX-` and `-Wno-error`).
