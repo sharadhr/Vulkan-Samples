@@ -248,7 +248,6 @@ set(CORE_FILES
     core/queue.cpp
     core/swapchain.cpp
     core/allocated.cpp
-    core/image_core.cpp
     core/image_view.cpp
     core/sampled_image.cpp
     core/sampler_core.cpp

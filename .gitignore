@@ -1,6 +1,7 @@
 assets/scenes
 cache
 build
+out
 .vs
 .vscode
 .idea
