@@ -18,8 +18,10 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
 #include "common/vulkan_exception.h"
+#endif
 #ifndef VKB_MODULE_PURVIEW
 #include "filesystem/legacy.h"
 #include <vulkan/vulkan.hpp>
@@ -411,4 +413,35 @@ inline void ShaderModule<bindingType>::set_resource_mode(std::string const &reso
 }
 
 }        // namespace core
+
+inline const std::string to_string(vkb::core::ShaderResourceType type)
+{
+	switch (type)
+	{
+		case vkb::core::ShaderResourceType::Input:
+			return "Input";
+		case vkb::core::ShaderResourceType::InputAttachment:
+			return "InputAttachment";
+		case vkb::core::ShaderResourceType::Output:
+			return "Output";
+		case vkb::core::ShaderResourceType::Image:
+			return "Image";
+		case vkb::core::ShaderResourceType::ImageSampler:
+			return "ImageSampler";
+		case vkb::core::ShaderResourceType::ImageStorage:
+			return "ImageStorage";
+		case vkb::core::ShaderResourceType::Sampler:
+			return "Sampler";
+		case vkb::core::ShaderResourceType::BufferUniform:
+			return "BufferUniform";
+		case vkb::core::ShaderResourceType::BufferStorage:
+			return "BufferStorage";
+		case vkb::core::ShaderResourceType::PushConstant:
+			return "PushConstant";
+		case vkb::core::ShaderResourceType::SpecializationConstant:
+			return "SpecializationConstant";
+		default:
+			return "Unkown Type";
+	}
+}
 }        // namespace vkb

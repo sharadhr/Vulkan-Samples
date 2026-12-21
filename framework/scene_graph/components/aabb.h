@@ -24,7 +24,9 @@
 #include <vector>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/glm_common.h"
+#endif
 
 #include "scene_graph/component.h"
 #include "scene_graph/components/sub_mesh.h"

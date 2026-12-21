@@ -21,9 +21,15 @@
 #include <unordered_set>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "builder_base.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "common/helpers.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
 #include "core/allocated.h"
 #include "core/vulkan_resource.h"
 

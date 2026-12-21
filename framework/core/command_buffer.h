@@ -18,7 +18,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/hpp_vk_common.h"
+#endif
 #include "core/device.h"
 #include "core/hpp_descriptor_set_layout.h"
 #include "core/hpp_framebuffer.h"

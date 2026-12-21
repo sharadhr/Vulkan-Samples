@@ -24,9 +24,13 @@
 #include <vector>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/glm_common.h"
+#endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/helpers.h"
+#endif
 #include "scene_graph/component.h"
 #include "scene_graph/node.h"
 

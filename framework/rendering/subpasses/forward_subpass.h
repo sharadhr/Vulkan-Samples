@@ -18,11 +18,14 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "buffer_pool.h"
+#endif
 #include "rendering/subpasses/geometry_subpass.h"
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace sg
 {
 class Scene;
@@ -31,6 +34,7 @@ class Mesh;
 class SubMesh;
 class Camera;
 }        // namespace sg
+#endif
 
 struct alignas(16) ForwardLights
 {

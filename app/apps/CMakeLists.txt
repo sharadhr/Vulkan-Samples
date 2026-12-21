@@ -64,7 +64,7 @@ if(VKB_BUILD_CXX_MODULES)
 #include <CL/opencl.h>
 #endif
 
-module vkb.framework;
+module vkb.platform;
 
 import std.compat;
 import glm;
@@ -72,7 +72,11 @@ import imgui;
 import vulkan;
 import vk_mem_alloc;
 import vkb.core;
-import vkb.filesystem;]])
+import vkb.filesystem;
+import vkb.common;
+import vkb.rendering;
+import vkb.scene;
+import vkb.stats;]])
     if(SAMPLE_INCLUDE_FILES)
         set(SAMPLE_INCLUDE_FILES "extern \"C++\"
 {

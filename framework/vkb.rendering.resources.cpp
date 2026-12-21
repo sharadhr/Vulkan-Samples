@@ -20,18 +20,6 @@ module;
 #include <cassert>
 #include <volk.h>
 #include <vk_mem_alloc.h>
-#include <ktx.h>
-#include <ktxvulkan.h>
-#include <astcenc.h>
-
-#include <stb_image.h>
-#include <stb_image_resize.h>
-
-#define TINYGLTF_NO_STB_IMAGE
-#define TINYGLTF_NO_STB_IMAGE_WRITE
-#define TINYGLTF_NO_EXTERNAL_IMAGE
-#include <tiny_gltf.h>
-
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -39,7 +27,7 @@ module;
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
 
-module vkb.framework;
+module vkb.rendering;
 
 import std.compat;
 import fmt;
@@ -48,11 +36,18 @@ import vulkan;
 import vk_mem_alloc;
 import vkb.core;
 import vkb.filesystem;
+import vkb.common;
 
 #define VKB_MODULE_PURVIEW 1
-#include "scene_graph/components/image/astc.cpp"
-#include "scene_graph/components/image/ktx.cpp"
-#include "scene_graph/components/image/stb.cpp"
-#include "scene_graph/components/image.cpp"
-#include "scene_graph/components/hpp_image.cpp"
-#include "gltf_loader.cpp"
+#include "common/utils.cpp"
+#include "fence_pool.cpp"
+#include "semaphore_pool.cpp"
+#include "resource_binding_state.cpp"
+#include "resource_cache.cpp"
+#include "hpp_resource_cache.cpp"
+#include "resource_record.cpp"
+#include "resource_replay.cpp"
+#include "platform/window.cpp"
+#include "rendering/postprocessing_pipeline.cpp"
+#include "rendering/postprocessing_pass.cpp"
+#include "rendering/postprocessing_renderpass.cpp"

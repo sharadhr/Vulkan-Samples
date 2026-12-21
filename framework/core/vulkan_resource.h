@@ -18,9 +18,13 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
 #include "core/debug.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "vulkan_type_mapping.h"
+#endif
 
 #ifndef VKB_MODULE_PURVIEW
 #include <utility>

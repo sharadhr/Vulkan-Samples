@@ -20,7 +20,6 @@ module;
 #include <cassert>
 #include <volk.h>
 #include <vk_mem_alloc.h>
-
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -28,7 +27,7 @@ module;
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
 
-module vkb.framework;
+module vkb.rendering;
 
 import std.compat;
 import fmt;
@@ -37,10 +36,24 @@ import vulkan;
 import vk_mem_alloc;
 import vkb.core;
 import vkb.filesystem;
+import vkb.common;
 
 #define VKB_MODULE_PURVIEW 1
-#include "rendering/postprocessing_pipeline.cpp"
-#include "rendering/postprocessing_pass.cpp"
-#include "rendering/postprocessing_renderpass.cpp"
-#include "rendering/postprocessing_computepass.cpp"
-#include "rendering/subpasses/lighting_subpass.cpp"
+#include "core/command_pool_base.cpp"
+#include "core/debug.cpp"
+#include "core/image_core.cpp"
+#include "core/pipeline_layout.cpp"
+#include "core/pipeline.cpp"
+#include "core/descriptor_set_layout.cpp"
+#include "core/descriptor_pool.cpp"
+#include "core/descriptor_set.cpp"
+#include "core/queue.cpp"
+#include "core/swapchain.cpp"
+#include "core/allocated.cpp"
+#include "core/image_view.cpp"
+#include "core/sampled_image.cpp"
+#include "core/sampler_core.cpp"
+#include "core/framebuffer.cpp"
+#include "core/render_pass.cpp"
+#include "core/query_pool.cpp"
+#include "core/acceleration_structure.cpp"

@@ -24,7 +24,9 @@
 #include <vector>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/glm_common.h"
+#endif
 
 #include "core/shader_module.h"
 #include "scene_graph/component.h"

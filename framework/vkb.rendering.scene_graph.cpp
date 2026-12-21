@@ -20,7 +20,6 @@ module;
 #include <cassert>
 #include <volk.h>
 #include <vk_mem_alloc.h>
-
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -28,7 +27,7 @@ module;
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
 
-module vkb.framework;
+module vkb.rendering;
 
 import std.compat;
 import fmt;
@@ -37,6 +36,7 @@ import vulkan;
 import vk_mem_alloc;
 import vkb.core;
 import vkb.filesystem;
+import vkb.common;
 
 #define VKB_MODULE_PURVIEW 1
 #include "scene_graph/component.cpp"

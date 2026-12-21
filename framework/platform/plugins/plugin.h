@@ -26,7 +26,9 @@
 #include <vector>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/tags.h"
+#endif
 #include "gui.h"
 
 namespace vkb
@@ -34,12 +36,14 @@ namespace vkb
 class Platform;
 class Plugin;
 
+#ifndef VKB_MODULE_PURVIEW
 namespace rendering
 {
 template <vkb::BindingType bindingType>
 class RenderContext;
 using RenderContextC = RenderContext<vkb::BindingType::C>;
 }        // namespace rendering
+#endif
 
 /**
  * @brief Tags are used to define a plugins behaviour. This is useful to dictate which plugins will work together

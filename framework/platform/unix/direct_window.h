@@ -23,9 +23,13 @@
 #include <vector>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
 #include "platform/platform.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/window.h"
+#endif
 
 namespace vkb
 {

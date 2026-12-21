@@ -21,16 +21,28 @@
 #include <string>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "debug_info.h"
+#endif
 #include "drawer.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/configuration.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/input_events.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "timer.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 class Window;
+#endif
 
 struct ApplicationOptions
 {

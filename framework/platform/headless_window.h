@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/window.h"
+#endif
 
 namespace vkb
 {

@@ -17,13 +17,22 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "buffer_pool.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "common/glm_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "rendering/subpass.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/scene.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace core
 {
 template <vkb::BindingType bindingType>
@@ -37,6 +46,7 @@ class Camera;
 class Light;
 class Scene;
 }        // namespace sg
+#endif
 
 /**
  * @brief Light uniform structure for lighting shader

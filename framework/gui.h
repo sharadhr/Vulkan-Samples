@@ -19,18 +19,34 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/command_buffer.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/hpp_debug.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/hpp_sampler.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "debug_info.h"
+#endif
 #include "drawer.h"
 #ifndef VKB_MODULE_PURVIEW
 #include "filesystem/legacy.h"
 #endif
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/input_events.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/window.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "stats/stats.h"
+#endif
 #ifndef VKB_MODULE_PURVIEW
 #include <glm/glm.hpp>
 #include <imgui.h>

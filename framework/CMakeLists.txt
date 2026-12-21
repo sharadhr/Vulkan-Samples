@@ -78,6 +78,7 @@ set(COMMON_FILES
     common/resource_caching.h
     common/helpers.h
     common/utils.h
+    common/vertex.h
     common/strings.h
     common/tags.h
     common/hpp_resource_caching.h
@@ -504,7 +505,7 @@ endif()
 # translation unit. The samples, apps and plugins reuse this PCH (REUSE_FROM framework), so it is built only once.
 # Translation units that define a header-only library's *_IMPLEMENTATION macro before including it cannot use a PCH that
 # already includes that header, so they opt out.
-if(VKB_USE_PCH)
+if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
     target_precompile_headers(${PROJECT_NAME} PRIVATE
         "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
     set_source_files_properties(
@@ -521,21 +522,28 @@ endif()
 
 if(VKB_BUILD_CXX_MODULES)
     add_library(framework_module STATIC
-        vkb.framework.common.cpp
-        vkb.framework.core.cpp
-        vkb.framework.core_hpp.cpp
-        vkb.framework.rendering.cpp
-        vkb.framework.scene_graph.cpp
-        vkb.framework.image_loaders.cpp
-        vkb.framework.third_party_impl.cpp
-        vkb.framework.platform.cpp
-        vkb.framework.app.cpp)
+        vkb.common.impl.cpp
+        vkb.rendering.core.cpp
+        vkb.rendering.core_hpp.cpp
+        vkb.rendering.resources.cpp
+        vkb.rendering.scene_graph.cpp
+        vkb.rendering.images.cpp
+        vkb.scene.impl.cpp
+        vkb.stats.impl.cpp
+        vkb.platform.impl.cpp
+        vkb.platform.samples.cpp
+        vkb.framework.third_party_impl.cpp)
     target_sources(framework_module
         PUBLIC
             FILE_SET CXX_MODULES
             BASE_DIRS
                 ${CMAKE_CURRENT_SOURCE_DIR}
             FILES
+                vkb.common.cppm
+                vkb.rendering.cppm
+                vkb.scene.cppm
+                vkb.stats.cppm
+                vkb.platform.cppm
                 vkb.framework.cppm
         PUBLIC
             FILE_SET HEADERS
@@ -560,7 +568,7 @@ if(VKB_BUILD_CXX_MODULES)
             $<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-fexceptions>
         PRIVATE
             $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>)
-    set_source_files_properties(vkb.framework.app.cpp PROPERTIES
+    set_source_files_properties(vkb.platform.samples.cpp PROPERTIES
         COMPILE_OPTIONS "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/bigobj>")
     target_link_libraries(framework_module PUBLIC
         vkb__core_module
