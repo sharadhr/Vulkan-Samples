@@ -16,13 +16,29 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "hpp_hello_triangle.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include <common/hpp_vk_common.h>
 #include <core/util/logging.hpp>
 #include <filesystem/legacy.h>
 #include <platform/window.h>
 
+#endif
 // Note: the default dispatcher is instantiated in hpp_api_vulkan_sample.cpp.
 //			 Even though, that file is not part of this sample, it's part of the sample-project!
 

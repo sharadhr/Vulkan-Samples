@@ -19,6 +19,20 @@
  * High dynamic range rendering, using vulkan.hpp
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "hpp_hdr.h"
 
 HPPHDR::HPPHDR()

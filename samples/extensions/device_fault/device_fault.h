@@ -17,11 +17,13 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include "vulkan/vulkan_to_string.hpp"
 #include <memory>
 #include <vector>
 
+#endif
 class DeviceFault : public ApiVulkanSample
 {
   public:

@@ -17,10 +17,14 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "rendering/render_pipeline.h"
+#endif
 
 #include "../tensor_and_data_graph_common.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "vulkan_sample.h"
+#endif
 
 /**
  * @struct TensorInfo

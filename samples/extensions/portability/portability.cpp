@@ -20,10 +20,26 @@
  * Note that you need to run this example inside a debugging tool like RenderDoc to see those labels
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "portability.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "scene_graph/components/sub_mesh.h"
 
+#endif
 Portability::Portability() :
     pipelines(),
     pipeline_layouts(),

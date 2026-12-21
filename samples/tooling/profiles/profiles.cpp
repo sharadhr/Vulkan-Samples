@@ -20,8 +20,24 @@
  * Using Vulkan profiles from the LunarG SDK for device and instance setup
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+#include "vulkan_profiles.hpp"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "profiles.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 #include "core/command_pool.h"
 #include "core/queue.h"
@@ -29,6 +45,7 @@
 
 // The Vulkan Profiles library is part of the SDK and has been copied to the sample's folder for convenience
 #include "vulkan_profiles.hpp"
+#endif
 
 // This sample will use the Khronos roadmap 2022 profile which requires Vulkan 1.3
 // For details on what this profile requires/enables, see https://docs.vulkan.org/spec/latest/appendices/roadmap.html#roadmap-2022

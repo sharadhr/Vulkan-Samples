@@ -18,10 +18,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 #include "core/instance.h"
 #include "platform/application.h"
 
+#endif
 /**
  * @brief A self-contained (minimal use of framework) sample that illustrates
  * the rendering of a triangle

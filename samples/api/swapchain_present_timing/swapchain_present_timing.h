@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 #include "platform/application.h"
 #include "vulkan_sample.h"
 
+#endif
 /**
  * @brief A sample that implements frame pacing using time-based presentation.
  */

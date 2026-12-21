@@ -59,7 +59,13 @@ else()
     add_executable(${PROJECT_NAME} WIN32 ${SRC})
 endif()
 
-target_link_libraries(${PROJECT_NAME} PRIVATE vkb__core vkb__filesystem apps plugins)
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES})
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__core_module,vkb__core>
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__filesystem_module,vkb__filesystem>
+    apps
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>)
 
 # Create android project
 if(ANDROID)

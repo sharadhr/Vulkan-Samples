@@ -17,12 +17,14 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "api_vulkan_sample.h"
 
+#endif
 class LogicOpDynamicState : public ApiVulkanSample
 {
   public:

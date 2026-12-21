@@ -47,6 +47,41 @@ foreach(SAMPLE_ID ${TOTAL_SAMPLE_ID_LIST})
 endforeach()
 
 list(JOIN SAMPLE_INCLUDE_FILES "\n" SAMPLE_INCLUDE_FILES)
+if(VKB_BUILD_CXX_MODULES)
+    set(APPS_MODULE_PREAMBLE [[module;
+
+#include "common/vkb_module_prelude.h"
+#if __has_include(<ktx.h>)
+#include <ktx.h>
+#endif
+#if __has_include(<json.hpp>)
+#include <json.hpp>
+#endif
+#if __has_include(<CL/opencl.h>)
+#define CL_USE_DEPRECATED_OPENCL_1_2_APIS
+#define CL_TARGET_OPENCL_VERSION 300
+#include <CL/cl_ext.h>
+#include <CL/opencl.h>
+#endif
+
+module vkb.framework;
+
+import std.compat;
+import glm;
+import imgui;
+import vulkan;
+import vk_mem_alloc;
+import vkb.core;
+import vkb.filesystem;]])
+    if(SAMPLE_INCLUDE_FILES)
+        set(SAMPLE_INCLUDE_FILES "extern \"C++\"
+{
+${SAMPLE_INCLUDE_FILES}
+}")
+    endif()
+else()
+    set(APPS_MODULE_PREAMBLE "#include \"apps.h\"")
+endif()
 list(JOIN SAMPLE_INFO_LIST "\n" SAMPLE_INFO_LIST)
 list(JOIN APP_INFO_LIST "\n" APP_INFO_LIST)
 
@@ -59,10 +94,13 @@ set(SRC
 )
 
 add_library(${PROJECT_NAME} STATIC ${SRC})
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES})
 
-target_link_libraries(${PROJECT_NAME} PUBLIC framework)
+target_link_libraries(${PROJECT_NAME} PUBLIC
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,framework_module,framework>)
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
-if(VKB_USE_PCH)
+if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
     target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
 endif()
 # apps.cpp includes "<category>/<sample>/<sample>.h"

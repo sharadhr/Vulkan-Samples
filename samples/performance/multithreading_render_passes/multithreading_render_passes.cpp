@@ -15,8 +15,23 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "multithreading_render_passes.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 #include "filesystem/legacy.h"
 #include "gltf_loader.h"
@@ -28,6 +43,7 @@
 #include "scene_graph/components/perspective_camera.h"
 #include "stats/stats.h"
 
+#endif
 MultithreadingRenderPasses::MultithreadingRenderPasses()
 {
 	auto &config = get_configuration();

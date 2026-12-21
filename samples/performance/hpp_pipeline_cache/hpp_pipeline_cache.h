@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "imgui.h"
 #include "scene_graph/components/camera.h"
 #include "vulkan_sample.h"
 
+#endif
 /**
  * @brief Pipeline creation and caching
  */

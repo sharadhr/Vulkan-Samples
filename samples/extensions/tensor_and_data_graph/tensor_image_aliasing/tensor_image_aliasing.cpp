@@ -15,8 +15,23 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "tensor_image_aliasing.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 #include "gltf_loader.h"
 #include "gui.h"
@@ -24,6 +39,7 @@
 #include "scene_graph/components/perspective_camera.h"
 #include "stats/stats.h"
 
+#endif
 uint32_t TensorImageAliasing::get_api_version() const
 {
 	return VK_API_VERSION_1_3;        // Required by the emulation layers

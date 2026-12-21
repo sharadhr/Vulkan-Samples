@@ -15,10 +15,26 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "simple_tensor_and_data_graph.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include <gui.h>
 
+#endif
 SimpleTensorAndDataGraph::~SimpleTensorAndDataGraph()
 {
 	if (data_graph_pipeline_descriptor_set != VK_NULL_HANDLE)

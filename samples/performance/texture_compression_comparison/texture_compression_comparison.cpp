@@ -15,13 +15,30 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include <ktx.h>
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "texture_compression_comparison.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "rendering/subpasses/forward_subpass.h"
 #include "scene_graph/components/camera.h"
 #include "scene_graph/components/image.h"
 #include "scene_graph/components/material.h"
 #include "scene_graph/components/mesh.h"
 
+#endif
 namespace
 {
 constexpr std::array<const char *, 19> error_codes = {
@@ -103,7 +120,7 @@ void TextureCompressionComparison::draw_gui()
 		const auto &formats = get_texture_formats();
 		gui_texture_names.resize(formats.size());
 		std::transform(formats.cbegin(), formats.cend(), gui_texture_names.begin(), [this](const CompressedTexture_t &format) -> std::string {
-			return fmt::format(FMT_STRING("{:s} {:s}"), format.short_name, is_texture_format_supported(format) ? "" : "(not supported)");
+			return fmt::format("{:s} {:s}", format.short_name, is_texture_format_supported(format) ? "" : "(not supported)");
 		});
 	}
 

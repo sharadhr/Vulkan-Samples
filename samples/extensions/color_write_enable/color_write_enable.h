@@ -18,8 +18,10 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 
+#endif
 /**
  * @brief Color generation toggle using VK_EXT_color_write_enable
  */

@@ -17,12 +17,14 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include <iomanip>        // setprecision
 #include <sstream>        // stringstream
 
 #include "scene_graph/components/perspective_camera.h"
 #include "vulkan_sample.h"
 
+#endif
 /**
  * @brief Appropriate use of render pass attachment operations
  */

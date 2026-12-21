@@ -21,8 +21,10 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include <hpp_api_vulkan_sample.h>
 #include <ktx.h>
+#endif
 
 class HPPTextureMipMapGeneration : public HPPApiVulkanSample
 {

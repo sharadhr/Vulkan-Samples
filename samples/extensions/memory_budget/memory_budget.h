@@ -23,8 +23,10 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 
+#endif
 #define MESH_DENSITY 2048
 #define MESH_DENSITY_HALF 1024
 

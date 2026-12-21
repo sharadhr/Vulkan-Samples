@@ -15,6 +15,18 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+#if defined(PLATFORM__MACOS)
+#	include <TargetConditionals.h>
+#endif
+
+import std.compat;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+import vkb.plugins;
+#else
 #include "core/util/logging.hpp"
 #include "platform/platform.h"
 #include "plugins/plugins.h"
@@ -38,6 +50,7 @@
 #	include "platform/ios/ios_platform.h"
 #else
 #	error "Platform not supported"
+#endif
 #endif
 
 CUSTOM_MAIN(context)

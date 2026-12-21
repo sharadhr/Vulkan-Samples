@@ -17,13 +17,17 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "vulkan_sample.h"
 
+#endif
 #include "../tensor_and_data_graph_common.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include <memory>
 #include <vector>
 
+#endif
 /**
  * @brief Demonstrates how to use the VK_ARM_tensors and VK_ARM_data_graph extensions in a simple example
  *        which runs a trivial convolutional neural network on a small, hardcoded tensor with constants.

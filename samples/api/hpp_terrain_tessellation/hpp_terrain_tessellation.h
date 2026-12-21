@@ -21,10 +21,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include <hpp_api_vulkan_sample.h>
 
 #include <geometry/frustum.h>
 
+#endif
 class HPPTerrainTessellation : public HPPApiVulkanSample
 {
   public:

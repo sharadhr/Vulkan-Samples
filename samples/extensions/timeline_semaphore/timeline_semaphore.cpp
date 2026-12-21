@@ -15,9 +15,25 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "timeline_semaphore.h"
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_initializers.h"
 
+#endif
 // What we're trying to demonstrate here is:
 // - Out-of-order submission using threads which synchronize GPU work with each other using timeline semaphores.
 //   In this sample we have a dedicated worker threads for submitting work to the compute and graphics pipelines respectively,

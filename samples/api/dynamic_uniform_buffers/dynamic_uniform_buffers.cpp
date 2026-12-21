@@ -26,9 +26,26 @@
  * offset used to pass data from the single uniform buffer to the connected shader binding point.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+import vkb.plugins;
+#endif
+
 #include "dynamic_uniform_buffers.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "benchmark_mode/benchmark_mode.h"
+#endif
 
 DynamicUniformBuffers::DynamicUniformBuffers()
 {

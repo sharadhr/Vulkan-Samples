@@ -15,14 +15,32 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#ifndef VKB_USE_CXX_MODULES
 #include <memory>
 #include <string>
 #include <vector>
 
+#endif
 #include "logic_op_dynamic_state.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "gltf_loader.h"
 
+#endif
 /* Initialize the static variable containing a vector of logic operations' labels for GUI */
 std::vector<std::string> LogicOpDynamicState::GUI_settings::logic_op_names =
     LogicOpDynamicState::GUI_settings::init_logic_op_names();

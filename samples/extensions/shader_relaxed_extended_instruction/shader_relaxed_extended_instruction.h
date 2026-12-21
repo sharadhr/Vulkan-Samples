@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_USE_CXX_MODULES
 #include "api_vulkan_sample.h"
 #include <deque>
 #include <string>
 
+#endif
 class ShaderRelaxedExtendedInstruction : public ApiVulkanSample
 {
   public:

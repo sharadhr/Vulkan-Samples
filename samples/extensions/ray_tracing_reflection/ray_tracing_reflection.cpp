@@ -20,9 +20,25 @@
 
 #define TINYOBJLOADER_IMPLEMENTATION
 
+#ifdef VKB_USE_CXX_MODULES
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "ray_tracing_reflection.h"
+#ifndef VKB_USE_CXX_MODULES
 #include <glm/gtc/type_ptr.hpp>
 
+#endif
 struct ObjPlane : ObjModelCpu
 {
 	ObjPlane()

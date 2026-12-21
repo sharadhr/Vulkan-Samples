@@ -177,11 +177,13 @@ if(${TARGET_TYPE} STREQUAL "Sample")
 elseif(${TARGET_TYPE} STREQUAL "Test")
     add_library(${PROJECT_NAME} STATIC ${SOURCE_FILES} ${SHADERS_GLSL} ${SHADERS_HLSL} ${SHADERS_SLANG} ${SHADERS_SPVASM})
 endif()
-    set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES}
+        POSITION_INDEPENDENT_CODE ON)
 
     # reuse the framework's precompiled header instead of parsing vulkan.hpp/glm/spdlog again in every sample
     # (a PCH can only be reused when the language flags match, e.g. samples that set CMAKE_CXX_EXTENSIONS OFF cannot)
-    if(VKB_USE_PCH AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
+    if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
         target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
     endif()
 
@@ -201,7 +203,8 @@ endif()
             FILES
                 ${PRIVATE_HEADERS})
     endif()
-    target_link_libraries(${PROJECT_NAME} PRIVATE framework)
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,framework_module,framework>)
     # a few samples use plugin headers (e.g. benchmark_mode); one directory, not propagated to consumers
     target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/app/plugins)
 

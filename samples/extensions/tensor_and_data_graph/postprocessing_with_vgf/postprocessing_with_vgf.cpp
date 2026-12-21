@@ -15,8 +15,24 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#include <vgf/decoder.h>
+#include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "postprocessing_with_vgf.h"
 
+#ifndef VKB_USE_CXX_MODULES
 #include "common/vk_common.h"
 #include "filesystem/filesystem.hpp"
 #include "gltf_loader.h"
@@ -26,6 +42,7 @@
 #include "stats/stats.h"
 
 #include <vgf/decoder.h>
+#endif
 
 uint32_t PostprocessingWithVgf::get_api_version() const
 {
