@@ -543,6 +543,7 @@ if(VKB_BUILD_CXX_MODULES)
                 ${CMAKE_CURRENT_SOURCE_DIR}
             FILES
                 common/vkb_macros.h
+                common/vkb_module_prelude.h
         PRIVATE
             FILE_SET module_purview_headers
             TYPE HEADERS

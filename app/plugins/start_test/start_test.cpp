@@ -16,9 +16,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "start_test.h"
 
+
 #include "apps.h"
+#endif
 
 namespace plugins
 {

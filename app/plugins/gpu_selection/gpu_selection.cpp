@@ -16,11 +16,14 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "gpu_selection.h"
+
 #include "core/instance.h"
 #include "vulkan_sample.h"
 
 #include <algorithm>
+#endif
 
 namespace plugins
 {

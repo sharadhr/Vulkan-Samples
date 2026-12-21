@@ -16,7 +16,9 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "fps_logger.h"
+#endif
 
 namespace plugins
 {

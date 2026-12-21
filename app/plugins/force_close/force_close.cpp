@@ -16,9 +16,12 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "force_close.h"
 
+
 #include <iostream>
+#endif
 
 namespace plugins
 {

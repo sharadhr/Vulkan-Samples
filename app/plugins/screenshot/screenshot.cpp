@@ -16,13 +16,16 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "screenshot.h"
+
 
 #include <chrono>
 #include <iomanip>
 
 #include "common/utils.h"
 #include "rendering/render_context.h"
+#endif
 
 namespace plugins
 {

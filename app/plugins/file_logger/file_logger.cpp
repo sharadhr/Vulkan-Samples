@@ -17,12 +17,15 @@
  * limitations under the License.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 #include "file_logger.h"
+
 
 #include "apps.h"
 #include "core/util/logging.hpp"
 
 #include <fmt/format.h>
+#endif
 
 namespace plugins
 {
