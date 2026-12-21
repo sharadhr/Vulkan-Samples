@@ -90,7 +90,7 @@ function(vkb__register_component)
         target_link_libraries(${TARGET} ${LINKAGE} ${TARGET_LINK_LIBS})
     endif()
 
-    target_compile_features(${TARGET} ${LINKAGE} cxx_std_17)
+    target_compile_features(${TARGET} ${LINKAGE} cxx_std_20)
 
     set_property(TARGET ${TARGET} PROPERTY FOLDER ${TARGET_FOLDER})
 
