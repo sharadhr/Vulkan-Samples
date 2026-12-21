@@ -18,9 +18,15 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/helpers.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "structure_chain_builder.h"
+#endif
 #ifndef VKB_MODULE_PURVIEW
 #include "core/util/logging.hpp"
 #include <vulkan/vulkan.hpp>

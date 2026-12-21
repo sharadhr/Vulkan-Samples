@@ -133,7 +133,6 @@ set(VKB_WSI_SELECTION "XCB" CACHE STRING "Select WSI target (XCB, XLIB, WAYLAND,
 set(VKB_CLANG_TIDY OFF CACHE STRING "Use CMake Clang Tidy integration")
 set(VKB_CLANG_TIDY_EXTRAS "-header-filter=framework,samples,app;-checks=-*,google-*,-google-runtime-references;--fix;--fix-errors" CACHE STRING "Clang Tidy Parameters")
 set(VKB_PROFILING OFF CACHE BOOL "Enable Tracy profiling")
-set(VKB_USE_PCH ON CACHE BOOL "Use a precompiled header (shared by framework and samples) for vulkan.hpp, glm, spdlog. Greatly reduces build times.")
 set(VKB_SKIP_SLANG_SHADER_COMPILATION OFF CACHE BOOL "Skips compilation for Slang shader")
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "bin/${CMAKE_BUILD_TYPE}/${TARGET_ARCH}")
@@ -161,6 +160,8 @@ endif()
 include(CMakeDependentOption)
 cmake_dependent_option(VKB_BUILD_CXX_MODULES "Build and link the C++20 named module targets instead of the header targets." ON
     "VKB_CXX_MODULES_AVAILABLE" OFF)
+cmake_dependent_option(VKB_USE_PCH "Use a precompiled header (shared by framework and samples) for vulkan.hpp, glm, spdlog. Greatly reduces build times." ON
+    "NOT VKB_BUILD_CXX_MODULES" OFF)
 if(VKB_BUILD_CXX_MODULES)
     message(STATUS "Building with C++20 named modules")
     set(VKB_MODULE_PUBLIC_OPTIONS

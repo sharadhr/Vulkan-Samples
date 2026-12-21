@@ -19,26 +19,16 @@ module;
 
 #include <cassert>
 
-#if defined(PLATFORM__WINDOWS)
-#	include <Windows.h>
-#	include <shellapi.h>
-#endif
-
 #if defined(PLATFORM__ANDROID)
-#	include <android/log.h>
-#	include <game-activity/native_app_glue/android_native_app_glue.h>
+#	include <device/product_id.hpp>
+#	include <hwcpipe/counter_database.hpp>
+#	include <hwcpipe/gpu.hpp>
+#	include <hwcpipe/sampler.hpp>
+#	include <unistd.h>
 #endif
 
 #include <volk.h>
 #include <vk_mem_alloc.h>
-
-#if !defined(PLATFORM__ANDROID) && !defined(PLATFORM__LINUX_D2D)
-#	define GLFW_INCLUDE_NONE
-#	include <GLFW/glfw3.h>
-#	include <GLFW/glfw3native.h>
-#endif
-
-#include <imgui_macros.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -46,37 +36,22 @@ module;
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
 
-module vkb.framework;
+module vkb.stats;
 
 import std.compat;
 import fmt;
 import glm;
 import vulkan;
 import vk_mem_alloc;
-import imgui;
 import vkb.core;
 import vkb.filesystem;
+import vkb.common;
+import vkb.rendering;
 
 #define VKB_MODULE_PURVIEW 1
-#include "platform/headless_window.cpp"
-#include "platform/application.cpp"
-#include "platform/platform.cpp"
-#include "platform/window.cpp"
-#include "platform/input_events.cpp"
-#include "platform/configuration.cpp"
-#include "platform/plugins/plugin.cpp"
-
+#include "stats/stats_provider.cpp"
+#include "stats/frame_time_stats_provider.cpp"
+#include "stats/vulkan_stats_provider.cpp"
 #if defined(PLATFORM__ANDROID)
-#	include "platform/android/android_platform.cpp"
-#	include "platform/android/android_window.cpp"
-#elif defined(PLATFORM__LINUX_D2D)
-#	include "platform/unix/unix_d2d_platform.cpp"
-#	include "platform/unix/direct_window.cpp"
-#else
-#	include "platform/glfw_window.cpp"
-#	if defined(PLATFORM__WINDOWS)
-#		include "platform/windows/windows_platform.cpp"
-#	else
-#		include "platform/unix/unix_platform.cpp"
-#	endif
+#	include "stats/hwcpipe_stats_provider.cpp"
 #endif

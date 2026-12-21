@@ -18,9 +18,10 @@
 module;
 
 #include <cassert>
+#include <ktx.h>
 #include <volk.h>
 #include <vk_mem_alloc.h>
-
+#include <imgui_macros.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -28,21 +29,21 @@ module;
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
 
-module vkb.framework;
+module vkb.platform;
 
 import std.compat;
 import fmt;
 import glm;
 import vulkan;
 import vk_mem_alloc;
+import imgui;
 import vkb.core;
 import vkb.filesystem;
+import vkb.common;
+import vkb.rendering;
+import vkb.scene;
+import vkb.stats;
 
 #define VKB_MODULE_PURVIEW 1
-#include "core/hpp_debug.cpp"
-#include "core/hpp_image_core.cpp"
-#include "core/hpp_image_view.cpp"
-#include "core/hpp_pipeline_layout.cpp"
-#include "core/hpp_queue.cpp"
-#include "core/hpp_sampler.cpp"
-#include "core/hpp_swapchain.cpp"
+#include "api_vulkan_sample.cpp"
+#include "hpp_api_vulkan_sample.cpp"

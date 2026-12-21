@@ -17,10 +17,12 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include <functional>
 #include <memory>
 #include <string>
 #include <vector>
+#endif
 
 #include "platform/application.h"
 

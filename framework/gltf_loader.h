@@ -18,7 +18,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
 #ifndef VKB_MODULE_PURVIEW
 #include <memory>
 #include <mutex>
@@ -29,13 +31,22 @@
 #include <tiny_gltf.h>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/sampler.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/node.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/scene.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "timer.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace core
 {
 template <vkb::BindingType bindingType>
@@ -56,6 +67,7 @@ class Sampler;
 class SubMesh;
 class Texture;
 }        // namespace sg
+#endif
 
 /**
  * @brief Helper Function to change array type T to array type Y

@@ -18,9 +18,13 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/helpers.h"
+#endif
 #include "core/shader_module.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "core/util/logging.hpp"
+#endif
 
 #pragma warning(push)
 #pragma warning(disable : 4065)

@@ -24,7 +24,9 @@
 #include <vector>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/input_events.h"
+#endif
 #include "scene_graph/component.h"
 #include "scene_graph/node.h"
 

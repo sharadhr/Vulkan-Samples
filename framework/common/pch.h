@@ -37,7 +37,7 @@
 #include <vector>
 
 #include <fmt/format.h>
-#include <spdlog/spdlog.h>
+#include "core/util/logging.hpp"
 
 #include <vulkan/vulkan.hpp>
 

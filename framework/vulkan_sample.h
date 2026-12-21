@@ -18,19 +18,39 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/hpp_strings.h"
 #include "common/hpp_utils.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/debug.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/hpp_debug.h"
+#endif
 #include "gui.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "hpp_gltf_loader.h"
+#endif
 #include "platform/application.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/window.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "rendering/render_pipeline.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/camera.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/script.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/scripts/animation.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "stats/stats.h"
+#endif
 
 #ifndef VKB_MODULE_PURVIEW
 #if defined(PLATFORM__MACOS)
@@ -108,6 +128,7 @@ namespace vkb
  * - Core classes: Classes in vkb::core wrap Vulkan objects for indexing and hashing.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 class Stats;
 
 namespace core
@@ -121,6 +142,7 @@ namespace rendering
 template <vkb::BindingType bindingType>
 class RenderContext;
 }        // namespace rendering
+#endif
 
 template <vkb::BindingType bindingType>
 class VulkanSample : public vkb::Application

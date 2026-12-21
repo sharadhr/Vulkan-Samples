@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/glm_common.h"
+#endif
 #ifndef VKB_MODULE_PURVIEW
 #include "glm/gtx/quaternion.hpp"
 

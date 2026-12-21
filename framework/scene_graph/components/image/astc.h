@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
 #include "scene_graph/components/image.h"
 
 namespace vkb

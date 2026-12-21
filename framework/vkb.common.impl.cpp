@@ -1,0 +1,51 @@
+/* Copyright (c) 2026, The Khronos Group
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 the "License";
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+module;
+
+#include <cassert>
+#include <ktx.h>
+#include <volk.h>
+#include <vk_mem_alloc.h>
+#include <vulkan/vulkan_hpp_macros.hpp>
+
+#include "common/vkb_macros.h"
+#include "core/util/error_macros.hpp"
+#include "core/util/logging_macros.hpp"
+#include "core/util/profiling_macros.hpp"
+
+module vkb.common;
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import vkb.core;
+import vkb.filesystem;
+
+#define VKB_MODULE_PURVIEW 1
+#include "common/ktx_common.cpp"
+#include "common/vk_common.cpp"
+#include "common/strings.cpp"
+#include "geometry/frustum.cpp"
+#include "camera_core.cpp"
+#include "timer.cpp"
+#include "heightmap.cpp"
+#include "platform/input_events.cpp"
+#include "platform/configuration.cpp"
+#include "debug_info.cpp"

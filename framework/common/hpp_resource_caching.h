@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/hpp_vk_common.h"
+#endif
 #include "core/hpp_descriptor_set.h"
 #include "core/hpp_image_view.h"
 #include "core/hpp_render_pass.h"

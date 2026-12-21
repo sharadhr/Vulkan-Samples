@@ -19,7 +19,9 @@
 
 #include "gltf_loader.h"
 
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/hpp_sub_mesh.h"
+#endif
 
 namespace vkb
 {

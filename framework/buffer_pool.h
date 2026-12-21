@@ -18,7 +18,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/helpers.h"
+#endif
 #include "core/buffer.h"
 #include "core/device.h"
 

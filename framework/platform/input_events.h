@@ -24,8 +24,6 @@
 
 namespace vkb
 {
-class Platform;
-
 enum class EventSource
 {
 	Keyboard,

@@ -17,7 +17,9 @@
 
 #pragma once
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
 #include "core/device.h"
 #include "core/hpp_swapchain.h"
 #include "platform/window.h"

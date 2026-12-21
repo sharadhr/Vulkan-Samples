@@ -21,8 +21,12 @@
 #include <game-activity/native_app_glue/android_native_app_glue.h>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "platform/window.h"
+#endif
 
 namespace vkb
 {

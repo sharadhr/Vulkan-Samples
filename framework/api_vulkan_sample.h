@@ -33,17 +33,38 @@
 #include <sys/stat.h>
 #endif
 
+#ifndef VKB_MODULE_PURVIEW
 #include "camera.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "common/vk_initializers.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/buffer.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "core/swapchain.h"
+#endif
 #include "gui.h"
 #include "platform/platform.h"
+#ifndef VKB_MODULE_PURVIEW
 #include "rendering/render_context.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/image.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/sampler.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
 #include "scene_graph/components/texture.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#include "common/vertex.h"
+#endif
 #include "vulkan_sample.h"
 
 /**
@@ -62,40 +83,6 @@ struct Texture
 {
 	std::unique_ptr<vkb::sg::Image> image;
 	VkSampler                       sampler = VK_NULL_HANDLE;
-};
-
-/**
- * @brief The structure of a vertex
- */
-struct Vertex
-{
-	glm::vec3 pos;
-	glm::vec3 normal;
-	glm::vec2 uv;
-	glm::vec4 joint0;
-	glm::vec4 weight0;
-	glm::vec3 color;
-};
-
-/**
- * @brief The structure of a vertex for storage buffer
- * Simplified to position and normal for easier alignment
- */
-struct AlignedVertex
-{
-	glm::vec4 pos;
-	glm::vec4 normal;
-};
-
-/**
- * @brief The structure of a meshlet for mesh shader
- */
-struct Meshlet
-{
-	uint32_t vertices[64];
-	uint32_t indices[126];
-	uint32_t vertex_count;
-	uint32_t index_count;
 };
 
 /**

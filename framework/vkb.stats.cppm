@@ -18,10 +18,17 @@
 module;
 
 #include <cassert>
-#include <ktx.h>
+
+#if defined(PLATFORM__ANDROID)
+#	include <device/product_id.hpp>
+#	include <hwcpipe/counter_database.hpp>
+#	include <hwcpipe/gpu.hpp>
+#	include <hwcpipe/sampler.hpp>
+#	include <unistd.h>
+#endif
+
 #include <volk.h>
 #include <vk_mem_alloc.h>
-
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -29,7 +36,7 @@ module;
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"
 
-module vkb.framework;
+export module vkb.stats;
 
 import std.compat;
 import fmt;
@@ -38,11 +45,19 @@ import vulkan;
 import vk_mem_alloc;
 import vkb.core;
 import vkb.filesystem;
+import vkb.common;
+import vkb.rendering;
 
 #define VKB_MODULE_PURVIEW 1
-#include "common/error.cpp"
-#include "common/ktx_common.cpp"
-#include "common/vk_common.cpp"
-#include "common/utils.cpp"
-#include "common/strings.cpp"
-#include "geometry/frustum.cpp"
+
+export
+{
+#include "stats/stats_common.h"
+#include "stats/stats_provider.h"
+#include "stats/frame_time_stats_provider.h"
+#include "stats/vulkan_stats_provider.h"
+#if defined(PLATFORM__ANDROID)
+#	include "stats/hwcpipe_stats_provider.h"
+#endif
+#include "stats/stats.h"
+}
