@@ -64,8 +64,8 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 target_link_libraries(${PROJECT_NAME} PRIVATE
     $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__core_module,vkb__core>
     $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__filesystem_module,vkb__filesystem>
-    apps
-    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>)
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>
+    apps)
 
 # Create android project
 if(ANDROID)
