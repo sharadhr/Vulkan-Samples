@@ -112,7 +112,7 @@ void AFBCSample::update(float delta_time)
 	elapsed_time += delta_time;
 	float rotation_factor = elapsed_time;
 
-	glm::quat qy          = glm::angleAxis(0.003f * sin(rotation_factor * 0.7f), glm::vec3(0.0f, 1.0f, 0.0f));
+	glm::quat qy          = glm::angleAxis(0.003f * glm::sin(rotation_factor * 0.7f), glm::vec3(0.0f, 1.0f, 0.0f));
 	glm::quat orientation = glm::normalize(qy * camera_transform.get_rotation() * glm::angleAxis(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 	camera_transform.set_rotation(orientation);
 
