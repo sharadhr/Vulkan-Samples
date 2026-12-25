@@ -31,13 +31,9 @@ import imgui;
 import vkb.core;
 import vkb.filesystem;
 import vkb.framework;
-import vkb.plugins;
 #endif
 
 #include "hpp_compute_nbody.h"
-#ifndef VKB_USE_CXX_MODULES
-#	include "benchmark_mode/benchmark_mode.h"
-#endif
 #ifndef VKB_USE_CXX_MODULES
 #	include "core/command_pool.h"
 #	include <random>

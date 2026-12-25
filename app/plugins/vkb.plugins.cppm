@@ -24,8 +24,6 @@ export module vkb.plugins;
 import std.compat;
 import vkb.framework;
 
-export import :benchmark_mode;
-
 export namespace plugins
 {
 std::vector<vkb::Plugin *> get_all();

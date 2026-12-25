@@ -92,18 +92,13 @@ configure_file(
 
 set(PLUGIN_CPP_FILES)
 
-# plugins.h, and the plugin headers included by samples, are public
 set(PUBLIC_HEADERS
     plugins.h
 )
 set(PRIVATE_HEADERS)
 
 foreach(PLUGIN IN LISTS PLUGINS)
-    if(PLUGIN STREQUAL "benchmark_mode")
-        list(APPEND PUBLIC_HEADERS "${PLUGIN}/${PLUGIN}.h")
-    else()
-        list(APPEND PRIVATE_HEADERS "${PLUGIN}/${PLUGIN}.h")
-    endif()
+    list(APPEND PRIVATE_HEADERS "${PLUGIN}/${PLUGIN}.h")
     list(APPEND PLUGIN_CPP_FILES "${PLUGIN}/${PLUGIN}.cpp")
 endforeach()
 
@@ -127,7 +122,7 @@ target_sources(plugins
             ${CMAKE_CURRENT_SOURCE_DIR}
         FILES
             ${PRIVATE_HEADERS})
-target_link_libraries(plugins PUBLIC framework)
+target_link_libraries(plugins PUBLIC framework PRIVATE apps)
 set_target_properties(plugins PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     FOLDER "components")
@@ -136,17 +131,12 @@ if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
 endif()
 
 if(VKB_BUILD_CXX_MODULES)
-    set(PLUGIN_PUBLIC_PARTITIONS)
     set(PLUGIN_INTERNAL_PARTITIONS)
     set(PLUGIN_INCLUDE_FILES)
 
     foreach(PLUGIN IN LISTS PLUGINS)
-        if(PLUGIN STREQUAL "benchmark_mode")
-            list(APPEND PLUGIN_PUBLIC_PARTITIONS "${PLUGIN}/${PLUGIN}.cppm")
-        else()
-            list(APPEND PLUGIN_INTERNAL_PARTITIONS "${PLUGIN}/${PLUGIN}.cppm")
-            list(APPEND PLUGIN_INCLUDE_FILES "import :${PLUGIN}")
-        endif()
+        list(APPEND PLUGIN_INTERNAL_PARTITIONS "${PLUGIN}/${PLUGIN}.cppm")
+        list(APPEND PLUGIN_INCLUDE_FILES "import :${PLUGIN}")
     endforeach()
 
     list(JOIN PLUGIN_INCLUDE_FILES ";\n" PLUGIN_INCLUDE_FILES)
@@ -177,7 +167,6 @@ import vkb.framework;]])
                 ${CMAKE_CURRENT_SOURCE_DIR}
             FILES
                 vkb.plugins.cppm
-                ${PLUGIN_PUBLIC_PARTITIONS}
         PRIVATE
             FILE_SET internal_partitions
             TYPE CXX_MODULES
@@ -202,7 +191,7 @@ import vkb.framework;]])
             ${VKB_MODULE_PUBLIC_OPTIONS}
         PRIVATE
             $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>)
-    target_link_libraries(plugins_module PUBLIC framework_module)
+    target_link_libraries(plugins_module PUBLIC framework_module PRIVATE apps)
     target_compile_features(plugins_module PUBLIC cxx_std_20)
     set_target_properties(plugins_module PROPERTIES
         CXX_SCAN_FOR_MODULES ON

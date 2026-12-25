@@ -15,20 +15,14 @@
  * limitations under the License.
  */
 
-// clang-format off
-
 module;
 
 #include "common/vkb_module_prelude.h"
 
-export module vkb.plugins:benchmark_mode;
+module vkb.plugins:benchmark_mode;
 
 import std.compat;
 import vkb.framework;
 
 #define VKB_MODULE_PURVIEW 1
-export
-{
 #include "benchmark_mode.h"
-}
-// clang-format on

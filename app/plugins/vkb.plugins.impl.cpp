@@ -24,6 +24,7 @@ module;
 module vkb.plugins;
 
 import :batch_mode;
+import :benchmark_mode;
 import :data_path;
 import :file_logger;
 import :force_close;
