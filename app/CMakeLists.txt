@@ -21,8 +21,8 @@ include(android_package)
 # create sample app project
 project(vulkan_samples LANGUAGES C CXX)
 
-add_subdirectory(plugins)
 add_subdirectory(apps)
+add_subdirectory(plugins)
 
 set(SRC
     main.cpp
@@ -64,8 +64,8 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 target_link_libraries(${PROJECT_NAME} PRIVATE
     $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__core_module,vkb__core>
     $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__filesystem_module,vkb__filesystem>
-    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>
-    apps)
+    apps
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>)
 
 # Create android project
 if(ANDROID)

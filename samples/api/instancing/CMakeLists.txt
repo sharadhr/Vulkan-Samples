@@ -25,8 +25,6 @@ add_sample_with_tags(
     AUTHOR "Sascha Willems"
     NAME "Instancing"
     DESCRIPTION "Instanced mesh rendering, uses a separate vertex buffer for instanced data"
-    LIBS
-        $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>
     SHADER_FILES_GLSL
         "instancing/glsl/instancing.vert"
         "instancing/glsl/instancing.frag"

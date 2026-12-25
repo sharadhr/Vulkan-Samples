@@ -79,9 +79,11 @@ vkb.core  vkb.filesystem  vkb.windows_platform
                 |
          vkb.framework (umbrella: export import all 5)
                 |
-          vkb.plugins (:benchmark_mode + 13 internal partitions)
+         samples (117) -> apps
                 |
-        samples (117) & app
+          vkb.plugins (14 internal partitions)
+                |
+        vulkan_samples (app)
 ----
 
 * `vkb.common` — errors, strings, helpers, Vulkan/KTX/GLM common types, vertex structs, timers, input events, camera/frustum.
@@ -93,8 +95,8 @@ vkb.core  vkb.filesystem  vkb.windows_platform
 * `vkb.stats` — stats providers and `vkb::Stats` (builds in parallel with `vkb.scene`).
 * `vkb.platform` — isolates GLFW/Win32/`imgui_macros.h`; exports `drawer`, `application`, `apps`, `gui`, `plugin`,
   `plugin_base`, `platform`, OS platforms, `vulkan_sample`, `api_vulkan_sample`, `hpp_api_vulkan_sample`.
-* `vkb.plugins` — exports `plugins::get_all()` and `:benchmark_mode`; all other 13 plugins are private internal partitions
-  (`module vkb.plugins:<name>;`) imported only by the registry implementation unit.
+* `vkb.plugins` — exports `plugins::get_all()` and links `apps`; all 14 plugins are private internal partitions
+  (`module vkb.plugins:<name>;`) imported only by the registry and implementation units.
 
 == Rules
 

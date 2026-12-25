@@ -25,8 +25,6 @@ add_sample_with_tags(
     AUTHOR "Sascha Willems"
     NAME "HPP Dynamic uniform buffers"
     DESCRIPTION "Demonstrates the use of dynamic offsets into one single uniform buffers for rendering multiple objects, using vulkan.hpp"
-    LIBS
-        $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>
     SHADER_FILES_GLSL
         "dynamic_uniform_buffers/glsl/base.vert"
         "dynamic_uniform_buffers/glsl/base.frag"

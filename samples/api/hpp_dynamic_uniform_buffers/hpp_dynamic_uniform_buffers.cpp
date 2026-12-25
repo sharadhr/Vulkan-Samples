@@ -38,12 +38,10 @@ import imgui;
 import vkb.core;
 import vkb.filesystem;
 import vkb.framework;
-import vkb.plugins;
 #endif
 
 #include "hpp_dynamic_uniform_buffers.h"
 #ifndef VKB_USE_CXX_MODULES
-#	include <benchmark_mode/benchmark_mode.h>
 #	include <iostream>
 #	include <random>
 

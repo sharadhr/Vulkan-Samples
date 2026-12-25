@@ -31,13 +31,11 @@ import imgui;
 import vkb.core;
 import vkb.filesystem;
 import vkb.framework;
-import vkb.plugins;
 #endif
 
 #include "hpp_instancing.h"
 
 #ifndef VKB_USE_CXX_MODULES
-#	include <benchmark_mode/benchmark_mode.h>
 #	include <random>
 
 #endif
