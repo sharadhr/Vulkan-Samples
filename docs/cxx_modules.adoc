@@ -55,8 +55,8 @@ the exact same `.h` and `.cpp` sources without mixing `#include` and `import` of
 * `std` / `std.compat` — CMake `CMAKE_CXX_MODULE_STD`
 * `fmt` (`fmt-module`, v12.2.1 with `FMT_ATTACH_TO_GLOBAL_MODULE` and private `FMT_IMPORT_STD`)
 * `glm` (`glm-module`, v1.0.3)
-* `vulkan` / `vulkan_video` (`vulkan-module`, Vulkan-Headers v1.4.365)
-* `vk_mem_alloc` (`vk_mem_alloc-module`, VulkanMemoryAllocator-Hpp v3.4.0)
+* `vulkan` / `vulkan_video` (`vulkan-module`, Vulkan-Headers v1.4.369)
+* `vk_mem_alloc` (`vk_mem_alloc-module`, VulkanMemoryAllocator-Hpp v3.5.0+1)
 * `imgui` (`imgui-module`, `sharadhr/imgui@cxx-modules`, consumed via `#include <imgui_macros.h>` + `import imgui;`)
 * `spdlog` (upstream v1.17.0) stays encapsulated inside `vkb.core`'s logging implementation unit, backed by
   `spdlog-fmt-module` in modular builds so classic `fmt.lib` is never linked alongside `fmt-module.lib`.
@@ -74,9 +74,9 @@ vkb.core  vkb.filesystem  vkb.windows_platform
           vkb.rendering
            /          \
      vkb.scene      vkb.stats
+          |             |
+          |       vkb.platform
            \          /
-          vkb.platform
-                |
          vkb.framework (umbrella: export import all 5)
                 |
          samples (117) -> apps
@@ -87,14 +87,18 @@ vkb.core  vkb.filesystem  vkb.windows_platform
 ----
 
 * `vkb.common` — errors, strings, helpers, Vulkan/KTX/GLM common types, vertex structs, timers, input events, camera/frustum.
-  Zero dependency on `imgui`, `tinygltf`, `spirv-cross`, GLFW, or Win32.
-* `vkb.rendering` — `core/*` Vulkan wrappers, SPIRV-Cross reflection, pools, resource cache/record, `platform/window.h`,
+  Zero dependency on `vk_mem_alloc`, `imgui`, `tinygltf`, `spirv-cross`, GLFW, or Win32.
+* `vkb.rendering` — `core/*` Vulkan wrappers, pools, resource cache/record, `platform/window.h`,
   `scene_graph/*`, `rendering/{pipeline_state,render_target,render_frame,render_context,subpass,render_pipeline,postprocessing_*}`.
-  Internal caching headers (`common/resource_caching.h`, `common/hpp_resource_caching.h`) stay unexported outside `export { ... }`.
-* `vkb.scene` — isolates `<tiny_gltf.h>` in its GMF; exports `gltf_loader`, `hpp_gltf_loader`, and `rendering/subpasses/*`.
-* `vkb.stats` — stats providers and `vkb::Stats` (builds in parallel with `vkb.scene`).
-* `vkb.platform` — isolates GLFW/Win32/`imgui_macros.h`; exports `drawer`, `application`, `apps`, `gui`, `plugin`,
-  `plugin_base`, `platform`, OS platforms, `vulkan_sample`, `api_vulkan_sample`, `hpp_api_vulkan_sample`.
+  Re-exports the C VMA types/enums/functions used by C-API samples so consumers never need `#include <vk_mem_alloc.h>`.
+  SPIRV-Cross reflection (`<spirv_glsl.hpp>`) and internal caching headers (`common/resource_caching.h`, `common/hpp_resource_caching.h`)
+  stay private to implementation units / unexported outside `export { ... }`.
+* `vkb.scene` — isolates `<tiny_gltf.h>` in its GMF; exports `gltf_loader`, `hpp_gltf_loader`, and `rendering/subpasses/*`
+  (builds in parallel with `vkb.stats` and `vkb.platform`).
+* `vkb.stats` — stats providers and `vkb::Stats`.
+* `vkb.platform` — isolates `imgui_macros.h` (GLFW/Win32 window backends stay in `vkb.platform.impl.cpp`); exports
+  `drawer`, `application`, `apps`, `gui`, `plugin`, `plugin_base`, `platform`, OS platforms, `vulkan_sample`,
+  `api_vulkan_sample`, `hpp_api_vulkan_sample`. Decoupled from `vkb.scene` via `vkb::load_gltf_scene()`.
 * `vkb.plugins` — exports `plugins::get_all()` and links `apps`; all 14 plugins are private implementation headers and
   sources compiled in the generated `vkb.plugins.registry.cpp` implementation unit (avoiding 14 separate ~22.7 MB
   internal partition BMIs).
@@ -128,7 +132,7 @@ vkb.core  vkb.filesystem  vkb.windows_platform
 == Build-Time Benchmarks (Headers vs. C++20 Modules)
 
 Measured on Windows 11 (16 logical processors, `--parallel 16`, sequential execution) with
-**Clang-CL 23.1.7** + Ninja Multi-Config (Debug, all 117 samples -> `vulkan_samples.exe`) using
+**Clang-CL 23.1.7** + Ninja Multi-Config + `lld-link.exe` (Debug, all 117 samples -> `vulkan_samples.exe`) using
 **CMake 4.5 Instrumentation API v1.2** (`processMetrics` + Google Trace JSON) across 5 interleaved trials
 (alternating header/module order per trial to cancel thermal/OS drift; 10 repeats for fast incremental steps).
 
@@ -142,93 +146,93 @@ Comparing classic headers with the shared PCH (`VKB_USE_PCH=ON`) against C++20 n
 
 | Clean Configure + Generate (`S1`)
 | 5
-| 22.34 ± 2.62 s
-| 20.94 ± 2.79 s
-| 1.07× (-6.3%)
+| 23.14 ± 3.16 s
+| 23.55 ± 3.05 s
+| 0.98× (+1.7%)
 | —
 | —
-| 0.438
+| 0.842
 
 | Clean Build Only (`S2`, 117 samples)
 | 5
-| *123.64 ± 5.30 s*
-| 146.04 ± 7.29 s
-| 0.85× (+18.1%)
-| 1,618.9 s
-| *1,598.9 s*
-| 7.3e-4
+| 130.78 ± 17.21 s
+| *123.92 ± 9.81 s*
+| *1.06×* (-5.2%)
+| 1,767.0 s
+| *1,358.8 s*
+| 0.467
 
 | Clean Configure + Build (`S1+S2`)
 | 5
-| *145.98 ± 7.06 s*
-| 166.97 ± 9.97 s
-| 0.87× (+14.4%)
-| 1,618.9 s
-| *1,598.9 s*
-| 6.0e-3
+| 153.92 ± 18.78 s
+| *147.47 ± 12.45 s*
+| *1.04×* (-4.2%)
+| 1,767.0 s
+| *1,358.8 s*
+| 0.542
 
 | Incremental: Single Sample `.cpp` (`S3`, `hpp_oit_depth_peeling.cpp`)
 | 10
-| 8.44 ± 1.00 s
-| *7.75 ± 0.35 s*
-| *1.09×* (-8.2%)
-| 5.1 s
+| 8.70 ± 0.85 s
+| *7.97 ± 1.14 s*
+| *1.09×* (-8.4%)
+| 5.3 s
 | *4.8 s*
-| 0.063
+| 0.124
 
 | Incremental: Shader Touch / No-op (`S4`)
 | 10
-| 0.21 ± 0.03 s
-| 0.24 ± 0.03 s
-| 0.88× (+30 ms)
+| 0.21 ± 0.02 s
+| 0.27 ± 0.05 s
+| 0.78× (+60 ms)
 | —
 | —
-| 0.033
+| 3.1e-3
 
 | Incremental: Framework Impl (`S5`, `gltf_loader.cpp`, opts out of PCH)
 | 10
-| 18.06 ± 2.93 s
-| *9.25 ± 1.79 s*
+| 18.10 ± 2.14 s
+| *9.26 ± 1.06 s*
 | *1.95×* (-48.8%)
-| 14.5 s
-| *6.1 s*
-| 7.7e-7
+| 14.4 s
+| *5.9 s*
+| 2.4e-8
 
 | Incremental: Comment in `gui.h` (`S6a`)
 | 5
-| 109.81 ± 4.73 s
-| *96.92 ± 3.96 s*
-| *1.13×* (-11.7%)
-| 1,418.5 s
-| *1,274.5 s*
-| 1.7e-3
+| 116.28 ± 15.38 s
+| *84.78 ± 5.39 s*
+| *1.37×* (-27.1%)
+| 1,546.7 s
+| *1,118.2 s*
+| 7.7e-3
 
 | Incremental: API Edit in `gui.h` (`S6b`, `vkb.platform`)
 | 5
-| 111.84 ± 6.03 s
-| *99.42 ± 6.95 s*
-| *1.12×* (-11.1%)
-| 1,449.0 s
-| *1,294.0 s*
-| 0.017
+| 123.93 ± 24.34 s
+| *85.73 ± 2.62 s*
+| *1.45×* (-30.8%)
+| 1,650.3 s
+| *1,131.2 s*
+| 0.024
 
 | Incremental: API Edit in `gltf_loader.h` (`S6c`, `vkb.scene`)
 | 5
-| 111.55 ± 5.18 s
-| *102.61 ± 3.90 s*
-| *1.09×* (-8.0%)
-| 1,429.9 s
-| *1,297.8 s*
-| 0.016
+| 121.09 ± 20.62 s
+| *84.16 ± 2.96 s*
+| *1.44×* (-30.5%)
+| 1,596.0 s
+| *1,141.3 s*
+| 0.015
 
 | Incremental: API Edit in `common/helpers.h` (`S6d`, `vkb.common`)
 | 5
-| 113.39 ± 5.02 s
-| 112.12 ± 3.48 s
-| 1.01× (-1.1%)
-| 1,479.5 s
-| *1,329.8 s*
-| 0.655
+| 122.36 ± 14.77 s
+| *94.02 ± 6.79 s*
+| *1.30×* (-23.2%)
+| 1,639.4 s
+| *1,188.7 s*
+| 9.1e-3
 |===
 
 NOTE: Against classic headers *without* the shared PCH (`VKB_USE_PCH=OFF`, 5 interleaved trials), modules were *1.73×*
@@ -238,9 +242,9 @@ faster on single-sample edits (`13.19 s` vs. `8.30 s`), and *1.76×–2.21×* fa
 
 Peak per-process RSS (with shared PCH):
 
-* `gltf_loader.cpp` / `vkb.scene.impl.cpp` (cannot reuse PCH due to `TINYGLTF_IMPLEMENTATION`): `1,257 MB` → `931 MB` (*-26.0%*)
-* `hpp_oit_depth_peeling.cpp`: `754 MB` (PCH) vs. `882 MB` (modules, +17.0%)
-* Full clean build peak: `1,267 MB` → `1,233 MB` (*-2.7%*)
+* `gltf_loader.cpp` / `vkb.scene.impl.cpp` (cannot reuse PCH due to `TINYGLTF_IMPLEMENTATION`): `1,226 MB` → `834 MB` (*-32.0%*)
+* `hpp_oit_depth_peeling.cpp`: `750 MB` (PCH) vs. `779 MB` (modules, +3.8%)
+* Full clean build peak: `1,235 MB` → `1,129 MB` (*-8.6%*)
 
 === Clean Build CPU Breakdown by Category (Trial 1, Headers + PCH vs. Modules)
 
@@ -249,42 +253,44 @@ Peak per-process RSS (with shared PCH):
 | Target Category | Headers + PCH CPU | C++20 Modules CPU | Reduction
 
 | Samples (117 targets)
-| 1,111.5 s
-| 1,318.0 s (incl. 117 scans)
-| 0.84×
+| 1,113.4 s
+| *1,093.6 s* (incl. 117 scans)
+| *1.02×*
 
 | Framework
-| 191.0 s
-| *77.4 s*
-| *2.47×*
+| 192.7 s
+| *65.3 s*
+| *2.95×*
 
 | Components (`core`, `filesystem`, `windows`)
-| 62.8 s
-| *7.9 s*
-| *7.99×*
+| 64.1 s
+| *7.5 s*
+| *8.60×*
 
 | Plugins & Apps
-| 38.2 s
-| *18.8 s*
-| *2.03×*
+| 37.1 s
+| *7.5 s*
+| *4.93×*
 
 | Third-Party & Stdlib BMIs
-| 162.7 s
-| 168.4 s
-| 0.97×
+| 158.7 s
+| 175.5 s
+| 0.90×
 |===
 
 === Observations and Disk Footprint
 
-* *Net disk footprint is smaller with modules:* Total `.obj` + `.lib` size shrank from `5.70 GB` (headers+PCH:
-  `2.51 GB` `.obj` + `3.19 GB` `.lib`) to `4.85 GB` (modules: `2.19 GB` `.obj` + `2.65 GB` `.lib`, *-856 MB*). Adding
-  all 15 `.pcm` BMIs (`389 MB`) yields `5.23 GB` total — *-465 MB (-8.2%)* net smaller than Headers+PCH.
-* *Clean wall vs. total CPU:* Modules use slightly less total CPU on clean builds (`1,599 s` vs. `1,619 s`), while
-  Headers+PCH finishes earlier in wall time (`123.6 s` vs. `146.0 s`) because module builds step through a sequential
-  5-stage BMI chain before fanning out to the 117 samples.
+* *Net disk footprint is smaller with modules:* Total `.obj` + `.lib` size shrank from `5.27 GB` (headers+PCH:
+  `2.32 GB` `.obj` + `2.95 GB` `.lib`) to `4.48 GB` (modules: `2.03 GB` `.obj` + `2.45 GB` `.lib`, *-790 MB*). Adding
+  all 15 `.pcm` BMIs (`230.0 MB` total; `75.1 MB` for the 9 first-party modules) yields `4.70 GB` total — *-570 MB
+  (-10.8%)* net smaller than Headers+PCH.
+* *Clean builds beat Headers+PCH in both wall time and CPU:* After slimming `vkb_module_prelude.h` and framework GMFs,
+  decoupling `vkb.platform` from `vkb.scene`, moving `<spirv_glsl.hpp>` out of `vkb.rendering.cppm`, and forward-declaring
+  sample factories in `apps.cpp` (`10.14 s → 1.78 s`), modules beat Headers+PCH on clean wall time (`123.9 s` vs.
+  `130.8 s`, *1.06×*), total CPU (`1,358.8 s` vs. `1,767.0 s`, *1.30×* less CPU), and peak RSS (`-8.6%`).
 * *Incremental builds favor modules across the board:* Modules outperform Headers+PCH on single-sample edits (`1.09×`),
-  PCH-ineligible framework implementation units like `gltf_loader.cpp` (`1.95×` wall, `2.39×` less CPU, `-26%` RSS),
-  and framework header edits (`1.09×–1.13×`).
+  PCH-ineligible framework implementation units like `gltf_loader.cpp` (`1.95×` wall, `2.43×` less CPU, `-32%` RSS),
+  and framework header edits (`1.30×–1.45×`, statistically significant at _p_ < 0.025 across all four scenarios).
 * *Further optimization headroom:* Samples currently import the `vkb.framework` umbrella plus 8 other modules; having
   samples import only the specific sub-modules they use would reduce incremental fan-out on mid-layer edits (`S6b`/`S6c`).
 
