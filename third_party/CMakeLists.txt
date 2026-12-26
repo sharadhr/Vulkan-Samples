@@ -541,7 +541,7 @@ if(VKB_BUILD_CXX_MODULES)
         FOLDER "ThirdParty/Modules"
         POSITION_INDEPENDENT_CODE ON)
 
-    # vulkan-module (from Vulkan-Headers 1.4.370.0)
+    # vulkan-module (from Vulkan-Headers 1.4.369)
     add_library(vulkan-module STATIC)
     target_sources(vulkan-module
         PUBLIC
