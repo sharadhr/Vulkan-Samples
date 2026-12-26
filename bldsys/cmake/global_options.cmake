@@ -172,8 +172,8 @@ if(VKB_BUILD_CXX_MODULES)
         $<$<CXX_COMPILER_ID:MSVC>:/WX->
         $<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-error>
         $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>
-        $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/clang:-Wno-reserved-module-identifier>
-        $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:/clang:-Wno-include-angled-in-module-purview>)
+        $<$<CXX_COMPILER_ID:Clang>:-Wno-reserved-module-identifier>
+        $<$<CXX_COMPILER_ID:Clang>:-Wno-include-angled-in-module-purview>)
 else()
     message(STATUS "Building with classic headers")
 endif()
