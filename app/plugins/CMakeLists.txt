@@ -131,18 +131,13 @@ if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
 endif()
 
 if(VKB_BUILD_CXX_MODULES)
-    set(PLUGIN_INTERNAL_PARTITIONS)
     set(PLUGIN_INCLUDE_FILES)
-
     foreach(PLUGIN IN LISTS PLUGINS)
-        list(APPEND PLUGIN_INTERNAL_PARTITIONS "${PLUGIN}/${PLUGIN}.cppm")
-        list(APPEND PLUGIN_INCLUDE_FILES "import :${PLUGIN}")
+        list(APPEND PLUGIN_INCLUDE_FILES "#include \"${PLUGIN}/${PLUGIN}.h\"")
+        list(APPEND PLUGIN_INCLUDE_FILES "#include \"${PLUGIN}/${PLUGIN}.cpp\"")
     endforeach()
+    list(JOIN PLUGIN_INCLUDE_FILES "\n" PLUGIN_INCLUDE_FILES)
 
-    list(JOIN PLUGIN_INCLUDE_FILES ";\n" PLUGIN_INCLUDE_FILES)
-    if(PLUGIN_INCLUDE_FILES)
-        set(PLUGIN_INCLUDE_FILES "${PLUGIN_INCLUDE_FILES};")
-    endif()
     set(PLUGINS_MODULE_PREAMBLE [[module;
 
 #include "common/vkb_module_prelude.h"
@@ -150,7 +145,11 @@ if(VKB_BUILD_CXX_MODULES)
 module vkb.plugins;
 
 import std.compat;
-import vkb.framework;]])
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+
+#define VKB_MODULE_PURVIEW 1]])
 
     set(PLUGIN_REGISTRY_FILE "${CMAKE_CURRENT_BINARY_DIR}/vkb.plugins.registry.cpp")
     configure_file(
@@ -158,7 +157,6 @@ import vkb.framework;]])
         ${PLUGIN_REGISTRY_FILE})
 
     add_library(plugins_module STATIC
-        vkb.plugins.impl.cpp
         ${PLUGIN_REGISTRY_FILE})
     target_sources(plugins_module
         PUBLIC
@@ -167,13 +165,6 @@ import vkb.framework;]])
                 ${CMAKE_CURRENT_SOURCE_DIR}
             FILES
                 vkb.plugins.cppm
-        PRIVATE
-            FILE_SET internal_partitions
-            TYPE CXX_MODULES
-            BASE_DIRS
-                ${CMAKE_CURRENT_SOURCE_DIR}
-            FILES
-                ${PLUGIN_INTERNAL_PARTITIONS}
         PRIVATE
             FILE_SET plugin_sources
             TYPE HEADERS
