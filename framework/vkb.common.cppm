@@ -21,7 +21,6 @@ module;
 
 #include <cassert>
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <ktx.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
@@ -36,7 +35,6 @@ import std.compat;
 import fmt;
 import glm;
 import vulkan;
-import vk_mem_alloc;
 import vkb.core;
 import vkb.filesystem;
 
@@ -66,7 +64,6 @@ export
 #include "common/vulkan_exception.h"
 #include "vulkan_type_mapping.h"
 #include "structure_chain_builder.h"
-#include "builder_base.h"
 #include "geometry/frustum.h"
 #include "camera.h"
 #include "timer.h"

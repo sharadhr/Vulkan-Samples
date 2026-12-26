@@ -21,12 +21,10 @@
 
 #include <cassert>
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <imgui_macros.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
-#include "core/platform/entrypoint_macros.hpp"
 #include "core/util/error_macros.hpp"
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"

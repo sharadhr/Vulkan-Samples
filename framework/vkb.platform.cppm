@@ -23,6 +23,9 @@ module;
 #include <sys/stat.h>
 
 #if defined(_WIN32)
+#	ifndef WIN32_LEAN_AND_MEAN
+#		define WIN32_LEAN_AND_MEAN
+#	endif
 #	include <ShellScalingAPI.h>
 #	include <fcntl.h>
 #	include <io.h>
@@ -49,12 +52,10 @@ module;
 #endif
 
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <imgui_macros.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
-#include "core/platform/entrypoint_macros.hpp"
 #include "core/util/error_macros.hpp"
 #include "core/util/logging_macros.hpp"
 #include "core/util/profiling_macros.hpp"

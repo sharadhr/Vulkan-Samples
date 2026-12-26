@@ -22,7 +22,6 @@ module;
 #include <cassert>
 #include <ktx.h>
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -36,7 +35,6 @@ import std.compat;
 import fmt;
 import glm;
 import vulkan;
-import vk_mem_alloc;
 import vkb.core;
 import vkb.filesystem;
 

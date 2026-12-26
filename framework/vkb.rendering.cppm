@@ -21,6 +21,7 @@ module;
 
 #include <cassert>
 #include <volk.h>
+#define VMA_VULKAN_HEADERS_ALREADY_INCLUDED 1
 #include <vk_mem_alloc.h>
 #include <ktx.h>
 #include <spirv_glsl.hpp>
@@ -42,6 +43,41 @@ import vkb.core;
 import vkb.filesystem;
 import vkb.common;
 
+// Re-export C VMA types, enums, and functions used by C-API samples and downstream modules
+export
+{
+	using ::VmaAllocation;
+	using ::VmaAllocationCreateFlagBits;
+	using ::VmaAllocationCreateFlags;
+	using ::VmaAllocationCreateInfo;
+	using ::VmaAllocationInfo;
+	using ::VmaAllocator;
+	using ::VmaAllocatorCreateInfo;
+	using ::VmaMemoryUsage;
+	using ::VmaPool;
+	using ::VmaVulkanFunctions;
+	using ::VMA_ALLOCATION_CREATE_CAN_ALIAS_BIT;
+	using ::VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT;
+	using ::VMA_ALLOCATION_CREATE_DONT_BIND_BIT;
+	using ::VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT;
+	using ::VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT;
+	using ::VMA_ALLOCATION_CREATE_MAPPED_BIT;
+	using ::VMA_MEMORY_USAGE_AUTO;
+	using ::VMA_MEMORY_USAGE_CPU_ONLY;
+	using ::VMA_MEMORY_USAGE_CPU_TO_GPU;
+	using ::VMA_MEMORY_USAGE_GPU_ONLY;
+	using ::VMA_MEMORY_USAGE_GPU_TO_CPU;
+	using ::VMA_MEMORY_USAGE_UNKNOWN;
+	using ::vmaAllocateMemory;
+	using ::vmaCreateAllocator;
+	using ::vmaCreateBuffer;
+	using ::vmaCreateImage;
+	using ::vmaDestroyAllocator;
+	using ::vmaDestroyBuffer;
+	using ::vmaDestroyImage;
+	using ::vmaFreeMemory;
+}
+
 #define VKB_MODULE_PURVIEW 1
 
 export
@@ -52,6 +88,7 @@ export
 #include "core/hpp_debug.h"
 #include "core/instance.h"
 #include "core/physical_device.h"
+#include "builder_base.h"
 #include "core/allocated.h"
 #include "core/buffer.h"
 #include "core/image.h"

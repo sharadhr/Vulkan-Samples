@@ -22,7 +22,6 @@ module;
 #include <cassert>
 #include <ktx.h>
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <imgui_macros.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 

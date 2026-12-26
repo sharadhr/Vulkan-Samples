@@ -17,6 +17,7 @@
 
 #ifdef VKB_USE_CXX_MODULES
 #	include "common/vkb_module_prelude.h"
+#	include "core/platform/entrypoint_macros.hpp"
 #	if defined(PLATFORM__MACOS)
 #		include <TargetConditionals.h>
 #	endif

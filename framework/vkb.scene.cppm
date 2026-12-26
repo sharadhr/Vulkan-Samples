@@ -21,7 +21,6 @@ module;
 
 #include <cassert>
 #include <volk.h>
-#include <vk_mem_alloc.h>
 
 #define TINYGLTF_NO_STB_IMAGE
 #define TINYGLTF_NO_STB_IMAGE_WRITE

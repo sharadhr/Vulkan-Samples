@@ -27,6 +27,11 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
+#	if defined(_MSC_VER) || defined(__MINGW32__)
+#		include <malloc.h>
+#	else
+#		include <cstdlib>
+#	endif
 #	include "common/vkb_module_prelude.h"
 
 import std.compat;

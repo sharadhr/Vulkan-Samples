@@ -23,6 +23,9 @@ module;
 #include <cstdarg>
 
 #if defined(PLATFORM__WINDOWS)
+#	ifndef WIN32_LEAN_AND_MEAN
+#		define WIN32_LEAN_AND_MEAN
+#	endif
 #	include <Windows.h>
 #	include <shellapi.h>
 #endif
@@ -33,7 +36,6 @@ module;
 #endif
 
 #include <volk.h>
-#include <vk_mem_alloc.h>
 
 #if !defined(PLATFORM__ANDROID) && !defined(PLATFORM__LINUX_D2D)
 #	define GLFW_INCLUDE_NONE

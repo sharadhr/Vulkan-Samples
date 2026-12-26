@@ -50,6 +50,12 @@ list(JOIN SAMPLE_INCLUDE_FILES "\n" SAMPLE_INCLUDE_FILES)
 if(VKB_BUILD_CXX_MODULES)
     set(APPS_MODULE_PREAMBLE [[module;
 
+#if defined(_WIN32)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
 #include "common/vkb_module_prelude.h"
 #if __has_include(<ktx.h>)
 #include <ktx.h>

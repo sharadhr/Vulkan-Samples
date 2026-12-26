@@ -30,7 +30,6 @@ module;
 #endif
 
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"

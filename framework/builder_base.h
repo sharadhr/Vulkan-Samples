@@ -18,9 +18,9 @@
 
 #pragma once
 
-#include "common/vk_common.h"
-#include "vulkan_type_mapping.h"
 #ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#	include "vulkan_type_mapping.h"
 #	include <vk_mem_alloc.hpp>
 #	include <vulkan/vulkan.hpp>
 #endif

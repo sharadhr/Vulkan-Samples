@@ -16,6 +16,7 @@
  */
 
 #ifdef VKB_USE_CXX_MODULES
+#	include <cstdlib>
 #	include "common/vkb_module_prelude.h"
 
 import std.compat;

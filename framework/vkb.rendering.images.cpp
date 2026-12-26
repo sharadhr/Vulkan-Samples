@@ -21,7 +21,6 @@ module;
 
 #include <cassert>
 #include <volk.h>
-#include <vk_mem_alloc.h>
 #include <ktx.h>
 #include <ktxvulkan.h>
 #include <astcenc.h>

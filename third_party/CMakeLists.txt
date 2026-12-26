@@ -553,6 +553,8 @@ if(VKB_BUILD_CXX_MODULES)
                 ${VULKAN_INCLUDE_DIR}/vulkan/vulkan_video.cppm)
     target_link_libraries(vulkan-module PUBLIC
         vulkan)
+    target_compile_definitions(vulkan-module PRIVATE
+        $<$<PLATFORM_ID:Windows>:WIN32_LEAN_AND_MEAN>)
     target_compile_options(vulkan-module
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
@@ -576,6 +578,8 @@ if(VKB_BUILD_CXX_MODULES)
     target_link_libraries(vk_mem_alloc-module PUBLIC
         vulkan-module
         vma)
+    target_compile_definitions(vk_mem_alloc-module PRIVATE
+        $<$<PLATFORM_ID:Windows>:WIN32_LEAN_AND_MEAN>)
     target_compile_options(vk_mem_alloc-module
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
