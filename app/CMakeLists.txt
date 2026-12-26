@@ -37,7 +37,7 @@ if(ANDROID)
         list(APPEND SRC ${CMAKE_CURRENT_SOURCE_DIR}/android/AndroidManifest.xml)
     endif()
 
-    add_library(${PROJECT_NAME} SHARED ${SRC})
+    add_library(${PROJECT_NAME} SHARED)
 elseif(IOS)
 	list(REMOVE_AT SRC 0)
 	list(APPEND SRC
@@ -46,7 +46,7 @@ elseif(IOS)
 			${CMAKE_CURRENT_SOURCE_DIR}/ios/SceneDelegate.m
 			${CMAKE_CURRENT_SOURCE_DIR}/ios/ViewController.mm
 	)
-    add_executable(${PROJECT_NAME} MACOSX_BUNDLE ${SRC})
+    add_executable(${PROJECT_NAME} MACOSX_BUNDLE)
     target_sources(${PROJECT_NAME} PRIVATE
         FILE_SET HEADERS
         BASE_DIRS
@@ -56,8 +56,9 @@ elseif(IOS)
             ${CMAKE_CURRENT_SOURCE_DIR}/ios/SceneDelegate.h
             ${CMAKE_CURRENT_SOURCE_DIR}/ios/ViewController.h)
 else()
-    add_executable(${PROJECT_NAME} WIN32 ${SRC})
+    add_executable(${PROJECT_NAME} WIN32)
 endif()
+target_sources(${PROJECT_NAME} PRIVATE ${SRC})
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
     CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES})

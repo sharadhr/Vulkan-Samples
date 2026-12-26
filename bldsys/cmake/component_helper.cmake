@@ -61,7 +61,8 @@ function(vkb__register_component)
     if(TARGET_SRC)
         message(STATUS "STATIC: ${TARGET}")
         set(LINKAGE "PUBLIC")
-        add_library(${TARGET} STATIC ${TARGET_SRC})
+        add_library(${TARGET} STATIC)
+        target_sources(${TARGET} PRIVATE ${TARGET_SRC})
         if(PRIVATE_HEADERS)
             target_sources(${TARGET} PRIVATE
                 FILE_SET private_headers
@@ -113,7 +114,10 @@ function(vkb__register_component)
     if(VKB_BUILD_CXX_MODULES AND (TARGET_CXX_MODULES OR TARGET_MODULE_SRC))
         set(MODULE_TARGET "${TARGET}_module")
         message(STATUS "MODULE: ${MODULE_TARGET}")
-        add_library(${MODULE_TARGET} STATIC ${TARGET_MODULE_SRC})
+        add_library(${MODULE_TARGET} STATIC)
+        if(TARGET_MODULE_SRC)
+            target_sources(${MODULE_TARGET} PRIVATE ${TARGET_MODULE_SRC})
+        endif()
         if(TARGET_CXX_MODULES)
             target_sources(${MODULE_TARGET}
                 PUBLIC

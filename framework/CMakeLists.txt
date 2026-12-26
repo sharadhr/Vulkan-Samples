@@ -416,10 +416,12 @@ set(FRAMEWORK_PRIVATE_HEADERS ${FRAMEWORK_HEADERS})
 list(REMOVE_ITEM FRAMEWORK_PRIVATE_HEADERS ${FRAMEWORK_PUBLIC_HEADERS})
 
 #NB: switch this to shared library and things stop working. (there is likely two copies of volk somewhere.
-add_library(${PROJECT_NAME} STATIC ${PROJECT_FILES})
+add_library(${PROJECT_NAME} STATIC)
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 target_sources(${PROJECT_NAME}
+    PRIVATE
+        ${PROJECT_FILES}
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS
@@ -523,19 +525,20 @@ if(VKB_DO_CLANG_TIDY)
 endif()
 
 if(VKB_BUILD_CXX_MODULES)
-    add_library(framework_module STATIC
-        vkb.common.impl.cpp
-        vkb.rendering.core.cpp
-        vkb.rendering.core_hpp.cpp
-        vkb.rendering.resources.cpp
-        vkb.rendering.scene_graph.cpp
-        vkb.rendering.images.cpp
-        vkb.scene.impl.cpp
-        vkb.stats.impl.cpp
-        vkb.platform.impl.cpp
-        vkb.platform.samples.cpp
-        vkb.framework.third_party_impl.cpp)
+    add_library(framework_module STATIC)
     target_sources(framework_module
+        PRIVATE
+            vkb.common.impl.cpp
+            vkb.rendering.core.cpp
+            vkb.rendering.core_hpp.cpp
+            vkb.rendering.resources.cpp
+            vkb.rendering.scene_graph.cpp
+            vkb.rendering.images.cpp
+            vkb.scene.impl.cpp
+            vkb.stats.impl.cpp
+            vkb.platform.impl.cpp
+            vkb.platform.samples.cpp
+            vkb.framework.third_party_impl.cpp
         PUBLIC
             FILE_SET CXX_MODULES
             BASE_DIRS

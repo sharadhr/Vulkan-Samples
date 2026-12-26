@@ -100,7 +100,8 @@ set(SRC
     ${CMAKE_CURRENT_BINARY_DIR}/apps.cpp
 )
 
-add_library(${PROJECT_NAME} STATIC ${SRC})
+add_library(${PROJECT_NAME} STATIC)
+target_sources(${PROJECT_NAME} PRIVATE ${SRC})
 set_target_properties(${PROJECT_NAME} PROPERTIES
     CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES}
     VKB_NEEDS_WIN32_USER ON)

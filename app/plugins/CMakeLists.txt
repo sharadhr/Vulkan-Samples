@@ -102,13 +102,11 @@ foreach(PLUGIN IN LISTS PLUGINS)
     list(APPEND PLUGIN_CPP_FILES "${PLUGIN}/${PLUGIN}.cpp")
 endforeach()
 
-add_library(plugins STATIC
-    ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp
-    ${PLUGIN_CPP_FILES})
-set_target_properties(plugins PROPERTIES
-    POSITION_INDEPENDENT_CODE ON
-    CXX_SCAN_FOR_MODULES OFF)
+add_library(plugins STATIC)
 target_sources(plugins
+    PRIVATE
+        ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp
+        ${PLUGIN_CPP_FILES}
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS
@@ -124,6 +122,7 @@ target_sources(plugins
             ${PRIVATE_HEADERS})
 target_link_libraries(plugins PUBLIC framework PRIVATE apps)
 set_target_properties(plugins PROPERTIES
+    CXX_SCAN_FOR_MODULES OFF
     POSITION_INDEPENDENT_CODE ON
     FOLDER "components")
 if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
@@ -156,9 +155,10 @@ import vkb.framework;
         ${CMAKE_CURRENT_SOURCE_DIR}/plugins.cpp.in
         ${PLUGIN_REGISTRY_FILE})
 
-    add_library(plugins_module STATIC
-        ${PLUGIN_REGISTRY_FILE})
+    add_library(plugins_module STATIC)
     target_sources(plugins_module
+        PRIVATE
+            ${PLUGIN_REGISTRY_FILE}
         PUBLIC
             FILE_SET CXX_MODULES
             BASE_DIRS
@@ -175,8 +175,6 @@ import vkb.framework;
                 ${PRIVATE_HEADERS})
     target_compile_definitions(plugins_module PRIVATE
         $<$<BOOL:${VKB_BUILD_TESTS}>:VKB_BUILD_TESTS>)
-    target_include_directories(plugins_module PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR})
     target_compile_options(plugins_module
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}

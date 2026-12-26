@@ -197,7 +197,8 @@ set(KTX_INCLUDE_DIRS
     ${KTX_DIR}/other_include
 )
 
-add_library(ktx STATIC ${KTX_SOURCES})
+add_library(ktx STATIC)
+target_sources(ktx PRIVATE ${KTX_SOURCES})
 
 target_compile_definitions(ktx PUBLIC LIBKTX)
 if (WIN32)
@@ -230,14 +231,17 @@ set(VOLK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/volk")
 set(VOLK_FILES
     "${VOLK_DIR}/volk.c")
 
-add_library(volk STATIC ${VOLK_FILES})
+add_library(volk STATIC)
 set_target_properties(volk PROPERTIES POSITION_INDEPENDENT_CODE ON SYSTEM ON)
-target_sources(volk PUBLIC
-    FILE_SET HEADERS
-    BASE_DIRS
-        ${VOLK_DIR}
-    FILES
-        ${VOLK_DIR}/volk.h)
+target_sources(volk
+    PRIVATE
+        ${VOLK_FILES}
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${VOLK_DIR}
+        FILES
+            ${VOLK_DIR}/volk.h)
 
 target_link_libraries(volk PUBLIC vulkan)
 
@@ -260,8 +264,10 @@ set(IMGUI_FILES
     "${IMGUI_DIR}/imgui_tables.cpp"
     "${IMGUI_DIR}/imgui_widgets.cpp")
 
-add_library(imgui STATIC ${IMGUI_FILES})
+add_library(imgui STATIC)
 target_sources(imgui
+    PRIVATE
+        ${IMGUI_FILES}
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS
