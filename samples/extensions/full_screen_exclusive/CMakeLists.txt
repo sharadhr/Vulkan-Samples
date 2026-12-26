@@ -37,7 +37,9 @@ if (WIN32)
                     "triangle.vert"
                     "triangle.frag")
             if(TARGET ${FOLDER_NAME})
-                set_target_properties(${FOLDER_NAME} PROPERTIES VKB_NEEDS_WIN32_USER ON)
+                set_target_properties(${FOLDER_NAME} PROPERTIES
+                    VKB_NEEDS_WIN32_USER ON
+                    DISABLE_PRECOMPILE_HEADERS ON)
             endif()
         endif ()
     endif ()

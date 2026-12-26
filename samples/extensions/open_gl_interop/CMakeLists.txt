@@ -68,6 +68,8 @@ if (NOT (ANDROID OR DIRECT_TO_DISPLAY OR IOS))
             "texture_loading/slang/texture.vert.slang"
             "texture_loading/slang/texture.frag.slang")
     if(TARGET ${FOLDER_NAME})
-        set_target_properties(${FOLDER_NAME} PROPERTIES VKB_NEEDS_WIN32_GDI ON)
+        set_target_properties(${FOLDER_NAME} PROPERTIES
+            VKB_NEEDS_WIN32_GDI ON
+            DISABLE_PRECOMPILE_HEADERS ON)
     endif()
 endif()

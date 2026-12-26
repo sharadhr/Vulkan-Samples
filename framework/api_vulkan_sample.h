@@ -21,7 +21,6 @@
 #ifndef VKB_MODULE_PURVIEW
 #	ifdef _WIN32
 #		pragma comment(linker, "/subsystem:windows")
-#		include <ShellScalingAPI.h>
 #		include <fcntl.h>
 #		include <io.h>
 #		include <windows.h>

@@ -45,6 +45,8 @@ if (NOT APPLE)
             open_cl_interop/slang/texture_display.vert.slang
             open_cl_interop/slang/texture_display.frag.slang)
     if(TARGET ${FOLDER_NAME})
-        set_target_properties(${FOLDER_NAME} PROPERTIES VKB_NEEDS_WIN32_USER ON)
+        set_target_properties(${FOLDER_NAME} PROPERTIES
+            VKB_NEEDS_WIN32_USER ON
+            DISABLE_PRECOMPILE_HEADERS ON)
     endif()
 endif()
