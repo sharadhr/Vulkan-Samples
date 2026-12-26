@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include "api_vulkan_sample.h"
-#include <vulkan/vulkan_core.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
+#	include <vulkan/vulkan_core.h>
 
+#endif
 class FragmentDensityMap : public ApiVulkanSample
 {
   public:

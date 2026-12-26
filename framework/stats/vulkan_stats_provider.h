@@ -17,17 +17,21 @@
 
 #pragma once
 
-#include "core/query_pool.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "core/query_pool.h"
+#endif
 #include "stats_provider.h"
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace rendering
 {
 template <vkb::BindingType bindingType>
 class RenderContext;
 using RenderContextC = RenderContext<vkb::BindingType::C>;
 }        // namespace rendering
+#endif
 
 class VulkanStatsProvider : public StatsProvider
 {

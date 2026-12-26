@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,8 +15,10 @@
  * limitations under the License.
  */
 
-#include "light.h"
-#include "scene_graph/node.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "light.h"
+#	include "scene_graph/node.h"
+#endif
 
 namespace vkb
 {

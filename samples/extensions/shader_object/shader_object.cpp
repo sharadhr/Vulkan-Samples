@@ -15,11 +15,28 @@
  * limitations under the License.
  */
 
-#include "shader_object.h"
-#include <heightmap.h>
-#include <unordered_map>
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+#	include <json.hpp>
 
-#include <json.hpp>
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "shader_object.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include <heightmap.h>
+#	include <unordered_map>
+
+#	include <json.hpp>
+#endif
 
 ShaderObject::ShaderObject()
 {

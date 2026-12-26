@@ -17,9 +17,13 @@
 
 #pragma once
 
-#include "common/vk_common.h"
-#include <set>
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include <set>
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

@@ -1,4 +1,4 @@
-/* Copyright (c) 2020-2025, Broadcom Inc. and Contributors
+/* Copyright (c) 2020-2026, Broadcom Inc. and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,17 +17,21 @@
 
 #pragma once
 
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "stats_common.h"
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace core
 {
 template <vkb::BindingType bindingType>
 class CommandBuffer;
 using CommandBufferC = CommandBuffer<vkb::BindingType::C>;
 }        // namespace core
+#endif
 
 /**
  * @brief Abstract interface for all StatsProvider classes

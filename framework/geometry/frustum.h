@@ -17,7 +17,9 @@
 
 #pragma once
 
-#include <array>
+#ifndef VKB_MODULE_PURVIEW
+#	include <array>
+#endif
 
 #include "common/glm_common.h"
 

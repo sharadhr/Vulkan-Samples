@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2024, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -28,8 +28,10 @@
 
 #pragma once
 
-#include <hpp_api_vulkan_sample.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include <hpp_api_vulkan_sample.h>
 
+#endif
 #define OBJECT_INSTANCES 125
 
 class HPPDynamicUniformBuffers : public HPPApiVulkanSample

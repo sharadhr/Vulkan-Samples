@@ -19,7 +19,9 @@
 
 #include "core/render_pass.h"
 #include "core/shader_module.h"
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vector>
+#endif
 
 namespace vkb
 {

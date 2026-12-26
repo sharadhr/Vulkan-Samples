@@ -17,13 +17,15 @@
 
 #pragma once
 
-#include <memory>
-#include <string>
-#include <vector>
+#ifndef VKB_USE_CXX_MODULES
+#	include <memory>
+#	include <string>
+#	include <vector>
 
-#include "api_vulkan_sample.h"
-#include "scene_graph/components/pbr_material.h"
+#	include "api_vulkan_sample.h"
+#	include "scene_graph/components/pbr_material.h"
 
+#endif
 class ExtendedDynamicState2 : public ApiVulkanSample
 {
   public:

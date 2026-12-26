@@ -19,14 +19,18 @@
 
 #pragma once
 
-#include <future>
+#ifndef VKB_MODULE_PURVIEW
+#	include <future>
 
-#include "core/util/profiling.hpp"
+#	include "core/util/profiling.hpp"
+#endif
 #include "stats/frame_time_stats_provider.h"
 #include "stats/stats_common.h"
 #include "stats/stats_provider.h"
 #include "stats/vulkan_stats_provider.h"
-#include "timer.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "timer.h"
+#endif
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
 #	include "stats/hwcpipe_stats_provider.h"
 #endif
@@ -139,6 +143,9 @@ class Stats
 	/// Updates circular buffers for CPU and GPU counters
 	void push_sample(const vkb::StatsProvider::Counters &sample);
 
+	static void        add_smoothed_value(std::vector<float> &values, float value, float alpha);
+	static char const *to_string(StatIndex index);
+
   private:
 	float                                            alpha_smoothing = 0.2f;                          // Alpha smoothing for running average
 	size_t                                           buffer_size;                                     // Size of the circular buffers
@@ -162,9 +169,8 @@ class Stats
 using StatsC   = Stats<vkb::BindingType::C>;
 using StatsCpp = Stats<vkb::BindingType::Cpp>;
 
-namespace
-{
-static inline void add_smoothed_value(std::vector<float> &values, float value, float alpha)
+template <vkb::BindingType bindingType>
+inline void Stats<bindingType>::add_smoothed_value(std::vector<float> &values, float value, float alpha)
 {
 	assert(values.size() >= 2 && "Buffers size should be greater than 2");
 
@@ -179,7 +185,8 @@ static inline void add_smoothed_value(std::vector<float> &values, float value, f
 }
 
 // For now names are taken from the stats_provider.cpp file
-static inline char const *to_string(StatIndex index)
+template <vkb::BindingType bindingType>
+inline char const *Stats<bindingType>::to_string(StatIndex index)
 {
 	switch (index)
 	{
@@ -247,7 +254,6 @@ static inline char const *to_string(StatIndex index)
 			return nullptr;
 	}
 }
-}        // namespace
 
 // Member function definitions
 
@@ -433,11 +439,11 @@ inline void Stats<bindingType>::profile_counters() const
 
 	static std::vector<std::string> labels;
 
-	auto        &device    = render_context.get_device();
-	VmaAllocator allocator = allocated::get_memory_allocator();
+	auto          &device    = render_context.get_device();
+	vma::Allocator allocator = allocated::get_memory_allocator();
 
-	VmaBudget heap_budgets[VK_MAX_MEMORY_HEAPS];
-	vmaGetHeapBudgets(allocator, heap_budgets);
+	vma::Budget heap_budgets[VK_MAX_MEMORY_HEAPS];
+	allocator.getHeapBudgets(heap_budgets);
 
 	// We know that we will only ever have one device in the system, so we can cache the labels
 	if (labels.size() == 0)

@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2024, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "android/context.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "android/context.hpp"
 
-#include <jni.h>
+#	include <jni.h>
+#endif
 
 extern "C"
 {

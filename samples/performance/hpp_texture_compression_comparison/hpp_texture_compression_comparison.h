@@ -1,5 +1,5 @@
-/* Copyright (c) 2021-2024, Holochip
- * Copyright (c) 2024, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, Holochip
+ * Copyright (c) 2024-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,9 +18,11 @@
 
 #pragma once
 
-#include "ktx.h"
-#include "vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "ktx.h"
+#	include "vulkan_sample.h"
 
+#endif
 class HPPTextureCompressionComparison : public vkb::VulkanSample<vkb::BindingType::Cpp>
 {
   public:

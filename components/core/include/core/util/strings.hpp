@@ -1,4 +1,4 @@
-/* Copyright (c) 2023, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,22 +17,28 @@
 
 #pragma once
 
-#include <string>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
+#endif
+
+#ifndef VKB_EXPORT
+#	define VKB_EXPORT
+#endif
 
 namespace vkb
 {
 /**
  * @brief Replaces all occurrences of a substring with another substring.
  */
-std::string replace_all(std::string str, const std::string &from, const std::string &to);
+VKB_EXPORT std::string replace_all(std::string str, const std::string &from, const std::string &to);
 
 /**
  * @brief Removes all occurrences of a set of characters from the end of a string.
  */
-std::string trim_right(const std::string &str, const std::string &chars = " ");
+VKB_EXPORT std::string trim_right(const std::string &str, const std::string &chars = " ");
 
 /**
  * @brief Removes all occurrences of a set of characters from the beginning of a string.
  */
-std::string trim_left(const std::string &str, const std::string &chars = " ");
+VKB_EXPORT std::string trim_left(const std::string &str, const std::string &chars = " ");
 }        // namespace vkb

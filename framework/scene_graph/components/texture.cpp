@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
-#include "texture.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "texture.h"
 
-#include "scene_graph/components/image.h"
-#include "scene_graph/components/sampler.h"
+#	include "scene_graph/components/image.h"
+#	include "scene_graph/components/sampler.h"
+#endif
 
 namespace vkb
 {

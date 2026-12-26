@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2022-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -19,11 +19,28 @@
  * Runtime mip map generation, using vulkan.hpp
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "hpp_texture_mipmap_generation.h"
-#include "common/hpp_vk_common.h"
-#include "common/ktx_common.h"
-#include "common/vk_initializers.h"
-#include "core/command_pool.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/hpp_vk_common.h"
+#	include "common/ktx_common.h"
+#	include "common/vk_initializers.h"
+#	include "core/command_pool.h"
+#endif
 
 HPPTextureMipMapGeneration::HPPTextureMipMapGeneration()
 {

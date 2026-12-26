@@ -15,13 +15,29 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "16bit_arithmetic.h"
 
-#include "gui.h"
-#include "stats/stats.h"
-#include <random>
-#include <scene_graph/components/camera.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include "gui.h"
+#	include "stats/stats.h"
+#	include <random>
+#	include <scene_graph/components/camera.h>
 
+#endif
 static constexpr unsigned Width    = 1024;
 static constexpr unsigned Height   = 1024;
 static constexpr unsigned NumBlobs = 16;
@@ -82,8 +98,8 @@ bool KHR16BitArithmeticSample::prepare(const vkb::ApplicationOptions &options)
 	glm::uvec2 initial_data_fp16[NumBlobs];
 	for (unsigned i = 0; i < NumBlobs; i++)
 	{
-		initial_data_fp16[i].x = glm::packHalf2x16(initial_data_fp32[i].xy);
-		initial_data_fp16[i].y = glm::packHalf2x16(initial_data_fp32[i].zw);
+		initial_data_fp16[i].x = glm::packHalf2x16(glm::vec2(initial_data_fp32[i].x, initial_data_fp32[i].y));
+		initial_data_fp16[i].y = glm::packHalf2x16(glm::vec2(initial_data_fp32[i].z, initial_data_fp32[i].w));
 	}
 
 	// Upload the blob buffer.

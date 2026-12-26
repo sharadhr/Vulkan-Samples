@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -26,11 +26,26 @@
  * offset used to pass data from the single uniform buffer to the connected shader binding point.
  */
 
-#include "hpp_dynamic_uniform_buffers.h"
-#include <benchmark_mode/benchmark_mode.h>
-#include <iostream>
-#include <random>
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "hpp_dynamic_uniform_buffers.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include <iostream>
+#	include <random>
+
+#endif
 HPPDynamicUniformBuffers::HPPDynamicUniformBuffers()
 {
 	title = "HPP Dynamic uniform buffers";

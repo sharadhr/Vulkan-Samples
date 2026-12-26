@@ -17,13 +17,19 @@
 
 #pragma once
 
-#include <termios.h>
-#include <unistd.h>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <termios.h>
+#	include <unistd.h>
+#	include <vector>
+#endif
 
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "platform/platform.h"
-#include "platform/window.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "platform/window.h"
+#endif
 
 namespace vkb
 {

@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -19,10 +19,27 @@
  * Texture loading (and display) example (including mip maps), using vulkan.hpp
  */
 
-#include "hpp_texture_loading.h"
-#include "common/ktx_common.h"
-#include "core/command_pool.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "hpp_texture_loading.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/ktx_common.h"
+#	include "core/command_pool.h"
+
+#endif
 HPPTextureLoading::HPPTextureLoading()
 {
 	title = "HPP Texture loading";

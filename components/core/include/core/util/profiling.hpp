@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2024, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,35 +17,22 @@
 
 #pragma once
 
-#include <cstdint>
-#include <cstdio>
+#ifndef VKB_MODULE_PURVIEW
+#	include <cstdint>
+#	include <cstdio>
+#	include <type_traits>
+#	include <unordered_map>
 
-#include <unordered_map>
-
-#include "core/util/error.hpp"
-
-#ifdef TRACY_ENABLE
-#	include <tracy/Tracy.hpp>
+#	include "core/util/error.hpp"
+#	include "core/util/profiling_macros.hpp"
 #endif
 
-#ifdef TRACY_ENABLE
-// malloc and free are used by Tracy to provide memory profiling
-void *operator new(size_t count);
-void  operator delete(void *ptr) noexcept;
-
-// Tracy a scope
-#	define PROFILE_SCOPE(name) ZoneScopedN(name)
-
-// Trace a function
-#	define PROFILE_FUNCTION() ZoneScoped
-#else
-#	define PROFILE_SCOPE(name)
-#	define PROFILE_FUNCTION()
+#ifndef VKB_EXPORT
+#	define VKB_EXPORT
 #endif
 
 // The type of plot to use
-enum class PlotType
-{
+VKB_EXPORT enum class PlotType {
 	Number,
 	Percentage,
 	Memory,
@@ -54,9 +41,9 @@ enum class PlotType
 // tracy::PlotFormatType is not defined if TRACY_ENABLE is not defined
 // so we need to define a function to convert our enum to the tracy enum
 #ifdef TRACY_ENABLE
-namespace
+namespace vkb::detail
 {
-inline tracy::PlotFormatType to_tracy_plot_format(PlotType type)
+VKB_EXPORT inline tracy::PlotFormatType to_tracy_plot_format(PlotType type)
 {
 	switch (type)
 	{
@@ -70,15 +57,11 @@ inline tracy::PlotFormatType to_tracy_plot_format(PlotType type)
 			return tracy::PlotFormatType::Number;
 	}
 }
-}        // namespace
-
-#	define TO_TRACY_PLOT_FORMAT(name) to_tracy_plot_format(name)
-#else
-#	define TO_TRACY_PLOT_FORMAT(name)
+}        // namespace vkb::detail
 #endif
 
 // Create plots
-template <typename T, PlotType PT = PlotType::Number>
+VKB_EXPORT template <typename T, PlotType PT = PlotType::Number>
 class Plot
 {
   public:
@@ -121,7 +104,7 @@ class Plot
 
 	static Plot *get_instance()
 	{
-		static_assert((std::is_same<T, int64_t>::value || std::is_same<T, double>::value || std::is_same<T, float>::value), "PlotStore only supports int64_t, double and float");
+		static_assert((std::is_same<T, std::int64_t>::value || std::is_same<T, double>::value || std::is_same<T, float>::value), "PlotStore only supports int64_t, double and float");
 		static Plot instance;
 		return &instance;
 	}

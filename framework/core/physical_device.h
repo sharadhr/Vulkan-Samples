@@ -19,7 +19,9 @@
 #pragma once
 
 #include "core/instance.h"
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
@@ -205,11 +207,6 @@ class PhysicalDevice
 
 using PhysicalDeviceC   = PhysicalDevice<vkb::BindingType::C>;
 using PhysicalDeviceCpp = PhysicalDevice<vkb::BindingType::Cpp>;
-
-#define REQUEST_OPTIONAL_FEATURE(gpu, Feature, flag) \
-	gpu.request_optional_feature<Feature>(&Feature::flag, #Feature, #flag)
-#define REQUEST_REQUIRED_FEATURE(gpu, Feature, flag) \
-	gpu.request_required_feature<Feature>(&Feature::flag, #Feature, #flag)
 
 template <>
 inline PhysicalDevice<vkb::BindingType::C>::PhysicalDevice(vkb::core::InstanceC &instance,

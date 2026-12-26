@@ -17,7 +17,7 @@
 
  ]]
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28...4.5)
 
 # Snake case to Pascal case helper
 
@@ -66,6 +66,9 @@ endif()
 
 # Generate plugins.cpp
 
+set(PLUGINS_MODULE_PREAMBLE [[#include "plugins.h"
+
+#include <memory>]])
 set(PLUGIN_INCLUDE_FILES)
 set(INIT_PLUGINS)
 
@@ -81,28 +84,108 @@ list(JOIN PLUGIN_INCLUDE_FILES "\n" PLUGIN_INCLUDE_FILES)
 list(JOIN INIT_PLUGINS ";\n" INIT_PLUGINS)
 set(INIT_PLUGINS "${INIT_PLUGINS};")
 
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/plugins.cpp.in ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp)
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins.cpp.in
+    ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp)
 
 # Create plugins library
 
-set(SRC_FILES
-    ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp
+set(PLUGIN_CPP_FILES)
+
+set(PUBLIC_HEADERS
     plugins.h
 )
+set(PRIVATE_HEADERS)
 
 foreach(PLUGIN IN LISTS PLUGINS)
-    list(APPEND SRC_FILES "${PLUGIN}/${PLUGIN}.h")
-    list(APPEND SRC_FILES "${PLUGIN}/${PLUGIN}.cpp")
+    list(APPEND PRIVATE_HEADERS "${PLUGIN}/${PLUGIN}.h")
+    list(APPEND PLUGIN_CPP_FILES "${PLUGIN}/${PLUGIN}.cpp")
 endforeach()
 
-add_library(plugins OBJECT ${SRC_FILES})
-target_include_directories(plugins PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-# PRIVATE: plugins are only consumed by the vulkan_samples executable (which links them directly). Nothing else
-# needs plugins' include directories or compile definitions.
-target_link_libraries(plugins PRIVATE apps framework)
-set_target_properties(plugins PROPERTIES POSITION_INDEPENDENT_CODE ON)        # must match the PCH owner
-if(VKB_USE_PCH)
+add_library(plugins STATIC
+    ${CMAKE_CURRENT_BINARY_DIR}/plugins.cpp
+    ${PLUGIN_CPP_FILES})
+set_target_properties(plugins PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    CXX_SCAN_FOR_MODULES OFF)
+target_sources(plugins
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${PUBLIC_HEADERS}
+    PRIVATE
+        FILE_SET private_headers
+        TYPE HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${PRIVATE_HEADERS})
+target_link_libraries(plugins PUBLIC framework PRIVATE apps)
+set_target_properties(plugins PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    FOLDER "components")
+if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
     target_precompile_headers(plugins REUSE_FROM framework)
 endif()
 
-set_target_properties(plugins PROPERTIES FOLDER "components")
+if(VKB_BUILD_CXX_MODULES)
+    set(PLUGIN_INCLUDE_FILES)
+    foreach(PLUGIN IN LISTS PLUGINS)
+        list(APPEND PLUGIN_INCLUDE_FILES "#include \"${PLUGIN}/${PLUGIN}.h\"")
+        list(APPEND PLUGIN_INCLUDE_FILES "#include \"${PLUGIN}/${PLUGIN}.cpp\"")
+    endforeach()
+    list(JOIN PLUGIN_INCLUDE_FILES "\n" PLUGIN_INCLUDE_FILES)
+
+    set(PLUGINS_MODULE_PREAMBLE [[module;
+
+#include "common/vkb_module_prelude.h"
+
+module vkb.plugins;
+
+import std.compat;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+
+#define VKB_MODULE_PURVIEW 1]])
+
+    set(PLUGIN_REGISTRY_FILE "${CMAKE_CURRENT_BINARY_DIR}/vkb.plugins.registry.cpp")
+    configure_file(
+        ${CMAKE_CURRENT_SOURCE_DIR}/plugins.cpp.in
+        ${PLUGIN_REGISTRY_FILE})
+
+    add_library(plugins_module STATIC
+        ${PLUGIN_REGISTRY_FILE})
+    target_sources(plugins_module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                vkb.plugins.cppm
+        PRIVATE
+            FILE_SET plugin_sources
+            TYPE HEADERS
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                ${PUBLIC_HEADERS}
+                ${PRIVATE_HEADERS})
+    target_compile_definitions(plugins_module PRIVATE
+        $<$<BOOL:${VKB_BUILD_TESTS}>:VKB_BUILD_TESTS>)
+    target_include_directories(plugins_module PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_options(plugins_module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>)
+    target_link_libraries(plugins_module PUBLIC framework_module PRIVATE apps)
+    target_compile_features(plugins_module PUBLIC cxx_std_20)
+    set_target_properties(plugins_module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        POSITION_INDEPENDENT_CODE ON
+        FOLDER "Plugins/Modules")
+endif()

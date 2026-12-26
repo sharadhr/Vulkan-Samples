@@ -21,10 +21,12 @@
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace common
 {
 struct HPPLoadStoreInfo;
 }
+#endif
 
 namespace core
 {

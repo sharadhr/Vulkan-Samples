@@ -17,11 +17,19 @@
 
 #pragma once
 
-#include <unordered_set>
+#ifndef VKB_MODULE_PURVIEW
+#	include <unordered_set>
+#endif
 
-#include "builder_base.h"
-#include "common/helpers.h"
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "builder_base.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/helpers.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "core/allocated.h"
 #include "core/vulkan_resource.h"
 

@@ -1,4 +1,4 @@
-/* Copyright (c) 2021-2025, Sascha Willems
+/* Copyright (c) 2021-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,6 +18,21 @@
 /*
  * Loading a Basis Universal supercompressed texture and transcoding it to a supported GPU texture format
  */
+
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
 
 #include "texture_compression_basisu.h"
 

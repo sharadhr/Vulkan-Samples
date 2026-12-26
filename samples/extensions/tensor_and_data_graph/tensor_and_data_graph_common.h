@@ -22,11 +22,14 @@
 
 #pragma once
 
-#include <core/allocated.h>
-#include <core/command_buffer.h>
-#include <core/sampler.h>
-#include <rendering/subpass.h>
-#include <resource_cache.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include <core/allocated.h>
+#	include <core/command_buffer.h>
+#	include <core/sampler.h>
+#	include <imgui.h>
+#	include <rendering/subpass.h>
+#	include <resource_cache.h>
+#endif
 
 /**
  * Simple wrapper around an array of elements of type T which interprets it as a multidimensional array,
@@ -324,3 +327,27 @@ class BlitSubpass : public vkb::rendering::SubpassC
 	vkb::core::ImageView               *source          = nullptr;
 	std::unique_ptr<vkb::core::Sampler> sampler         = nullptr;
 };
+
+/*
+ * @brief Draws a filled triangle arrowhead pointing at `pos` using only the public Dear ImGui API.
+ */
+inline void render_arrow_pointing_at(ImDrawList *draw_list, ImVec2 pos, ImVec2 half_sz, ImGuiDir direction, ImU32 col)
+{
+	switch (direction)
+	{
+		case ImGuiDir_Left:
+			draw_list->AddTriangleFilled(ImVec2(pos.x + half_sz.x, pos.y - half_sz.y), ImVec2(pos.x + half_sz.x, pos.y + half_sz.y), pos, col);
+			return;
+		case ImGuiDir_Right:
+			draw_list->AddTriangleFilled(ImVec2(pos.x - half_sz.x, pos.y + half_sz.y), ImVec2(pos.x - half_sz.x, pos.y - half_sz.y), pos, col);
+			return;
+		case ImGuiDir_Up:
+			draw_list->AddTriangleFilled(ImVec2(pos.x + half_sz.x, pos.y + half_sz.y), ImVec2(pos.x - half_sz.x, pos.y + half_sz.y), pos, col);
+			return;
+		case ImGuiDir_Down:
+			draw_list->AddTriangleFilled(ImVec2(pos.x - half_sz.x, pos.y - half_sz.y), ImVec2(pos.x + half_sz.x, pos.y - half_sz.y), pos, col);
+			return;
+		default:
+			break;
+	}
+}

@@ -1,5 +1,5 @@
-# Copyright (c) 2020-2025, Bradley Austin Davis
-# Copyright (c) 2020-2025, Arm Limited
+# Copyright (c) 2020-2026, Bradley Austin Davis
+# Copyright (c) 2020-2026, Arm Limited
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -29,14 +29,15 @@ get_filename_component(CATEGORY_NAME ${PARENT_DIR} NAME)
 
 # Needed for the OpenGL interoperability example
 set(GLAD_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/glad")
-set(GLAD_SOURCES
-    ${GLAD_DIR}/src/glad.c
-    ${GLAD_DIR}/include/glad/glad.h
-    ${GLAD_DIR}/include/KHR/khrplatform.h
-)
-add_library(glad STATIC ${GLAD_SOURCES})
-target_sources(glad PRIVATE ${GLAD_SOURCES})
-target_include_directories(glad PUBLIC ${GLAD_DIR}/include)
+add_library(glad STATIC
+    ${GLAD_DIR}/src/glad.c)
+target_sources(glad PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${GLAD_DIR}/include
+    FILES
+        ${GLAD_DIR}/include/glad/glad.h
+        ${GLAD_DIR}/include/KHR/khrplatform.h)
 set_target_properties(glad PROPERTIES FOLDER "ThirdParty" POSITION_INDEPENDENT_CODE ON)
 
 # Only Compile on platforms that support glfw

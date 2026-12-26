@@ -20,12 +20,14 @@
 
 #pragma once
 
-#include "rendering/render_pipeline.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "rendering/render_pipeline.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "vulkan_sample.h"
 
+#endif
 /**
  * @brief This structure will be pushed in its entirety if 256 bytes of push constants
  *        are supported by the physical device, otherwise it will be trimmed to 128 bytes

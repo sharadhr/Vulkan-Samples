@@ -18,21 +18,30 @@
 
 #pragma once
 
-#include <map>
-#include <memory>
-#include <string>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <map>
+#	include <memory>
+#	include <string>
+#	include <vector>
 
-#include <core/platform/context.hpp>
+#	include <core/platform/context.hpp>
+#endif
 
-#include "common/optional.h"
-#include "common/utils.h"
-#include "common/vk_common.h"
+#include "apps.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/optional.h"
+#	include "common/utils.h"
+#	include "common/vk_common.h"
+#endif
 #include "platform/app_info.h"
 #include "platform/application.h"
 #include "platform/plugins/plugin.h"
-#include "platform/window.h"
-#include "rendering/render_context.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "platform/window.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "rendering/render_context.h"
+#endif
 
 #if defined(VK_USE_PLATFORM_XLIB_KHR)
 #	undef Success
@@ -144,7 +153,7 @@ class Platform
 
 	std::unique_ptr<Application> active_app{nullptr};
 
-	virtual std::vector<spdlog::sink_ptr> get_platform_sinks();
+	virtual void configure_logging();
 
 	/**
 	 * @brief Handles the creation of the window

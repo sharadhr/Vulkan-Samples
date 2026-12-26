@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2021, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,8 +17,10 @@
 
 #pragma once
 
-#include <ktx.h>
-#include <string>
+#ifndef VKB_MODULE_PURVIEW
+#	include <ktx.h>
+#	include <string>
+#endif
 
 namespace vkb
 {

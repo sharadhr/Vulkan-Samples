@@ -1,6 +1,6 @@
-/* Copyright (c) 2021-2025, Arm Limited and Contributors
- * Copyright (c) 2021-2025, Sascha Willems
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2021-2026, Arm Limited and Contributors
+ * Copyright (c) 2021-2026, Sascha Willems
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,13 +17,14 @@
  * limitations under the License.
  */
 
-#include "file_logger.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "file_logger.h"
 
-#include "apps.h"
+#	include "apps.h"
+#	include "core/util/logging.hpp"
 
-#include <fmt/format.h>
-#include <spdlog/sinks/basic_file_sink.h>
-#include <spdlog/spdlog.h>
+#	include <fmt/format.h>
+#endif
 
 namespace plugins
 {
@@ -45,7 +46,7 @@ bool FileLogger::handle_option(std::deque<std::string> &arguments)
 		}
 		std::string log_file = arguments[1];
 
-		spdlog::default_logger()->sinks().push_back(std::make_shared<spdlog::sinks::basic_file_sink_mt>(log_file, true));
+		vkb::logging::add_file_sink(log_file, true);
 
 		arguments.pop_front();
 		arguments.pop_front();

@@ -15,14 +15,30 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "16bit_storage_input_output.h"
 
-#include "gui.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include <random>
+#ifndef VKB_USE_CXX_MODULES
+#	include "gui.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include <random>
 
+#endif
 KHR16BitStorageInputOutputSample::KHR16BitStorageInputOutputSample()
 {
 	auto &config = get_configuration();

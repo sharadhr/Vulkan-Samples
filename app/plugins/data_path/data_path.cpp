@@ -1,5 +1,5 @@
-/* Copyright (c) 2022-2025, Arm Limited and Contributors
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2022-2026, Arm Limited and Contributors
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,9 +16,11 @@
  * limitations under the License.
  */
 
-#include "data_path.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "data_path.h"
 
-#include "filesystem/filesystem.hpp"
+#	include "filesystem/filesystem.hpp"
+#endif
 
 namespace plugins
 {

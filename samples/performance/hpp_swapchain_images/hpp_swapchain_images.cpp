@@ -15,10 +15,26 @@
  * limitations under the License.
  */
 
-#include "hpp_swapchain_images.h"
-#include "common/hpp_utils.h"
-#include "rendering/subpasses/forward_subpass.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "hpp_swapchain_images.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/hpp_utils.h"
+#	include "rendering/subpasses/forward_subpass.h"
+
+#endif
 HPPSwapchainImages::HPPSwapchainImages()
 {
 	auto &config = get_configuration();

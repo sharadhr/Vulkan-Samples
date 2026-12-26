@@ -1,4 +1,4 @@
-# Copyright (c) 2023-2025, Thomas Atkinson
+# Copyright (c) 2023-2026, Thomas Atkinson
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -23,7 +23,8 @@ vkb__register_component(
         src/entrypoint.cpp
     LINK_LIBS
         vkb__core
+    MODULE_SRC
+        vkb.core.unix.cpp
+    MODULE_LINK_LIBS
+        vkb__core_module
 )
-
-# attach to core
-target_link_libraries(vkb__core INTERFACE vkb__unix_platform)

@@ -15,14 +15,30 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "compute_shader_derivatives.h"
 
-#include <cstdio>
+#ifndef VKB_USE_CXX_MODULES
+#	include <cstdio>
 
-#include "common/vk_common.h"
-#include "common/vk_initializers.h"
-#include "core/util/logging.hpp"
+#	include "common/vk_common.h"
+#	include "common/vk_initializers.h"
+#	include "core/util/logging.hpp"
 
+#endif
 ComputeShaderDerivatives::ComputeShaderDerivatives()
 {
 	title = "Compute shader derivatives (VK_KHR_compute_shader_derivatives)";

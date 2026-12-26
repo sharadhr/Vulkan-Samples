@@ -15,13 +15,15 @@
  * limitations under the License.
  */
 
-#include "pipeline_layout.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "pipeline_layout.h"
 
-#include "descriptor_set_layout.h"
-#include "device.h"
-#include "pipeline.h"
-#include "resource_cache.h"
-#include "shader_module.h"
+#	include "descriptor_set_layout.h"
+#	include "device.h"
+#	include "pipeline.h"
+#	include "resource_cache.h"
+#	include "shader_module.h"
+#endif
 
 namespace vkb
 {

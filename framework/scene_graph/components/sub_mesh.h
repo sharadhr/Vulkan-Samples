@@ -17,13 +17,17 @@
 
 #pragma once
 
-#include <memory>
-#include <string>
-#include <typeinfo>
-#include <unordered_map>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <memory>
+#	include <string>
+#	include <typeinfo>
+#	include <unordered_map>
+#	include <vector>
+#endif
 
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "core/buffer.h"
 #include "core/shader_module.h"
 #include "scene_graph/component.h"

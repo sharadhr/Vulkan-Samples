@@ -20,7 +20,10 @@
 
 #include "common/vk_common.h"
 #include "vulkan_type_mapping.h"
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vk_mem_alloc.hpp>
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
@@ -80,20 +83,23 @@ class BuilderBase
 	using SharingModeType         = typename std::conditional<bindingType == vkb::BindingType::Cpp, vk::SharingMode, VkSharingMode>::type;
 
   public:
-	VmaAllocationCreateInfo const &get_allocation_create_info() const;
-	CreateInfoType const          &get_create_info() const;
-	std::string const             &get_debug_name() const;
-	BuilderType                   &with_debug_name(const std::string &name);
-	BuilderType                   &with_implicit_sharing_mode();
-	BuilderType                   &with_memory_type_bits(uint32_t type_bits);
-	BuilderType                   &with_queue_families(uint32_t count, const uint32_t *family_indices);
-	BuilderType                   &with_queue_families(std::vector<uint32_t> const &queue_families);
-	BuilderType                   &with_sharing_mode(SharingModeType sharing_mode);
-	BuilderType                   &with_vma_flags(VmaAllocationCreateFlags flags);
-	BuilderType                   &with_vma_pool(VmaPool pool);
-	BuilderType                   &with_vma_preferred_flags(MemoryPropertyFlagsType flags);
-	BuilderType                   &with_vma_required_flags(MemoryPropertyFlagsType flags);
-	BuilderType                   &with_vma_usage(VmaMemoryUsage usage);
+	vma::AllocationCreateInfo const &get_allocation_create_info() const;
+	CreateInfoType const            &get_create_info() const;
+	std::string const               &get_debug_name() const;
+	BuilderType                     &with_debug_name(const std::string &name);
+	BuilderType                     &with_implicit_sharing_mode();
+	BuilderType                     &with_memory_type_bits(uint32_t type_bits);
+	BuilderType                     &with_queue_families(uint32_t count, const uint32_t *family_indices);
+	BuilderType                     &with_queue_families(std::vector<uint32_t> const &queue_families);
+	BuilderType                     &with_sharing_mode(SharingModeType sharing_mode);
+	BuilderType                     &with_vma_flags(VmaAllocationCreateFlags flags);
+	BuilderType                     &with_vma_flags(vma::AllocationCreateFlags flags);
+	BuilderType                     &with_vma_pool(VmaPool pool);
+	BuilderType                     &with_vma_pool(vma::Pool pool);
+	BuilderType                     &with_vma_preferred_flags(MemoryPropertyFlagsType flags);
+	BuilderType                     &with_vma_required_flags(MemoryPropertyFlagsType flags);
+	BuilderType                     &with_vma_usage(VmaMemoryUsage usage);
+	BuilderType                     &with_vma_usage(vma::MemoryUsage usage);
 
   protected:
 	BuilderBase(const BuilderBase &other) = delete;
@@ -106,9 +112,9 @@ class BuilderBase
 	using CreateInfoTypeCpp = typename vkb::VulkanTypeMapping<bindingType, CreateInfoType>::Type;
 
   protected:
-	VmaAllocationCreateInfo alloc_create_info = {};
-	CreateInfoTypeCpp       create_info       = {};
-	std::string             debug_name        = {};
+	vma::AllocationCreateInfo alloc_create_info = {};
+	CreateInfoTypeCpp         create_info       = {};
+	std::string               debug_name        = {};
 };
 
 template <typename BuilderType, typename CreateInfoType>
@@ -120,11 +126,11 @@ template <vkb::BindingType bindingType, typename BuilderType, typename CreateInf
 inline BuilderBase<bindingType, BuilderType, CreateInfoType>::BuilderBase(const CreateInfoType &create_info_) :
     create_info{reinterpret_cast<CreateInfoTypeCpp const &>(create_info_)}
 {
-	alloc_create_info.usage = VMA_MEMORY_USAGE_AUTO;
+	alloc_create_info.usage = vma::MemoryUsage::eAuto;
 };
 
 template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
-inline VmaAllocationCreateInfo const &BuilderBase<bindingType, BuilderType, CreateInfoType>::get_allocation_create_info() const
+inline vma::AllocationCreateInfo const &BuilderBase<bindingType, BuilderType, CreateInfoType>::get_allocation_create_info() const
 {
 	return alloc_create_info;
 }
@@ -213,12 +219,24 @@ inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_
 template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
 inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_vma_flags(VmaAllocationCreateFlags flags)
 {
+	return with_vma_flags(static_cast<vma::AllocationCreateFlags>(flags));
+}
+
+template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
+inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_vma_flags(vma::AllocationCreateFlags flags)
+{
 	alloc_create_info.flags = flags;
 	return *static_cast<BuilderType *>(this);
 }
 
 template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
 inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_vma_pool(VmaPool pool)
+{
+	return with_vma_pool(vma::Pool{pool});
+}
+
+template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
+inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_vma_pool(vma::Pool pool)
 {
 	alloc_create_info.pool = pool;
 	return *static_cast<BuilderType *>(this);
@@ -229,11 +247,11 @@ inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
-		alloc_create_info.preferredFlags = static_cast<VkMemoryPropertyFlags>(flags);
+		alloc_create_info.preferredFlags = flags;
 	}
 	else
 	{
-		alloc_create_info.preferredFlags = flags;
+		alloc_create_info.preferredFlags = static_cast<vk::MemoryPropertyFlags>(flags);
 	}
 	return *static_cast<BuilderType *>(this);
 }
@@ -243,17 +261,23 @@ inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_
 {
 	if constexpr (bindingType == vkb::BindingType::Cpp)
 	{
-		alloc_create_info.requiredFlags = static_cast<VkMemoryPropertyFlags>(flags);
+		alloc_create_info.requiredFlags = flags;
 	}
 	else
 	{
-		alloc_create_info.requiredFlags = flags;
+		alloc_create_info.requiredFlags = static_cast<vk::MemoryPropertyFlags>(flags);
 	}
 	return *static_cast<BuilderType *>(this);
 }
 
 template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
 inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_vma_usage(VmaMemoryUsage usage)
+{
+	return with_vma_usage(static_cast<vma::MemoryUsage>(usage));
+}
+
+template <vkb::BindingType bindingType, typename BuilderType, typename CreateInfoType>
+inline BuilderType &BuilderBase<bindingType, BuilderType, CreateInfoType>::with_vma_usage(vma::MemoryUsage usage)
 {
 	alloc_create_info.usage = usage;
 	return *static_cast<BuilderType *>(this);

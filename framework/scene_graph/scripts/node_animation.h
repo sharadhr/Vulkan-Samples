@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,11 +17,13 @@
 
 #pragma once
 
-#include <functional>
-#include <memory>
-#include <string>
-#include <typeinfo>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <functional>
+#	include <memory>
+#	include <string>
+#	include <typeinfo>
+#	include <vector>
+#endif
 
 #include "scene_graph/components/transform.h"
 #include "scene_graph/script.h"

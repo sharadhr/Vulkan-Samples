@@ -1,4 +1,4 @@
-# Copyright (c) 2021-2025, NVIDIA CORPORATION. All rights reserved.
+# Copyright (c) 2021-2026, NVIDIA CORPORATION. All rights reserved.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -34,7 +34,3 @@ add_sample(
     SHADER_FILES_SLANG
         "hello_triangle/slang/triangle.vert.slang"
         "hello_triangle/slang/triangle.frag.slang")
-
-if(${VKB_${FOLDER_NAME}})
-    target_compile_definitions(${FOLDER_NAME} PUBLIC VULKAN_HPP_DISPATCH_LOADER_DYNAMIC=1)
-endif()

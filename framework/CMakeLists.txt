@@ -16,12 +16,13 @@
 # limitations under the License.
 #
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28...4.5)
 
 project(framework LANGUAGES C CXX)
 
 set(FRAMEWORK_FILES
     # Header Files
+    apps.h
     gui.h
     drawer.h
     spirv_reflection.h
@@ -69,6 +70,7 @@ set(FRAMEWORK_FILES
 
 set(COMMON_FILES
     # Header Files
+    common/vkb_macros.h
     common/ktx_common.h
     common/vk_common.h
     common/vk_initializers.h
@@ -76,6 +78,7 @@ set(COMMON_FILES
     common/resource_caching.h
     common/helpers.h
     common/utils.h
+    common/vertex.h
     common/strings.h
     common/tags.h
     common/hpp_resource_caching.h
@@ -248,7 +251,6 @@ set(CORE_FILES
     core/queue.cpp
     core/swapchain.cpp
     core/allocated.cpp
-    core/image_core.cpp
     core/image_view.cpp
     core/sampled_image.cpp
     core/sampler_core.cpp
@@ -362,11 +364,6 @@ set(PROJECT_FILES
     ${SCENE_GRAPH_SCRIPTS_FILES}
     ${STATS_FILES})
 
-# No need for explicit casts from vk::HandleType to VkHandleType on ANDROID
-if(ANDROID)
-    add_definitions(-DVULKAN_HPP_TYPESAFE_CONVERSION=1)
-endif()
-
 # Add files based on platform
 if(ANDROID)
     list(APPEND PROJECT_FILES ${ANDROID_FILES})
@@ -393,71 +390,82 @@ else()
     endif()
 endif()
 
-# mask out the min/max macros from minwindef.h
-if(WIN32)
-    add_definitions(-DNOMINMAX)
-endif()
+# Headers go into file sets: public headers are included by the framework's consumers (directly, or through other
+# public headers), private headers only by the framework itself
+set(FRAMEWORK_HEADERS ${PROJECT_FILES})
+list(FILTER FRAMEWORK_HEADERS INCLUDE REGEX "\\.(h|hpp|inl)$")
+list(FILTER PROJECT_FILES EXCLUDE REGEX "\\.(h|hpp|inl)$")
+
+set(FRAMEWORK_PUBLIC_HEADERS ${FRAMEWORK_HEADERS})
+list(REMOVE_ITEM FRAMEWORK_PUBLIC_HEADERS
+    common/hpp_strings.h
+    core/hpp_query_pool.h
+    platform/android/android_window.h
+    platform/glfw_window.h
+    platform/headless_window.h
+    platform/unix/direct_window.h
+    rendering/postprocessing_computepass.h
+    scene_graph/components/image/astc.h
+    scene_graph/components/image/ktx.h
+    scene_graph/components/image/stb.h
+    scene_graph/scripts/free_camera.h
+    scene_graph/scripts/node_animation.h)
+set(FRAMEWORK_PRIVATE_HEADERS ${FRAMEWORK_HEADERS})
+list(REMOVE_ITEM FRAMEWORK_PRIVATE_HEADERS ${FRAMEWORK_PUBLIC_HEADERS})
 
 #NB: switch this to shared library and things stop working. (there is likely two copies of volk somewhere.
 add_library(${PROJECT_NAME} STATIC ${PROJECT_FILES})
 set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-# compiler flags based on compiler type
-if(NOT MSVC)
-    target_compile_options(${PROJECT_NAME} PUBLIC -fexceptions)
+target_sources(${PROJECT_NAME}
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${FRAMEWORK_PUBLIC_HEADERS}
+    PRIVATE
+        FILE_SET private_headers
+        TYPE HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}
+        FILES
+            ${FRAMEWORK_PRIVATE_HEADERS})
+
+target_compile_options(${PROJECT_NAME}
+    PUBLIC
+        $<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-fexceptions>
+        $<$<AND:$<CXX_COMPILER_ID:MSVC>,$<BOOL:${MSVC_IDE}>>:/MP>
+    PRIVATE
+        $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:Clang,GNU>>:-Werror>
+        $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/W3>
+        $<$<AND:$<BOOL:${VKB_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:MSVC>>:/WX>)
+
+if(VKB_VALIDATION_LAYERS_GPU_ASSISTED AND APPLE)
+    message(WARNING "GPU assisted validation layers are not currently available on macOS.")
 endif()
 
-if(MSVC)
-    target_compile_options(${PROJECT_NAME} PUBLIC /MP)
-endif()
-
-if(${VKB_VALIDATION_LAYERS})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-endif()
-
-# GPU assisted validation layers are not available on macOS.
-if(${VKB_VALIDATION_LAYERS_GPU_ASSISTED})
-    if (APPLE)
-        message(WARNING "GPU assisted validation layers are not currently available on macOS.")
-    else()
-        target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-        target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS_GPU_ASSISTED)
-    endif()
-endif()
-
-if(${VKB_VALIDATION_LAYERS_BEST_PRACTICES})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS_BEST_PRACTICES)
-endif()
-
-if(${VKB_VALIDATION_LAYERS_SYNCHRONIZATION})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS)
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VALIDATION_LAYERS_SYNCHRONIZATION)
-endif()
-
-if(${VKB_VULKAN_DEBUG})
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_VULKAN_DEBUG)
-endif()
-
-if(${VKB_ENABLE_PORTABILITY})
+if(VKB_ENABLE_PORTABILITY)
     message(STATUS "Vulkan Portability Enumeration and Portability Subset extensions are enabled")
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_ENABLE_PORTABILITY)
 endif()
 
-if(${VKB_WARNINGS_AS_ERRORS})
+if(VKB_WARNINGS_AS_ERRORS)
     message(STATUS "Warnings as Errors Enabled")
-    if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang" OR "${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-        target_compile_options(${PROJECT_NAME} PRIVATE -Werror)
-    elseif ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-        target_compile_options(${PROJECT_NAME} PRIVATE /W3 /WX)
-    endif()
 endif()
 
 # NB: the framework must not depend on the app (apps/plugins), which depends on it and on every sample. Do not add
 # include directories or libraries from app/ here; they would leak into every sample's compile command.
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 # platform.cpp only needs the header-only plugin tag lookup (force_close.h); PRIVATE so it does not leak to consumers.
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/app/plugins)
+
+target_compile_definitions(${PROJECT_NAME} PUBLIC
+    $<$<OR:$<BOOL:${VKB_VALIDATION_LAYERS}>,$<AND:$<BOOL:${VKB_VALIDATION_LAYERS_GPU_ASSISTED}>,$<NOT:$<PLATFORM_ID:Darwin,iOS>>>,$<BOOL:${VKB_VALIDATION_LAYERS_BEST_PRACTICES}>,$<BOOL:${VKB_VALIDATION_LAYERS_SYNCHRONIZATION}>>:VKB_VALIDATION_LAYERS>
+    $<$<AND:$<BOOL:${VKB_VALIDATION_LAYERS_GPU_ASSISTED}>,$<NOT:$<PLATFORM_ID:Darwin,iOS>>>:VKB_VALIDATION_LAYERS_GPU_ASSISTED>
+    $<$<BOOL:${VKB_VALIDATION_LAYERS_BEST_PRACTICES}>:VKB_VALIDATION_LAYERS_BEST_PRACTICES>
+    $<$<BOOL:${VKB_VALIDATION_LAYERS_SYNCHRONIZATION}>:VKB_VALIDATION_LAYERS_SYNCHRONIZATION>
+    $<$<BOOL:${VKB_VULKAN_DEBUG}>:VKB_VULKAN_DEBUG>
+    $<$<BOOL:${VKB_ENABLE_PORTABILITY}>:VKB_ENABLE_PORTABILITY>
+    VKB_PROFILING=$<IF:$<BOOL:${VKB_PROFILING}>,1,0>)
 
 # Link third party libraries
 target_link_libraries(${PROJECT_NAME} PUBLIC
@@ -471,8 +479,7 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
     tinygltf
     glm
     vma
-    spirv-cross-glsl
-    spdlog)
+    spirv-cross-glsl)
 
 if(${NEED_LINK_ATOMIC})
     target_link_libraries(${PROJECT_NAME} PUBLIC atomic)
@@ -498,7 +505,7 @@ endif()
 # translation unit. The samples, apps and plugins reuse this PCH (REUSE_FROM framework), so it is built only once.
 # Translation units that define a header-only library's *_IMPLEMENTATION macro before including it cannot use a PCH that
 # already includes that header, so they opt out.
-if(VKB_USE_PCH)
+if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES)
     target_precompile_headers(${PROJECT_NAME} PRIVATE
         "$<$<COMPILE_LANGUAGE:CXX>:${CMAKE_CURRENT_SOURCE_DIR}/common/pch.h>")
     set_source_files_properties(
@@ -513,10 +520,80 @@ if(VKB_DO_CLANG_TIDY)
     set_target_properties(framework PROPERTIES CXX_CLANG_TIDY "${VKB_DO_CLANG_TIDY}")
 endif()
 
-if (VKB_PROFILING)
-    ## Enable profling
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_PROFILING=1)
-else()
-    ## Disable profiling
-    target_compile_definitions(${PROJECT_NAME} PUBLIC VKB_PROFILING=0)
+if(VKB_BUILD_CXX_MODULES)
+    add_library(framework_module STATIC
+        vkb.common.impl.cpp
+        vkb.rendering.core.cpp
+        vkb.rendering.core_hpp.cpp
+        vkb.rendering.resources.cpp
+        vkb.rendering.scene_graph.cpp
+        vkb.rendering.images.cpp
+        vkb.scene.impl.cpp
+        vkb.stats.impl.cpp
+        vkb.platform.impl.cpp
+        vkb.platform.samples.cpp
+        vkb.framework.third_party_impl.cpp)
+    target_sources(framework_module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                vkb.common.cppm
+                vkb.rendering.cppm
+                vkb.scene.cppm
+                vkb.stats.cppm
+                vkb.platform.cppm
+                vkb.framework.cppm
+        PUBLIC
+            FILE_SET HEADERS
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                common/vkb_macros.h
+                common/vkb_module_prelude.h
+        PRIVATE
+            FILE_SET module_purview_headers
+            TYPE HEADERS
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}
+            FILES
+                ${FRAMEWORK_HEADERS})
+    target_compile_definitions(framework_module PUBLIC
+        VKB_USE_CXX_MODULES
+        $<TARGET_PROPERTY:framework,INTERFACE_COMPILE_DEFINITIONS>)
+    target_compile_options(framework_module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+            $<$<NOT:$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-fexceptions>
+        PRIVATE
+            $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>)
+    set_source_files_properties(vkb.platform.samples.cpp PROPERTIES
+        COMPILE_OPTIONS "$<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/bigobj>")
+    target_link_libraries(framework_module PUBLIC
+        vkb__core_module
+        vkb__filesystem_module
+        volk
+        ktx
+        stb
+        ${ASTC_TARGET}
+        imgui-module
+        tinygltf
+        glm-module
+        vulkan-module
+        vk_mem_alloc-module
+        spirv-cross-glsl
+        $<$<BOOL:${NEED_LINK_ATOMIC}>:atomic>
+        $<$<PLATFORM_ID:Android>:hwcpipe>
+        $<$<PLATFORM_ID:Android>:log>
+        $<$<PLATFORM_ID:Android>:android>
+        $<$<PLATFORM_ID:Android>:game-activity::game-activity_static>)
+    target_link_libraries(framework_module PRIVATE
+        $<$<BOOL:${DIRECT_TO_DISPLAY}>:dl>
+        $<$<AND:$<NOT:$<PLATFORM_ID:Android,iOS>>,$<NOT:$<BOOL:${DIRECT_TO_DISPLAY}>>>:glfw>)
+    target_compile_features(framework_module PUBLIC cxx_std_20)
+    set_target_properties(framework_module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        POSITION_INDEPENDENT_CODE ON
+        FOLDER "Framework/Modules")
 endif()

@@ -17,13 +17,17 @@
 
 #pragma once
 
-#include <memory>
-#include <string>
-#include <typeinfo>
-#include <unordered_map>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <memory>
+#	include <string>
+#	include <typeinfo>
+#	include <unordered_map>
+#	include <vector>
+#endif
 
-#include "common/glm_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/glm_common.h"
+#endif
 
 #include "scene_graph/component.h"
 
@@ -73,4 +77,21 @@ class Material : public Component
 };
 
 }        // namespace sg
+
+inline const std::string to_string(sg::AlphaMode mode)
+{
+	if (mode == sg::AlphaMode::Blend)
+	{
+		return "Blend";
+	}
+	else if (mode == sg::AlphaMode::Mask)
+	{
+		return "Mask";
+	}
+	else if (mode == sg::AlphaMode::Opaque)
+	{
+		return "Opaque";
+	}
+	return "Unkown";
+}
 }        // namespace vkb

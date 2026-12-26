@@ -1,6 +1,6 @@
-/* Copyright (c) 2020-2025, Arm Limited and Contributors
- * Copyright (c) 2023-2025, Mobica Limited
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2020-2026, Arm Limited and Contributors
+ * Copyright (c) 2023-2026, Mobica Limited
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,13 +18,17 @@
  */
 #pragma once
 
-#include <cassert>
-#include <deque>
-#include <string>
-#include <typeindex>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <cassert>
+#	include <deque>
+#	include <string>
+#	include <typeindex>
+#	include <vector>
+#endif
 
-#include "common/tags.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/tags.h"
+#endif
 #include "gui.h"
 
 namespace vkb
@@ -32,12 +36,14 @@ namespace vkb
 class Platform;
 class Plugin;
 
+#ifndef VKB_MODULE_PURVIEW
 namespace rendering
 {
 template <vkb::BindingType bindingType>
 class RenderContext;
 using RenderContextC = RenderContext<vkb::BindingType::C>;
 }        // namespace rendering
+#endif
 
 /**
  * @brief Tags are used to define a plugins behaviour. This is useful to dictate which plugins will work together
@@ -154,6 +160,14 @@ class Plugin
 	 * @param drawer The object that is responsible for drawing the overlay
 	 */
 	virtual void on_update_ui_overlay(vkb::Drawer &drawer) = 0;
+
+	/**
+	 * @brief Return true if the platform should exit without pausing on error
+	 */
+	virtual bool should_force_close() const
+	{
+		return false;
+	}
 
 	const std::string &get_name() const;
 	const std::string &get_description() const;

@@ -20,7 +20,9 @@
 #include "core/command_buffer.h"
 #include "render_context.h"
 #include "render_target.h"
-#include <functional>
+#ifndef VKB_MODULE_PURVIEW
+#	include <functional>
+#endif
 
 namespace vkb
 {

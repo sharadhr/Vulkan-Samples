@@ -17,7 +17,9 @@
 
 #pragma once
 
-#include "common/glm_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/glm_common.h"
+#endif
 
 #include "scene_graph/components/camera.h"
 

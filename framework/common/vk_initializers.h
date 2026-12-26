@@ -18,8 +18,10 @@
 
 #pragma once
 
-#include "volk.h"
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include "volk.h"
+#	include <vector>
+#endif
 
 namespace vkb
 {

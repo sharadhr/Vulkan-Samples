@@ -18,8 +18,10 @@
 #pragma once
 
 #include "resource_record.h"
-#include <functional>
-#include <sstream>
+#ifndef VKB_MODULE_PURVIEW
+#	include <functional>
+#	include <sstream>
+#endif
 
 namespace vkb
 {

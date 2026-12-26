@@ -16,24 +16,21 @@
  * limitations under the License.
  */
 
-#include "platform.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "platform.h"
 
-#include <algorithm>
-#include <ctime>
-#include <iostream>
-#include <mutex>
-#include <vector>
+#	include <algorithm>
+#	include <ctime>
+#	include <iostream>
+#	include <mutex>
+#	include <vector>
 
-#include <fmt/format.h>
-#include <spdlog/async_logger.h>
-#include <spdlog/details/thread_pool.h>
-#include <spdlog/sinks/basic_file_sink.h>
-#include <spdlog/sinks/stdout_color_sinks.h>
+#	include <fmt/format.h>
 
-#include "core/util/logging.hpp"
-#include "force_close/force_close.h"
-#include "platform/plugins/plugin.h"
-#include "vulkan_sample.h"
+#	include "core/util/logging.hpp"
+#	include "platform/plugins/plugin.h"
+#	include "vulkan_sample.h"
+#endif
 
 namespace vkb
 {
@@ -49,18 +46,7 @@ ExitCode Platform::initialize(const std::vector<Plugin *> &plugins_)
 {
 	plugins = plugins_;
 
-	auto sinks = get_platform_sinks();
-
-	auto logger = std::make_shared<spdlog::logger>("logger", sinks.begin(), sinks.end());
-
-#ifdef VKB_DEBUG
-	logger->set_level(spdlog::level::debug);
-#else
-	logger->set_level(spdlog::level::info);
-#endif
-
-	logger->set_pattern(LOGGER_FORMAT);
-	spdlog::set_default_logger(logger);
+	configure_logging();
 
 	LOGI("Logger initialized");
 
@@ -359,13 +345,16 @@ void Platform::terminate(ExitCode code)
 	active_app.reset();
 	window.reset();
 
-	spdlog::drop_all();
+	vkb::logging::shutdown();
 
 	on_platform_close();
 
 #ifdef PLATFORM__WINDOWS
-	// Halt on all unsuccessful exit codes unless ForceClose is in use
-	if (code != ExitCode::Success && !using_plugin<::plugins::ForceClose>())
+	// Halt on all unsuccessful exit codes unless a plugin requests force-close
+	bool force_close = std::any_of(active_plugins.begin(), active_plugins.end(), [](const Plugin *plugin) {
+		return plugin->should_force_close();
+	});
+	if (code != ExitCode::Success && !force_close)
 	{
 		std::cout << "Press return to continue";
 		std::cin.get();
@@ -445,11 +434,13 @@ void Platform::set_last_error(const std::string &error)
 	last_error = error;
 }
 
-std::vector<spdlog::sink_ptr> Platform::get_platform_sinks()
+void Platform::configure_logging()
 {
-	std::vector<spdlog::sink_ptr> sinks;
-	sinks.push_back(std::make_shared<spdlog::sinks::stdout_color_sink_mt>());
-	return sinks;
+#ifdef VKB_DEBUG
+	vkb::logging::init_default(vkb::logging::Level::Debug, LOGGER_FORMAT);
+#else
+	vkb::logging::init_default(vkb::logging::Level::Info, LOGGER_FORMAT);
+#endif
 }
 
 bool Platform::app_requested()

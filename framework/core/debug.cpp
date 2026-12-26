@@ -15,13 +15,15 @@
  * limitations under the License.
  */
 
-#include "debug.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "debug.h"
 
-#include "core/command_buffer.h"
-#include "core/device.h"
+#	include "core/command_buffer.h"
+#	include "core/device.h"
 
-#include <glm/gtc/type_ptr.hpp>
-#include <unordered_map>
+#	include <glm/gtc/type_ptr.hpp>
+#	include <unordered_map>
+#endif
 
 namespace vkb
 {

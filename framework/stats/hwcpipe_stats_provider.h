@@ -18,20 +18,26 @@
 
 #pragma once
 
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 
-#include "core/util/error.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "core/util/error.hpp"
+#endif
 #include "stats_provider.h"
 
 VKBP_DISABLE_WARNINGS()
-#include <device/product_id.hpp>
-#include <hwcpipe/counter_database.hpp>
-#include <hwcpipe/gpu.hpp>
-#include <hwcpipe/sampler.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <device/product_id.hpp>
+#	include <hwcpipe/counter_database.hpp>
+#	include <hwcpipe/gpu.hpp>
+#	include <hwcpipe/sampler.hpp>
 
-#include <iomanip>
+#	include <iomanip>
 
-#include <unistd.h>
+#	include <unistd.h>
+#endif
 VKBP_ENABLE_WARNINGS()
 
 namespace vkb

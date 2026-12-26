@@ -15,8 +15,10 @@
  * limitations under the License.
  */
 
-#include "ktx_common.h"
-#include <stdexcept>
+#ifndef VKB_MODULE_PURVIEW
+#	include "ktx_common.h"
+#	include <stdexcept>
+#endif
 
 namespace vkb
 {

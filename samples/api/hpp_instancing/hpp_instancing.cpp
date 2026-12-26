@@ -19,11 +19,26 @@
  * Instanced mesh rendering, uses a separate vertex buffer for instanced data, using vulkan.hpp
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "hpp_instancing.h"
 
-#include <benchmark_mode/benchmark_mode.h>
-#include <random>
+#ifndef VKB_USE_CXX_MODULES
+#	include <random>
 
+#endif
 HPPInstancing::HPPInstancing()
 {
 	title = "HPP instanced mesh rendering";

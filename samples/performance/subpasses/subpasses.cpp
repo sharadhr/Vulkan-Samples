@@ -15,18 +15,34 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "subpasses.h"
 
-#include "common/vk_common.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
 
-#include "gui.h"
-#include "rendering/pipeline_state.h"
-#include "rendering/render_context.h"
-#include "rendering/render_pipeline.h"
-#include "rendering/subpasses/geometry_subpass.h"
-#include "rendering/subpasses/lighting_subpass.h"
-#include "scene_graph/node.h"
+#	include "gui.h"
+#	include "rendering/pipeline_state.h"
+#	include "rendering/render_context.h"
+#	include "rendering/render_pipeline.h"
+#	include "rendering/subpasses/geometry_subpass.h"
+#	include "rendering/subpasses/lighting_subpass.h"
+#	include "scene_graph/node.h"
 
+#endif
 Subpasses::Subpasses()
 {
 	auto &config = get_configuration();

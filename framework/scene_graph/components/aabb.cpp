@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2024, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "aabb.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "aabb.h"
 
-#include "core/util/logging.hpp"
+#	include "core/util/logging.hpp"
+#endif
 
 namespace vkb
 {

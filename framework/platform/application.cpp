@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
-#include "application.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "application.h"
 
-#include "core/util/logging.hpp"
-#include "platform/window.h"
+#	include "core/util/logging.hpp"
+#	include "platform/window.h"
+#endif
 
 namespace vkb
 {

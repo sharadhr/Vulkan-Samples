@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2022-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,8 +17,10 @@
 
 #pragma once
 
-#include <fence_pool.h>
-#include <vulkan/vulkan.hpp>
+#include "fence_pool.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

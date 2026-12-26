@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -19,9 +19,21 @@
  * Instanced mesh rendering, uses a separate vertex buffer for instanced data
  */
 
-#include "instancing.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
-#include "benchmark_mode/benchmark_mode.h"
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "instancing.h"
 
 Instancing::Instancing()
 {

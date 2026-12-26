@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "postprocessing_pass.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "postprocessing_pass.h"
 
-#include "postprocessing_pipeline.h"
+#	include "postprocessing_pipeline.h"
+#endif
 
 namespace vkb
 {

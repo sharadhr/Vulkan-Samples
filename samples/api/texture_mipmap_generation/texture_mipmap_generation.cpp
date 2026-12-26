@@ -19,6 +19,21 @@
  * Runtime mip map generation
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "texture_mipmap_generation.h"
 
 TextureMipMapGeneration::TextureMipMapGeneration()

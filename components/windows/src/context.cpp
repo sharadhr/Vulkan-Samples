@@ -1,4 +1,4 @@
-/* Copyright (c) 2023, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,11 +15,13 @@
  * limitations under the License.
  */
 
-#include "windows/context.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "windows/context.hpp"
 
-#include <Windows.h>
-#include <cassert>
-#include <stdexcept>
+#	include <Windows.h>
+#	include <cassert>
+#	include <stdexcept>
+#endif
 
 namespace vkb
 {

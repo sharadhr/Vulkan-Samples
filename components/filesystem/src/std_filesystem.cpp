@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, Thomas Atkinson
+/* Copyright (c) 2024-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,12 +15,14 @@
  * limitations under the License.
  */
 
-#include "std_filesystem.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "std_filesystem.hpp"
 
-#include <core/util/logging.hpp>
+#	include <core/util/logging.hpp>
 
-#include <filesystem>
-#include <fstream>
+#	include <filesystem>
+#	include <fstream>
+#endif
 
 namespace vkb
 {
@@ -85,7 +87,7 @@ bool StdFileSystem::create_directory(const Path &path)
 	return !ec;
 }
 
-std::vector<uint8_t> StdFileSystem::read_chunk(const Path &path, size_t offset, size_t count)
+std::vector<std::uint8_t> StdFileSystem::read_chunk(const Path &path, std::size_t offset, std::size_t count)
 {
 	std::ifstream file{path, std::ios::binary | std::ios::ate};
 
@@ -103,13 +105,13 @@ std::vector<uint8_t> StdFileSystem::read_chunk(const Path &path, size_t offset, 
 
 	// read file contents
 	file.seekg(offset, std::ios::beg);
-	std::vector<uint8_t> data(count);
+	std::vector<std::uint8_t> data(count);
 	file.read(reinterpret_cast<char *>(data.data()), count);
 
 	return data;
 }
 
-void StdFileSystem::write_file(const Path &path, const std::vector<uint8_t> &data)
+void StdFileSystem::write_file(const Path &path, const std::vector<std::uint8_t> &data)
 {
 	// create directory if it doesn't exist
 	auto parent = path.parent_path();

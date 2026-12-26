@@ -154,22 +154,57 @@ function(add_project)
         source_group("\\Shaders\\spvasm" FILES ${TARGET_SHADERS_SPVASM})
     endif()
 
+    # Headers go into file sets: the sample's main header is public (the generated apps.cpp includes it), its other
+    # headers are private. Headers of third-party code outside samples/ stay plain sources.
+    list(REMOVE_DUPLICATES TARGET_FILES)
+    set(SAMPLES_DIR ${CMAKE_SOURCE_DIR}/samples)
+    set(SOURCE_FILES)
+    set(PRIVATE_HEADERS)
+    foreach(FILE IN LISTS TARGET_FILES)
+        cmake_path(ABSOLUTE_PATH FILE NORMALIZE OUTPUT_VARIABLE FILE_PATH)
+        cmake_path(IS_PREFIX SAMPLES_DIR "${FILE_PATH}" NORMALIZE IN_SAMPLES_DIR)
+        if(FILE STREQUAL "${TARGET_ID}.h")
+            continue()
+        elseif(FILE MATCHES "\\.(h|hpp|inl)$" AND IN_SAMPLES_DIR)
+            list(APPEND PRIVATE_HEADERS ${FILE_PATH})
+        else()
+            list(APPEND SOURCE_FILES ${FILE})
+        endif()
+    endforeach()
+
 if(${TARGET_TYPE} STREQUAL "Sample")
-    add_library(${PROJECT_NAME} STATIC ${TARGET_FILES} ${SHADERS_GLSL} ${SHADERS_HLSL} ${SHADERS_SLANG} ${SHADERS_SPVASM})
+    add_library(${PROJECT_NAME} STATIC ${SOURCE_FILES} ${SHADERS_GLSL} ${SHADERS_HLSL} ${SHADERS_SLANG} ${SHADERS_SPVASM})
 elseif(${TARGET_TYPE} STREQUAL "Test")
-    add_library(${PROJECT_NAME} STATIC ${TARGET_FILES} ${SHADERS_GLSL} ${SHADERS_HLSL} ${SHADERS_SLANG} ${SHADERS_SPVASM})
+    add_library(${PROJECT_NAME} STATIC ${SOURCE_FILES} ${SHADERS_GLSL} ${SHADERS_HLSL} ${SHADERS_SLANG} ${SHADERS_SPVASM})
 endif()
-    set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES}
+        POSITION_INDEPENDENT_CODE ON)
 
     # reuse the framework's precompiled header instead of parsing vulkan.hpp/glm/spdlog again in every sample
     # (a PCH can only be reused when the language flags match, e.g. samples that set CMAKE_CXX_EXTENSIONS OFF cannot)
-    if(VKB_USE_PCH AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
+    if(VKB_USE_PCH AND NOT VKB_BUILD_CXX_MODULES AND (NOT DEFINED CMAKE_CXX_EXTENSIONS OR CMAKE_CXX_EXTENSIONS))
         target_precompile_headers(${PROJECT_NAME} REUSE_FROM framework)
     endif()
 
-    # # inherit include directories from framework target
-    target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
-    target_link_libraries(${PROJECT_NAME} PRIVATE framework)
+    # based at samples/, as consumers (the generated apps.cpp) include it as <category>/<id>/<id>.h
+    target_sources(${PROJECT_NAME} PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${SAMPLES_DIR}
+        FILES
+            ${TARGET_ID}.h)
+    if(PRIVATE_HEADERS)
+        target_sources(${PROJECT_NAME} PRIVATE
+            FILE_SET private_headers
+            TYPE HEADERS
+            BASE_DIRS
+                ${SAMPLES_DIR}
+            FILES
+                ${PRIVATE_HEADERS})
+    endif()
+    target_link_libraries(${PROJECT_NAME} PRIVATE
+        $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,framework_module,framework>)
     # a few samples use plugin headers (e.g. benchmark_mode); one directory, not propagated to consumers
     target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_SOURCE_DIR}/app/plugins)
 

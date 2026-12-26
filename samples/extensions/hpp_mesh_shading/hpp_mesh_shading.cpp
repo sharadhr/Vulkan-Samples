@@ -20,6 +20,20 @@
  * There is only a mesh shader and a fragment shader. The mesh shader creates the vertices for a single triangle.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "hpp_mesh_shading.h"
 
 HPPMeshShading::HPPMeshShading()

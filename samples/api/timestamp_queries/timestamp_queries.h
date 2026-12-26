@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, Sascha Willems
+/* Copyright (c) 2022-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -21,8 +21,10 @@
 
 #pragma once
 
-#include "api_vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
 
+#endif
 class TimestampQueries : public ApiVulkanSample
 {
   public:

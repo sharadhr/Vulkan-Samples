@@ -15,13 +15,15 @@
  * limitations under the License.
  */
 
-#include "heightmap.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "heightmap.h"
 
-#include <cstring>
+#	include <cstring>
 
-#include "common/glm_common.h"
+#	include "common/glm_common.h"
 
-#include "filesystem/legacy.h"
+#	include "filesystem/legacy.h"
+#endif
 
 namespace vkb
 {

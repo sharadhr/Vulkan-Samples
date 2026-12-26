@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2024, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include <string>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
 
-#include <core/platform/context.hpp>
+#	include <core/platform/context.hpp>
+#endif
 
 namespace vkb
 {

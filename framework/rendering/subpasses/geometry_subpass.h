@@ -18,24 +18,44 @@
 
 #pragma once
 
-#include "core/command_buffer.h"
-#include "rendering/render_context.h"
-#include "rendering/subpass.h"
-#include "scene_graph/components/aabb.h"
-#include "scene_graph/components/hpp_mesh.h"
-#include "scene_graph/components/image.h"
-#include "scene_graph/components/pbr_material.h"
-#include "scene_graph/components/sub_mesh.h"
-#include "scene_graph/scene.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "core/command_buffer.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "rendering/render_context.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "rendering/subpass.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/aabb.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/hpp_mesh.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/image.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/pbr_material.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/sub_mesh.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/scene.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace sg
 {
 class Mesh;
 class Node;
 class Camera;
 }        // namespace sg
+#endif
 
 /**
  * @brief Global uniform structure for base shader
@@ -61,23 +81,6 @@ namespace rendering
 {
 namespace subpasses
 {
-namespace
-{
-// type trait to get the default value for request_command_buffer
-template <typename T>
-struct DefaultFrontFaceTypeValue;
-template <>
-struct DefaultFrontFaceTypeValue<vk::FrontFace>
-{
-	static constexpr vk::FrontFace value = vk::FrontFace::eCounterClockwise;
-};
-template <>
-struct DefaultFrontFaceTypeValue<VkFrontFace>
-{
-	static constexpr VkFrontFace value = VK_FRONT_FACE_COUNTER_CLOCKWISE;
-};
-}        // namespace
-
 /**
  * @brief This subpass is responsible for rendering a Scene
  */
@@ -121,8 +124,21 @@ class GeometrySubpass : public vkb::rendering::Subpass<bindingType>
 	 */
 	void set_thread_index(uint32_t index);
 
+  private:
+	static constexpr FrontFaceType default_front_face()
+	{
+		if constexpr (bindingType == vkb::BindingType::Cpp)
+		{
+			return vk::FrontFace::eCounterClockwise;
+		}
+		else
+		{
+			return VK_FRONT_FACE_COUNTER_CLOCKWISE;
+		}
+	}
+
   protected:
-	void                                                   draw_submesh(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh, FrontFaceType front_face = DefaultFrontFaceTypeValue<FrontFaceType>::value);
+	void                                                   draw_submesh(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh, FrontFaceType front_face = default_front_face());
 	virtual void                                           draw_submesh_command(vkb::core::CommandBuffer<bindingType> &command_buffer, SubMeshType &sub_mesh);
 	vkb::sg::Camera const                                 &get_camera() const;
 	std::vector<MeshType *> const                         &get_meshes() const;

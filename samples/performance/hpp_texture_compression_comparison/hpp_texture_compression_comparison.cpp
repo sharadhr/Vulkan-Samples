@@ -16,10 +16,27 @@
  * limitations under the License.
  */
 
-#include "hpp_texture_compression_comparison.h"
-#include "core/hpp_queue.h"
-#include "rendering/subpasses/forward_subpass.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+#	include <ktx.h>
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "hpp_texture_compression_comparison.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "core/hpp_queue.h"
+#	include "rendering/subpasses/forward_subpass.h"
+
+#endif
 namespace
 {
 constexpr std::array<const char *, 19> error_codes = {
@@ -280,7 +297,7 @@ void HPPTextureCompressionComparison::prepare_gui()
 	for (auto &tc : texture_compression_data)
 	{
 		tc.is_supported = is_texture_format_supported(tc, device_features);
-		tc.gui_name     = fmt::format(FMT_STRING("{:s} {:s}"), tc.short_name, tc.is_supported ? "" : "(not supported)");
+		tc.gui_name     = fmt::format("{:s} {:s}", tc.short_name, tc.is_supported ? "" : "(not supported)");
 	}
 }
 

@@ -1,5 +1,5 @@
-/* Copyright (c) 2024-2025, Google
- * Copyright (c) 2024-2025, NVIDIA
+/* Copyright (c) 2024-2026, Google
+ * Copyright (c) 2024-2026, NVIDIA
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,8 +18,10 @@
 
 #pragma once
 
-#include "hpp_api_vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "hpp_api_vulkan_sample.h"
 
+#endif
 class HPPOITDepthPeeling : public HPPApiVulkanSample
 {
   public:

@@ -17,10 +17,14 @@
 
 #pragma once
 
-#include "common/glm_common.h"
-#include "glm/gtx/quaternion.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/glm_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "glm/gtx/quaternion.hpp"
 
-#include "filesystem/legacy.h"
+#	include "filesystem/legacy.h"
+#endif
 #include "rendering/pipeline_state.h"
 #include "rendering/render_context.h"
 #include "scene_graph/components/light.h"

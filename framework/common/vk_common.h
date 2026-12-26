@@ -19,19 +19,21 @@
 
 #pragma once
 
-#include <cstdio>
-#include <map>
-#include <sstream>
-#include <string>
-#include <unordered_map>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <cstdio>
+#	include <map>
+#	include <sstream>
+#	include <string>
+#	include <unordered_map>
+#	include <vector>
 
-#include <vk_mem_alloc.h>
-#include <volk.h>
+#	include <volk.h>
+#endif
 
-#define VK_FLAGS_NONE 0        // Custom define for better code readability
-
-#define DEFAULT_FENCE_TIMEOUT 100000000000        // Default fence timeout in nanoseconds
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vkb_macros.h"
+#	include <vk_mem_alloc.h>
+#endif
 
 template <class T>
 using ShaderStageMap = std::map<VkShaderStageFlagBits, T>;

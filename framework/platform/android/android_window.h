@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2025, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,10 +17,16 @@
 
 #pragma once
 
-#include <game-activity/native_app_glue/android_native_app_glue.h>
+#ifndef VKB_MODULE_PURVIEW
+#	include <game-activity/native_app_glue/android_native_app_glue.h>
+#endif
 
-#include "common/vk_common.h"
-#include "platform/window.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "platform/window.h"
+#endif
 
 namespace vkb
 {

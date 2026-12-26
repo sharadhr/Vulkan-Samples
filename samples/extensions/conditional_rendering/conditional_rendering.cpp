@@ -19,13 +19,29 @@
  * Using VK_EXT_conditional_rendering, which executes or discards draw commands based on values sourced from a buffer
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "conditional_rendering.h"
 
-#include "gltf_loader.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include "scene_graph/components/sub_mesh.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "gltf_loader.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include "scene_graph/components/sub_mesh.h"
 
+#endif
 ConditionalRendering::ConditionalRendering()
 {
 	title = "Conditional rendering";
@@ -104,7 +120,7 @@ void ConditionalRendering::build_command_buffers()
 			// Pass data for the current node via push commands
 			auto node_material            = dynamic_cast<const vkb::sg::PBRMaterial *>(node.sub_mesh->get_material());
 			push_const_block.model_matrix = node.node->get_transform().get_world_matrix();
-			push_const_block.color        = glm::vec4(node_material->base_color_factor.rgb, 1.0f);
+			push_const_block.color        = glm::vec4(glm::vec3(node_material->base_color_factor), 1.0f);
 			vkCmdPushConstants(draw_cmd_buffers[i], pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(push_const_block), &push_const_block);
 
 			VkDeviceSize offsets[1] = {0};

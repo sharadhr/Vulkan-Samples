@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2025, Huawei Technologies Co., Ltd.
+# Copyright (c) 2024-2026, Huawei Technologies Co., Ltd.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -13,8 +13,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
-set(CMAKE_CXX_EXTENSIONS OFF)
 
 get_filename_component(FOLDER_NAME ${CMAKE_CURRENT_LIST_DIR} NAME)
 get_filename_component(PARENT_DIR ${CMAKE_CURRENT_LIST_DIR} PATH)
@@ -35,7 +33,3 @@ add_sample(
     SHADER_FILES_SLANG
         "hello_triangle_1_3/slang/triangle.vert.slang"
         "hello_triangle_1_3/slang/triangle.frag.slang")
-
-if(${VKB_${FOLDER_NAME}})
-    target_compile_definitions(${FOLDER_NAME} PUBLIC VULKAN_HPP_DISPATCH_LOADER_DYNAMIC=1)
-endif()

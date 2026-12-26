@@ -17,8 +17,12 @@
 
 #pragma once
 
-#include "common/helpers.h"
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/helpers.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "core/swapchain.h"
 
 namespace vkb

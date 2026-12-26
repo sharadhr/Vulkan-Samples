@@ -1,4 +1,4 @@
-/* Copyright (c) 2024-2025, Google
+/* Copyright (c) 2024-2026, Google
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,10 +17,12 @@
 
 #pragma once
 
-#include "api_vulkan_sample.h"
-#include "rendering/render_pipeline.h"
-#include "scene_graph/components/camera.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
+#	include "rendering/render_pipeline.h"
+#	include "scene_graph/components/camera.h"
 
+#endif
 class OITDepthPeeling : public ApiVulkanSample
 {
   public:

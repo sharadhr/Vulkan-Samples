@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Sascha Willems
+/* Copyright (c) 2019-2026, Sascha Willems
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -26,9 +26,21 @@
  * offset used to pass data from the single uniform buffer to the connected shader binding point.
  */
 
-#include "dynamic_uniform_buffers.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
-#include "benchmark_mode/benchmark_mode.h"
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "dynamic_uniform_buffers.h"
 
 DynamicUniformBuffers::DynamicUniformBuffers()
 {

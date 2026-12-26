@@ -17,26 +17,33 @@
 
 #pragma once
 
-#include <algorithm>
-#include <array>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <fstream>
-#include <functional>
-#include <iterator>
-#include <map>
-#include <memory>
-#include <queue>
-#include <set>
-#include <sstream>
-#include <string>
-#include <unordered_map>
-#include <unordered_set>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <algorithm>
+#	include <array>
+#	include <cstdio>
+#	include <cstdlib>
+#	include <cstring>
+#	include <fstream>
+#	include <functional>
+#	include <iterator>
+#	include <map>
+#	include <memory>
+#	include <queue>
+#	include <set>
+#	include <sstream>
+#	include <string>
+#	include <unordered_map>
+#	include <unordered_set>
+#	include <vector>
+#endif
 
+#ifndef VKB_MODULE_PURVIEW
+#	include "core/util/hash.hpp"
+#endif
 #include "common/glm_common.h"
-#include <glm/gtx/hash.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <glm/gtx/hash.hpp>
+#endif
 
 namespace vkb
 {
@@ -170,17 +177,6 @@ inline void write(std::ostringstream &os, const T &first_arg, const Args &...arg
 	write(os, first_arg);
 
 	write(os, args...);
-}
-
-/**
- * @brief Helper function to combine a given hash
- *        with a generated hash for the input param.
- */
-template <class T>
-inline void hash_combine(size_t &seed, const T &v)
-{
-	std::hash<T> hasher;
-	glm::detail::hash_combine(seed, hasher(v));
 }
 
 /**

@@ -17,8 +17,10 @@
 
 #pragma once
 
-#include <string>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
+#	include <vector>
+#endif
 
 #include "platform/app_info.h"
 

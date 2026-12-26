@@ -17,9 +17,15 @@
 
 #pragma once
 
-#include "common/glm_common.h"
-#include "common/vk_common.h"
-#include <cassert>
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/glm_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include <cassert>
+#endif
 
 namespace vkb
 {

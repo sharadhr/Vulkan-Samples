@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "sampler.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "sampler.h"
 
-#include "device.h"
+#	include "device.h"
+#endif
 
 namespace vkb
 {

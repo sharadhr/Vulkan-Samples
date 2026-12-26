@@ -18,12 +18,18 @@
 
 #pragma once
 
-#include "common/hpp_vk_common.h"
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/hpp_vk_common.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "core/command_buffer.h"
 #include "rendering/render_target.h"
 #include "rendering/subpass.h"
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

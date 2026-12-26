@@ -15,13 +15,37 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#ifdef VKB_USE_CXX_MODULES
+#	include <glad/glad.h>
+#	ifdef VK_USE_PLATFORM_ANDROID_KHR
+#		include <EGL/egl.h>
+#		include <EGL/eglext.h>
+#	else
+#		include <GLFW/glfw3.h>
+#		include <GLFW/glfw3native.h>
+#	endif
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "offscreen_context.h"
 
-#include <string>
-#include <vector>
+#ifndef VKB_USE_CXX_MODULES
+#	include <string>
+#	include <vector>
 
-#include "common/vulkan_exception.h"
-#include "core/util/logging.hpp"
+#	include "common/vulkan_exception.h"
+#	include "core/util/logging.hpp"
+#endif
 
 void APIENTRY debug_message_callback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar *message, const void *user_param)
 {

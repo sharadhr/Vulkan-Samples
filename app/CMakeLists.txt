@@ -15,20 +15,14 @@
 # limitations under the License.
 #
 
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.28...4.5)
 include(android_package)
 
 # create sample app project
 project(vulkan_samples LANGUAGES C CXX)
 
-if(IOS AND CMAKE_VERSION VERSION_LESS 3.20)
-    message(FATAL_ERROR "Configuring iOS apps requires a minimum CMake version of 3.20")
-elseif(APPLE AND NOT IOS AND CMAKE_VERSION VERSION_LESS 3.17)
-    message(FATAL_ERROR "Configuring Xcode for macOS requires a minimum CMake version of 3.17")
-endif()
-
-add_subdirectory(plugins)
 add_subdirectory(apps)
+add_subdirectory(plugins)
 
 set(SRC
     main.cpp
@@ -48,19 +42,30 @@ elseif(IOS)
 	list(REMOVE_AT SRC 0)
 	list(APPEND SRC
 			${CMAKE_CURRENT_SOURCE_DIR}/ios/main.mm
-			${CMAKE_CURRENT_SOURCE_DIR}/ios/AppDelegate.h
 			${CMAKE_CURRENT_SOURCE_DIR}/ios/AppDelegate.m
-			${CMAKE_CURRENT_SOURCE_DIR}/ios/SceneDelegate.h
 			${CMAKE_CURRENT_SOURCE_DIR}/ios/SceneDelegate.m
-			${CMAKE_CURRENT_SOURCE_DIR}/ios/ViewController.h
 			${CMAKE_CURRENT_SOURCE_DIR}/ios/ViewController.mm
 	)
     add_executable(${PROJECT_NAME} MACOSX_BUNDLE ${SRC})
+    target_sources(${PROJECT_NAME} PRIVATE
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${CMAKE_CURRENT_SOURCE_DIR}/ios
+        FILES
+            ${CMAKE_CURRENT_SOURCE_DIR}/ios/AppDelegate.h
+            ${CMAKE_CURRENT_SOURCE_DIR}/ios/SceneDelegate.h
+            ${CMAKE_CURRENT_SOURCE_DIR}/ios/ViewController.h)
 else()
     add_executable(${PROJECT_NAME} WIN32 ${SRC})
 endif()
 
-target_link_libraries(${PROJECT_NAME} PRIVATE vkb__core vkb__filesystem apps plugins)
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES})
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__core_module,vkb__core>
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,vkb__filesystem_module,vkb__filesystem>
+    apps
+    $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,plugins_module,plugins>)
 
 # Create android project
 if(ANDROID)

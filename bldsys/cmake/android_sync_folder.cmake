@@ -1,5 +1,5 @@
 #[[
- Copyright (c) 2019-2024, Arm Limited and Contributors
+ Copyright (c) 2019-2026, Arm Limited and Contributors
 
  SPDX-License-Identifier: Apache-2.0
 
@@ -38,7 +38,9 @@ execute_process(
   COMMAND
   ${ADB_COMMAND})
 
-set(ADB_COMMAND ${ADB_EXECUTABLE} push --sync ${FOLDER_DIR} ${TEMP_DIR})
+set(ADB_COMMAND ${ADB_EXECUTABLE} push --sync
+    ${FOLDER_DIR}
+    ${TEMP_DIR})
 
 execute_process(
   COMMAND

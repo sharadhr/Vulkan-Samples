@@ -17,16 +17,8 @@
 
 #pragma once
 
-#include "common/helpers.h"
-#include <stdexcept>
-
-/// @brief Helper macro to test the result of Vulkan calls which can return an error.
-#define VK_CHECK(x)                                                                    \
-	do                                                                                 \
-	{                                                                                  \
-		VkResult err = x;                                                              \
-		if (err)                                                                       \
-		{                                                                              \
-			throw std::runtime_error("Detected Vulkan error: " + vkb::to_string(err)); \
-		}                                                                              \
-	} while (0)
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/helpers.h"
+#	include "common/vkb_macros.h"
+#	include <stdexcept>
+#endif

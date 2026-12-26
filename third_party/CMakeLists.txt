@@ -17,39 +17,55 @@
 # limitations under the License.
 #
 
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.28...4.5)
 
 project(third_party LANGUAGES C CXX)
 
 # glm
 add_library(glm INTERFACE)
 set(GLM_DIR ${CMAKE_CURRENT_SOURCE_DIR}/glm)
-target_sources(glm INTERFACE ${GLM_DIR}/glm/glm.hpp)
-target_include_directories(glm SYSTEM INTERFACE ${GLM_DIR})
+target_sources(glm INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${GLM_DIR}
+    FILES
+        ${GLM_DIR}/glm/glm.hpp)
+set_target_properties(glm PROPERTIES SYSTEM ON)
 
 target_compile_definitions(glm INTERFACE
     GLM_FORCE_SWIZZLE
     GLM_FORCE_RADIANS
     GLM_FORCE_CTOR_INIT
+    GLM_FORCE_DEPTH_ZERO_TO_ONE
     GLM_ENABLE_EXPERIMENTAL
 )
-if(NOT CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-    target_compile_definitions(glm INTERFACE GLM_FORCE_CXX14)
-endif()
 
 # tinygltf
 add_library(tinygltf INTERFACE)
 set(TINYGLTF_DIR ${CMAKE_CURRENT_SOURCE_DIR}/tinygltf)
-target_sources(tinygltf INTERFACE ${TINYGLTF_DIR}/tiny_gltf.h ${TINYGLTF_DIR}/json.hpp)
-target_include_directories(tinygltf SYSTEM INTERFACE ${TINYGLTF_DIR})
+target_sources(tinygltf INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${TINYGLTF_DIR}
+    FILES
+        ${TINYGLTF_DIR}/tiny_gltf.h
+        ${TINYGLTF_DIR}/json.hpp)
+set_target_properties(tinygltf PROPERTIES SYSTEM ON)
 
 # vulkan
 add_library(vulkan INTERFACE)
 set(VULKAN_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vulkan/include)
-target_sources(vulkan INTERFACE ${VULKAN_INCLUDE_DIR}/vulkan/vulkan.h)
-target_include_directories(vulkan SYSTEM INTERFACE ${VULKAN_INCLUDE_DIR})
+target_sources(vulkan INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${VULKAN_INCLUDE_DIR}
+    FILES
+        ${VULKAN_INCLUDE_DIR}/vulkan/vulkan.h)
+set_target_properties(vulkan PROPERTIES SYSTEM ON)
 
-target_compile_definitions(vulkan INTERFACE VK_NO_PROTOTYPES)
+target_compile_definitions(vulkan INTERFACE
+    VK_NO_PROTOTYPES
+    $<$<PLATFORM_ID:Android>:VULKAN_HPP_TYPESAFE_CONVERSION=1>)
 
 if(VKB_ENABLE_PORTABILITY)
     # When portability is enabled, must enable Vulkan beta extensions for access to VK_KHR_portability_subset
@@ -94,8 +110,17 @@ endif()
 # vma
 add_library(vma INTERFACE)
 set(VMA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vma/include)
-target_sources(vma INTERFACE ${VMA_DIR}/vk_mem_alloc.h)
-target_include_directories(vma SYSTEM INTERFACE ${VMA_DIR})
+set(VMA_HPP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/vma-hpp/include)
+target_sources(vma INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${VMA_DIR}
+        ${VMA_HPP_DIR}
+    FILES
+        ${VMA_DIR}/vk_mem_alloc.h
+        ${VMA_HPP_DIR}/vk_mem_alloc.hpp
+        ${VMA_HPP_DIR}/vk_mem_alloc_raii.hpp)
+set_target_properties(vma PROPERTIES SYSTEM ON)
 target_link_libraries(vma INTERFACE vulkan)
 
 # libktx
@@ -182,7 +207,19 @@ target_compile_definitions(ktx PUBLIC KTX_FEATURE_WRITE=0)
 target_compile_definitions(ktx PUBLIC BASISD_SUPPORT_KTX2_ZSTD=0)
 target_compile_definitions(ktx PUBLIC BASISU_NO_ITERATOR_DEBUG_LEVEL)
 
-target_include_directories(ktx SYSTEM PUBLIC ${KTX_INCLUDE_DIRS})
+target_sources(ktx PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${KTX_DIR}/include
+    FILES
+        ${KTX_DIR}/include/KHR/khr_df.h
+        ${KTX_DIR}/include/ktx.h
+        ${KTX_DIR}/include/ktxvulkan.h)
+set_target_properties(ktx PROPERTIES SYSTEM ON)
+# libktx's internal directories are nested, so they can't be file set base directories
+list(REMOVE_ITEM KTX_INCLUDE_DIRS ${KTX_DIR}/include)
+target_include_directories(ktx SYSTEM PRIVATE
+    ${KTX_INCLUDE_DIRS})
 
 target_link_libraries(ktx PUBLIC vulkan)
 
@@ -191,15 +228,19 @@ set_target_properties(ktx PROPERTIES FOLDER "ThirdParty" POSITION_INDEPENDENT_CO
 # volk
 set(VOLK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/volk")
 set(VOLK_FILES
-    "${VOLK_DIR}/volk.c"
-    "${VOLK_DIR}/volk.h")
+    "${VOLK_DIR}/volk.c")
 
 add_library(volk STATIC ${VOLK_FILES})
-set_target_properties(volk PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(volk PROPERTIES POSITION_INDEPENDENT_CODE ON SYSTEM ON)
+target_sources(volk PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${VOLK_DIR}
+    FILES
+        ${VOLK_DIR}/volk.h)
 
 target_link_libraries(volk PUBLIC vulkan)
 
-target_include_directories(volk SYSTEM PUBLIC ${VOLK_DIR})
 if (VKB_WSI_SELECTION STREQUAL XCB)
     target_include_directories(volk SYSTEM PUBLIC ${XCB_INCLUDE_DIRS})
 elseif (VKB_WSI_SELECTION STREQUAL XLIB)
@@ -217,19 +258,30 @@ set(IMGUI_FILES
     "${IMGUI_DIR}/imgui_demo.cpp"
     "${IMGUI_DIR}/imgui_draw.cpp"
     "${IMGUI_DIR}/imgui_tables.cpp"
-    "${IMGUI_DIR}/imgui_widgets.cpp"
-    "${IMGUI_DIR}/imconfig.h"
-    "${IMGUI_DIR}/imgui.h"
-    "${IMGUI_DIR}/imgui_internal.h"
-    "${IMGUI_DIR}/imstb_rectpack.h"
-    "${IMGUI_DIR}/imstb_textedit.h"
-    "${IMGUI_DIR}/imstb_truetype.h")
+    "${IMGUI_DIR}/imgui_widgets.cpp")
 
 add_library(imgui STATIC ${IMGUI_FILES})
+target_sources(imgui
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS
+            ${IMGUI_DIR}
+        FILES
+            ${IMGUI_DIR}/imconfig.h
+            ${IMGUI_DIR}/imgui.h
+            ${IMGUI_DIR}/imgui_macros.h
+    PRIVATE
+        FILE_SET private_headers
+        TYPE HEADERS
+        BASE_DIRS
+            ${IMGUI_DIR}
+        FILES
+            ${IMGUI_DIR}/imgui_internal.h
+            ${IMGUI_DIR}/imstb_rectpack.h
+            ${IMGUI_DIR}/imstb_textedit.h
+            ${IMGUI_DIR}/imstb_truetype.h)
 
-target_include_directories(imgui SYSTEM PUBLIC ${IMGUI_DIR})
-
-set_target_properties(imgui PROPERTIES FOLDER "ThirdParty" POSITION_INDEPENDENT_CODE ON)
+set_target_properties(imgui PROPERTIES FOLDER "ThirdParty" POSITION_INDEPENDENT_CODE ON SYSTEM ON)
 
 # spirv-cross
 # Only spirv-cross-glsl (and its core) is needed by the framework: don't build the CLI or the other backends by default
@@ -258,7 +310,11 @@ endif()
 
 # stb
 add_library(stb INTERFACE)
-target_include_directories(stb SYSTEM INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/stb")
+target_sources(stb INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${CMAKE_CURRENT_SOURCE_DIR}/stb)
+set_target_properties(stb PROPERTIES SYSTEM ON)
 
 # Allow the user to specify the ASTC architecture explicitly if building for a platform
 # other than the host architecture (i.e. x86 on an x64 CPU)
@@ -341,7 +397,7 @@ target_include_directories(${ASTC_RAW_TARGET} SYSTEM INTERFACE  ${ASTC_BINARY_DI
 if (MSVC)
   target_compile_definitions(${ASTC_RAW_TARGET} PRIVATE _CRT_SECURE_NO_WARNINGS)
   if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    target_compile_options(gtest PUBLIC -Wno-deprecated-declarations)
+    target_compile_options(${ASTC_RAW_TARGET} PRIVATE -Wno-deprecated-declarations)
   endif ()
 endif ()
 set_property(TARGET ${ASTC_RAW_TARGET} PROPERTY FOLDER "ThirdParty")
@@ -370,6 +426,8 @@ if(NOT ANDROID AND NOT IOS)
 endif()
 
 # fmt
+# fmt's own FMT_MODULE only detects single-config Ninja and Visual Studio, so define fmt-module ourselves below
+set(FMT_MODULE OFF)
 add_subdirectory(fmt)
 set_property(TARGET fmt PROPERTY FOLDER "ThirdParty")
 
@@ -381,8 +439,13 @@ set_property(TARGET spdlog PROPERTY FOLDER "ThirdParty")
 # OpenCL
 add_library(opencl INTERFACE)
 set(OPENCL_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/opencl)
-target_sources(opencl INTERFACE ${OPENCL_INCLUDE_DIR}/CL/opencl.h)
-target_include_directories(opencl SYSTEM INTERFACE ${OPENCL_INCLUDE_DIR})
+target_sources(opencl INTERFACE
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${OPENCL_INCLUDE_DIR}
+    FILES
+        ${OPENCL_INCLUDE_DIR}/CL/opencl.h)
+set_target_properties(opencl PROPERTIES SYSTEM ON)
 
 # Tracy
 if (VKB_PROFILING)
@@ -409,5 +472,157 @@ if(NOT IOS)
     set_target_properties(vgf_schema PROPERTIES FOLDER "ThirdParty")
     set_target_properties(vgf-utils PROPERTIES FOLDER "ThirdParty")
     set_target_properties(flatc PROPERTIES FOLDER "ThirdParty")
+endif()
+
+if(VKB_BUILD_CXX_MODULES)
+    # fmt-module (GMF-attached so classic #include <fmt/...> can coexist)
+    add_library(fmt-module STATIC)
+    target_sources(fmt-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${CMAKE_CURRENT_SOURCE_DIR}/fmt/src
+            FILES
+                ${CMAKE_CURRENT_SOURCE_DIR}/fmt/src/fmt.cc)
+    target_include_directories(fmt-module SYSTEM PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/fmt/include)
+    target_compile_definitions(fmt-module PRIVATE
+        FMT_IMPORT_STD
+        FMT_ATTACH_TO_GLOBAL_MODULE
+        $<$<BOOL:${MSVC}>:_CRT_SECURE_NO_WARNINGS>)
+    target_compile_options(fmt-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
+    set_target_properties(fmt-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # Header-only spdlog backed by fmt-module (avoids linking classic fmt alongside fmt-module)
+    find_package(Threads REQUIRED)
+    add_library(spdlog-fmt-module INTERFACE)
+    target_include_directories(spdlog-fmt-module SYSTEM INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/spdlog/include)
+    target_compile_definitions(spdlog-fmt-module INTERFACE
+        SPDLOG_FMT_EXTERNAL)
+    target_link_libraries(spdlog-fmt-module INTERFACE
+        fmt-module
+        Threads::Threads)
+
+    # glm-module (built directly; upstream CMake passes /Za)
+    add_library(glm-module STATIC)
+    target_sources(glm-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${GLM_DIR}
+            FILES
+                ${GLM_DIR}/glm/glm.cppm)
+    target_compile_definitions(glm-module PUBLIC
+        GLM_FORCE_SWIZZLE
+        GLM_FORCE_RADIANS
+        GLM_FORCE_CTOR_INIT
+        GLM_FORCE_DEPTH_ZERO_TO_ONE
+        GLM_ENABLE_EXPERIMENTAL
+        GLM_GTC_INLINE_NAMESPACE
+        GLM_EXT_INLINE_NAMESPACE
+        GLM_GTX_INLINE_NAMESPACE)
+    target_compile_options(glm-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
+    set_target_properties(glm-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # vulkan-module (from Vulkan-Headers 1.4.369)
+    add_library(vulkan-module STATIC)
+    target_sources(vulkan-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${VULKAN_INCLUDE_DIR}
+            FILES
+                ${VULKAN_INCLUDE_DIR}/vulkan/vulkan.cppm
+                ${VULKAN_INCLUDE_DIR}/vulkan/vulkan_video.cppm)
+    target_link_libraries(vulkan-module PUBLIC
+        vulkan)
+    target_compile_options(vulkan-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
+    set_target_properties(vulkan-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # vk_mem_alloc-module (VulkanMemoryAllocator-Hpp 3.5.0+1, C++20 target)
+    add_library(vk_mem_alloc-module STATIC)
+    target_sources(vk_mem_alloc-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${VMA_HPP_DIR}
+            FILES
+                ${VMA_HPP_DIR}/vk_mem_alloc.cppm)
+    target_link_libraries(vk_mem_alloc-module PUBLIC
+        vulkan-module
+        vma)
+    target_compile_options(vk_mem_alloc-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
+    set_target_properties(vk_mem_alloc-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # imgui-module (sharadhr/imgui@cxx-modules)
+    add_library(imgui-module STATIC)
+    target_sources(imgui-module
+        PUBLIC
+            FILE_SET CXX_MODULES
+            BASE_DIRS
+                ${IMGUI_DIR}
+            FILES
+                ${IMGUI_DIR}/imgui.cppm
+        PUBLIC
+            FILE_SET HEADERS
+            BASE_DIRS
+                ${IMGUI_DIR}
+            FILES
+                ${IMGUI_DIR}/imconfig.h
+                ${IMGUI_DIR}/imgui_macros.h)
+    target_compile_options(imgui-module
+        PUBLIC
+            ${VKB_MODULE_PUBLIC_OPTIONS}
+        PRIVATE
+            ${VKB_MODULE_THIRD_PARTY_OPTIONS})
+    set_target_properties(imgui-module PROPERTIES
+        CXX_SCAN_FOR_MODULES ON
+        SYSTEM ON
+        FOLDER "ThirdParty/Modules"
+        POSITION_INDEPENDENT_CODE ON)
+
+    # Bucket target to verify all third-party modules before Phase 2/3 cutovers
+    add_custom_target(vkb__third_party_modules)
+    add_dependencies(vkb__third_party_modules
+        fmt-module
+        glm-module
+        vulkan-module
+        vk_mem_alloc-module
+        imgui-module)
+    set_target_properties(vkb__third_party_modules PROPERTIES
+        FOLDER "CMake/CustomTargets")
 endif()
 

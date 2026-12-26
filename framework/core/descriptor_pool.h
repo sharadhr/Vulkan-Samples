@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,10 +17,16 @@
 
 #pragma once
 
-#include <unordered_map>
+#ifndef VKB_MODULE_PURVIEW
+#	include <unordered_map>
+#endif
 
-#include "common/helpers.h"
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/helpers.h"
+#endif
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 
 namespace vkb
 {

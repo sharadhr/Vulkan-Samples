@@ -18,14 +18,18 @@
 #pragma once
 
 #include "core/render_pass.h"
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace common
 {
 struct HPPLoadStoreInfo;
 }
+#endif
 
 namespace rendering
 {

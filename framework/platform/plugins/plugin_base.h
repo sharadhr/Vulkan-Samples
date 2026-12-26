@@ -18,20 +18,26 @@
  */
 #pragma once
 
-#include <fmt/format.h>
+#ifndef VKB_MODULE_PURVIEW
+#	include <fmt/format.h>
+#endif
 
-#include "common/tags.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/tags.h"
+#endif
 #include "platform/platform.h"
 #include "plugin.h"
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace rendering
 {
 template <vkb::BindingType bindingType>
 class RenderContext;
 using RenderContextC = RenderContext<vkb::BindingType::C>;
 }        // namespace rendering
+#endif
 
 /**
  * @brief PluginBase is the base class that plugins inherit from. The class enforces the use of tags when creating new plugins.

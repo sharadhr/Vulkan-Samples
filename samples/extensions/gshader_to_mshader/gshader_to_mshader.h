@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include "api_vulkan_sample.h"
-#include "gltf_loader.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
+#	include "gltf_loader.h"
 
+#endif
 class GshaderToMshader : public ApiVulkanSample
 {
   public:
