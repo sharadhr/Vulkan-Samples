@@ -51,9 +51,6 @@ if(VKB_BUILD_CXX_MODULES)
     set(APPS_MODULE_PREAMBLE [[module;
 
 #if defined(_WIN32)
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
 #include <windows.h>
 #endif
 #include "common/vkb_module_prelude.h"
@@ -105,7 +102,8 @@ set(SRC
 
 add_library(${PROJECT_NAME} STATIC ${SRC})
 set_target_properties(${PROJECT_NAME} PROPERTIES
-    CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES})
+    CXX_SCAN_FOR_MODULES ${VKB_BUILD_CXX_MODULES}
+    VKB_NEEDS_WIN32_USER ON)
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
     $<IF:$<BOOL:${VKB_BUILD_CXX_MODULES}>,framework_module,framework>)

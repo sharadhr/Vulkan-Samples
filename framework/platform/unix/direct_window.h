@@ -25,9 +25,7 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
-#endif
-#include "platform/platform.h"
-#ifndef VKB_MODULE_PURVIEW
+#	include "platform/platform.h"
 #	include "platform/window.h"
 #endif
 

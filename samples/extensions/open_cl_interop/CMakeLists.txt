@@ -1,4 +1,4 @@
-# Copyright (c) 2023-2025, Sascha Willems
+# Copyright (c) 2023-2026, Sascha Willems
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -44,4 +44,7 @@ if (NOT APPLE)
         SHADER_FILES_SLANG
             open_cl_interop/slang/texture_display.vert.slang
             open_cl_interop/slang/texture_display.frag.slang)
+    if(TARGET ${FOLDER_NAME})
+        set_target_properties(${FOLDER_NAME} PROPERTIES VKB_NEEDS_WIN32_USER ON)
+    endif()
 endif()

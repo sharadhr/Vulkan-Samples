@@ -63,6 +63,7 @@ set(FRAMEWORK_FILES
     resource_record.cpp
     resource_replay.cpp
     api_vulkan_sample.cpp
+    vulkan_sample.cpp
     timer.cpp
     camera_core.cpp
     hpp_api_vulkan_sample.cpp
@@ -242,6 +243,7 @@ set(CORE_FILES
     # Source Files
     core/command_pool_base.cpp
     core/debug.cpp
+    core/shader_module.cpp
     core/image_core.cpp
     core/pipeline_layout.cpp
     core/pipeline.cpp

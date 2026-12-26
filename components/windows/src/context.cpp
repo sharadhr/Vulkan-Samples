@@ -20,6 +20,7 @@
 
 #	include <Windows.h>
 #	include <cassert>
+#	include <shellapi.h>
 #	include <stdexcept>
 #endif
 

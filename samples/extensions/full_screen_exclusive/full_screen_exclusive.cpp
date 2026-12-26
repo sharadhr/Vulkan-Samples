@@ -18,9 +18,6 @@
 
 #ifdef VKB_USE_CXX_MODULES
 #	if defined(_WIN32)
-#		ifndef WIN32_LEAN_AND_MEAN
-#			define WIN32_LEAN_AND_MEAN
-#		endif
 #		include <windows.h>
 #	endif
 #	include "common/vkb_module_prelude.h"

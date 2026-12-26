@@ -195,10 +195,17 @@ class ShaderModule
 
 using ShaderModuleC   = ShaderModule<vkb::BindingType::C>;
 using ShaderModuleCpp = ShaderModule<vkb::BindingType::Cpp>;
+
+bool reflect_shader_resources(vk::ShaderStageFlagBits                    stage,
+                              std::vector<uint32_t> const               &spirv,
+                              std::vector<vkb::core::ShaderResourceCpp> &resources,
+                              vkb::core::ShaderVariant const            &variant);
 }        // namespace core
 }        // namespace vkb
 
-#include "spirv_reflection.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "spirv_reflection.h"
+#endif
 
 namespace vkb
 {
@@ -301,10 +308,7 @@ inline void ShaderModule<bindingType>::init(vkb::core::ShaderSource const &shade
 	}
 
 	// Reflection is used to dynamically create descriptor bindings
-
-	SPIRVReflectionCpp spirv_reflection;
-	// Reflect all shader resources
-	if (!spirv_reflection.reflect_shader_resources(stage, spirv, resources, shader_variant))
+	if (!reflect_shader_resources(stage, spirv, resources, shader_variant))
 	{
 		throw vkb::common::VulkanExceptionCpp(vk::Result::eErrorInitializationFailed);
 	}

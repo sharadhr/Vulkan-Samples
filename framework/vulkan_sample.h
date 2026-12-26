@@ -144,6 +144,8 @@ class RenderContext;
 }        // namespace rendering
 #endif
 
+std::unique_ptr<vkb::scene_graph::SceneCpp> load_gltf_scene(vkb::core::DeviceCpp &device, const std::string &path);
+
 template <vkb::BindingType bindingType>
 class VulkanSample : public vkb::Application
 {
@@ -1165,15 +1167,7 @@ inline void VulkanSample<bindingType>::input_event(const InputEvent &input_event
 template <vkb::BindingType bindingType>
 inline void VulkanSample<bindingType>::load_scene(const std::string &path)
 {
-	vkb::HPPGLTFLoader loader(*device);
-
-	scene = loader.read_scene_from_file(path);
-
-	if (!scene)
-	{
-		LOGE("Cannot load scene: {}", path.c_str());
-		throw std::runtime_error("Cannot load scene: " + path);
-	}
+	scene = load_gltf_scene(*device, path);
 }
 
 template <vkb::BindingType bindingType>

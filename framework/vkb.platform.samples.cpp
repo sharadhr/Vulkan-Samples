@@ -46,6 +46,7 @@ import vkb.scene;
 import vkb.stats;
 
 #define VKB_MODULE_PURVIEW 1
+#include "vulkan_sample.cpp"
 #include "api_vulkan_sample.cpp"
 #include "hpp_api_vulkan_sample.cpp"
 

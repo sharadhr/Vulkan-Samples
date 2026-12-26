@@ -20,17 +20,6 @@
 module;
 
 #include <cassert>
-#include <sys/stat.h>
-
-#if defined(_WIN32)
-#	ifndef WIN32_LEAN_AND_MEAN
-#		define WIN32_LEAN_AND_MEAN
-#	endif
-#	include <ShellScalingAPI.h>
-#	include <fcntl.h>
-#	include <io.h>
-#	include <windows.h>
-#endif
 
 #if defined(PLATFORM__MACOS)
 #	include <TargetConditionals.h>
@@ -39,16 +28,6 @@ module;
 #if defined(PLATFORM__ANDROID)
 #	include <game-activity/native_app_glue/android_native_app_glue.h>
 #	include <unistd.h>
-#endif
-
-#if defined(PLATFORM__LINUX_D2D)
-#	include <termios.h>
-#	include <unistd.h>
-#endif
-
-#if !defined(PLATFORM__ANDROID) && !defined(PLATFORM__LINUX_D2D)
-#	define GLFW_INCLUDE_NONE
-#	include <GLFW/glfw3.h>
 #endif
 
 #include <volk.h>
@@ -72,7 +51,6 @@ import vkb.core;
 import vkb.filesystem;
 import vkb.common;
 import vkb.rendering;
-import vkb.scene;
 import vkb.stats;
 
 #define VKB_MODULE_PURVIEW 1
@@ -100,15 +78,5 @@ export
 #include "api_vulkan_sample.h"
 #include "hpp_api_vulkan_sample.h"
 }
-
-// Private implementation headers (not exported)
-#include "platform/headless_window.h"
-#if defined(PLATFORM__ANDROID)
-#	include "platform/android/android_window.h"
-#elif defined(PLATFORM__LINUX_D2D)
-#	include "platform/unix/direct_window.h"
-#else
-#	include "platform/glfw_window.h"
-#endif
 
 // clang-format on

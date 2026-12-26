@@ -21,6 +21,7 @@ module;
 
 #include <cassert>
 #include <volk.h>
+#include <spirv_glsl.hpp>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -40,6 +41,8 @@ import vkb.filesystem;
 import vkb.common;
 
 #define VKB_MODULE_PURVIEW 1
+#include "spirv_reflection.h"
+#include "core/shader_module.cpp"
 #include "core/command_pool_base.cpp"
 #include "core/debug.cpp"
 #include "core/image_core.cpp"

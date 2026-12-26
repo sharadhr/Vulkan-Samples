@@ -281,7 +281,11 @@ target_sources(imgui
             ${IMGUI_DIR}/imstb_textedit.h
             ${IMGUI_DIR}/imstb_truetype.h)
 
-set_target_properties(imgui PROPERTIES FOLDER "ThirdParty" POSITION_INDEPENDENT_CODE ON SYSTEM ON)
+set_target_properties(imgui PROPERTIES
+    FOLDER "ThirdParty"
+    POSITION_INDEPENDENT_CODE ON
+    SYSTEM ON
+    VKB_NEEDS_WIN32_USER ON)
 
 # spirv-cross
 # Only spirv-cross-glsl (and its core) is needed by the framework: don't build the CLI or the other backends by default
@@ -553,8 +557,6 @@ if(VKB_BUILD_CXX_MODULES)
                 ${VULKAN_INCLUDE_DIR}/vulkan/vulkan_video.cppm)
     target_link_libraries(vulkan-module PUBLIC
         vulkan)
-    target_compile_definitions(vulkan-module PRIVATE
-        $<$<PLATFORM_ID:Windows>:WIN32_LEAN_AND_MEAN>)
     target_compile_options(vulkan-module
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
@@ -578,8 +580,6 @@ if(VKB_BUILD_CXX_MODULES)
     target_link_libraries(vk_mem_alloc-module PUBLIC
         vulkan-module
         vma)
-    target_compile_definitions(vk_mem_alloc-module PRIVATE
-        $<$<PLATFORM_ID:Windows>:WIN32_LEAN_AND_MEAN>)
     target_compile_options(vk_mem_alloc-module
         PUBLIC
             ${VKB_MODULE_PUBLIC_OPTIONS}
@@ -616,7 +616,8 @@ if(VKB_BUILD_CXX_MODULES)
         CXX_SCAN_FOR_MODULES ON
         SYSTEM ON
         FOLDER "ThirdParty/Modules"
-        POSITION_INDEPENDENT_CODE ON)
+        POSITION_INDEPENDENT_CODE ON
+        VKB_NEEDS_WIN32_USER ON)
 
     # Bucket target to verify all third-party modules before Phase 2/3 cutovers
     add_custom_target(vkb__third_party_modules)

@@ -23,9 +23,6 @@ module;
 #include <cstdarg>
 
 #if defined(PLATFORM__WINDOWS)
-#	ifndef WIN32_LEAN_AND_MEAN
-#		define WIN32_LEAN_AND_MEAN
-#	endif
 #	include <Windows.h>
 #	include <shellapi.h>
 #endif
@@ -33,6 +30,11 @@ module;
 #if defined(PLATFORM__ANDROID)
 #	include <android/log.h>
 #	include <game-activity/native_app_glue/android_native_app_glue.h>
+#endif
+
+#if defined(PLATFORM__LINUX_D2D)
+#	include <termios.h>
+#	include <unistd.h>
 #endif
 
 #include <volk.h>
@@ -63,10 +65,17 @@ import vkb.core;
 import vkb.filesystem;
 import vkb.common;
 import vkb.rendering;
-import vkb.scene;
 import vkb.stats;
 
 #define VKB_MODULE_PURVIEW 1
+#include "platform/headless_window.h"
+#if defined(PLATFORM__ANDROID)
+#	include "platform/android/android_window.h"
+#elif defined(PLATFORM__LINUX_D2D)
+#	include "platform/unix/direct_window.h"
+#else
+#	include "platform/glfw_window.h"
+#endif
 #include "drawer.cpp"
 #include "platform/headless_window.cpp"
 #include "platform/application.cpp"

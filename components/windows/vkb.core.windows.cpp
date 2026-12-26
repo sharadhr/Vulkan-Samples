@@ -19,12 +19,10 @@
 
 module;
 
-#ifndef NOMINMAX
-#	define NOMINMAX
-#endif
 #include <Windows.h>
 #include <cassert>
 #include <cstdio>
+#include <shellapi.h>
 
 module vkb.core;
 

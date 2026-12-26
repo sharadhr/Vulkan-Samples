@@ -45,6 +45,8 @@ import vkb.filesystem;
 import vkb.common;
 
 #define VKB_MODULE_PURVIEW 1
+#include "scene_graph/components/image/ktx.h"
+#include "scene_graph/components/image/stb.h"
 #include "scene_graph/components/image/astc.cpp"
 #include "scene_graph/components/image/ktx.cpp"
 #include "scene_graph/components/image/stb.cpp"

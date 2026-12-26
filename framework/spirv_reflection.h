@@ -20,9 +20,7 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/helpers.h"
-#endif
-#include "core/shader_module.h"
-#ifndef VKB_MODULE_PURVIEW
+#	include "core/shader_module.h"
 #	include "core/util/logging.hpp"
 #endif
 

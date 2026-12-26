@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2022, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,7 +17,9 @@
 
 #pragma once
 
-#include "scene_graph/components/image.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/image.h"
+#endif
 
 namespace vkb
 {

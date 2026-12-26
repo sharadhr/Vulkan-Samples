@@ -23,8 +23,6 @@ module;
 #include <volk.h>
 #define VMA_VULKAN_HEADERS_ALREADY_INCLUDED 1
 #include <vk_mem_alloc.h>
-#include <ktx.h>
-#include <spirv_glsl.hpp>
 #include <vulkan/vulkan_hpp_macros.hpp>
 
 #include "common/vkb_macros.h"
@@ -99,7 +97,6 @@ export
 #include "core/hpp_sampler.h"
 #include "core/sampled_image.h"
 #include "core/shader_module.h"
-#include "spirv_reflection.h"
 #include "core/descriptor_set_layout.h"
 #include "core/descriptor_pool.h"
 #include "core/descriptor_set.h"
@@ -212,9 +209,6 @@ export
 }
 
 // Private implementation headers (not exported)
-#include "core/hpp_query_pool.h"
-#include "scene_graph/components/image/ktx.h"
-#include "scene_graph/components/image/stb.h"
 #include "scene_graph/scripts/free_camera.h"
 #include "scene_graph/scripts/node_animation.h"
 

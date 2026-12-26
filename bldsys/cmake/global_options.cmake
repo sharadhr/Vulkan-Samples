@@ -116,9 +116,8 @@ else()
     option(VKB_ENABLE_PORTABILITY "Enable portability enumeration and subset features in the framework. This is default OFF for non-Apple platforms." OFF)
 endif()
 
-if (WIN32)
-  add_compile_definitions(NOMINMAX)
-endif()
+add_compile_definitions(
+    "$<$<PLATFORM_ID:Windows>:NOMINMAX;$<$<COMPILE_LANGUAGE:CXX>:WIN32_LEAN_AND_MEAN;$<$<NOT:$<BOOL:$<TARGET_PROPERTY:VKB_NEEDS_WIN32_GDI>>>:NOGDI>;$<$<NOT:$<BOOL:$<TARGET_PROPERTY:VKB_NEEDS_WIN32_USER>>>:NOUSER>>>")
 
 set(VKB_WARNINGS_AS_ERRORS ON CACHE BOOL "Enable Warnings as Errors")
 set(VKB_VALIDATION_LAYERS OFF CACHE BOOL "Enable validation layers for every application.")
@@ -170,7 +169,9 @@ if(VKB_BUILD_CXX_MODULES)
     set(VKB_MODULE_THIRD_PARTY_OPTIONS
         $<$<CXX_COMPILER_ID:MSVC>:/W0>
         $<$<CXX_COMPILER_ID:MSVC>:/WX->
+        $<$<CXX_COMPILER_ID:MSVC>:/wd4005>
         $<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-error>
+        $<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-macro-redefined>
         $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>
         $<$<CXX_COMPILER_ID:Clang>:-Wno-reserved-module-identifier>
         $<$<CXX_COMPILER_ID:Clang>:-Wno-include-angled-in-module-purview>)
