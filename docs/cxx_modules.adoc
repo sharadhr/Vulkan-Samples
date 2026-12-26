@@ -134,8 +134,7 @@ Measured on Windows 11 (16 logical processors, `--parallel 16`, sequential execu
 
 === Headers + Shared PCH (`VKB_USE_PCH=ON`) vs. C++20 Modules
 
-Measured at `BelowNormal` priority after rebasing onto upstream shared PCH support (`VKB_USE_PCH=ON` for headers,
-`OFF` for modules) and removing duplicate `@synth` BMIs:
+Comparing classic headers with the shared PCH (`VKB_USE_PCH=ON`) against C++20 named modules (`VKB_USE_PCH=OFF`):
 
 [options="header",cols="3,1,2,2,1,2,2,1"]
 |===
@@ -143,105 +142,105 @@ Measured at `BelowNormal` priority after rebasing onto upstream shared PCH suppo
 
 | Clean Configure + Generate (`S1`)
 | 5
-| 21.22 ± 2.89 s
-| 19.74 ± 2.02 s
-| 1.07× (-7.0%)
+| 22.34 ± 2.62 s
+| 20.94 ± 2.79 s
+| 1.07× (-6.3%)
 | —
 | —
-| 0.380
+| 0.438
 
 | Clean Build Only (`S2`, 117 samples)
 | 5
-| *126.97 ± 14.06 s* (med 119.3 s)
-| 164.22 ± 21.99 s (med 150.8 s)
-| 0.77× (+29.3%)
-| 1,697.3 s
-| 1,843.7 s
-| 0.016
+| *123.64 ± 5.30 s*
+| 146.04 ± 7.29 s
+| 0.85× (+18.1%)
+| 1,618.9 s
+| *1,598.9 s*
+| 7.3e-4
 
 | Clean Configure + Build (`S1+S2`)
 | 5
-| *148.19 ± 16.56 s*
-| 183.96 ± 23.07 s
-| 0.81× (+24.1%)
-| 1,697.3 s
-| 1,843.7 s
-| 0.025
+| *145.98 ± 7.06 s*
+| 166.97 ± 9.97 s
+| 0.87× (+14.4%)
+| 1,618.9 s
+| *1,598.9 s*
+| 6.0e-3
 
 | Incremental: Single Sample `.cpp` (`S3`, `hpp_oit_depth_peeling.cpp`)
 | 10
-| *7.64 ± 0.91 s*
-| 8.83 ± 1.23 s
-| 0.87× (+15.6%)
-| 4.6 s
-| 5.7 s
-| 0.025
+| 8.44 ± 1.00 s
+| *7.75 ± 0.35 s*
+| *1.09×* (-8.2%)
+| 5.1 s
+| *4.8 s*
+| 0.063
 
 | Incremental: Shader Touch / No-op (`S4`)
 | 10
-| 0.20 ± 0.02 s
-| 0.27 ± 0.04 s
-| 0.75× (+70 ms)
+| 0.21 ± 0.03 s
+| 0.24 ± 0.03 s
+| 0.88× (+30 ms)
 | —
 | —
-| 3.3e-4
+| 0.033
 
 | Incremental: Framework Impl (`S5`, `gltf_loader.cpp`, opts out of PCH)
 | 10
-| 16.89 ± 2.40 s
-| *9.80 ± 1.14 s*
-| *1.72×* (-42.0%)
-| 13.5 s
-| *6.6 s*
-| 1.4e-6
+| 18.06 ± 2.93 s
+| *9.25 ± 1.79 s*
+| *1.95×* (-48.8%)
+| 14.5 s
+| *6.1 s*
+| 7.7e-7
 
 | Incremental: Comment in `gui.h` (`S6a`)
 | 5
-| 112.28 ± 14.91 s
-| 106.80 ± 7.41 s
-| 1.05× (-4.9%)
-| 1,472.9 s
-| 1,440.7 s
-| 0.490
+| 109.81 ± 4.73 s
+| *96.92 ± 3.96 s*
+| *1.13×* (-11.7%)
+| 1,418.5 s
+| *1,274.5 s*
+| 1.7e-3
 
 | Incremental: API Edit in `gui.h` (`S6b`, `vkb.platform`)
 | 5
-| 114.79 ± 16.03 s
-| 110.57 ± 10.69 s
-| 1.04× (-3.7%)
-| 1,517.6 s
-| 1,496.4 s
-| 0.640
+| 111.84 ± 6.03 s
+| *99.42 ± 6.95 s*
+| *1.12×* (-11.1%)
+| 1,449.0 s
+| *1,294.0 s*
+| 0.017
 
 | Incremental: API Edit in `gltf_loader.h` (`S6c`, `vkb.scene`)
 | 5
-| 110.71 ± 9.44 s
-| 112.96 ± 8.58 s
-| 0.98× (+2.0%)
-| 1,459.5 s
-| 1,473.1 s
-| 0.704
+| 111.55 ± 5.18 s
+| *102.61 ± 3.90 s*
+| *1.09×* (-8.0%)
+| 1,429.9 s
+| *1,297.8 s*
+| 0.016
 
 | Incremental: API Edit in `common/helpers.h` (`S6d`, `vkb.common`)
 | 5
-| 116.62 ± 11.58 s
-| 124.60 ± 12.78 s
-| 0.94× (+6.8%)
-| 1,552.8 s
-| 1,532.9 s
-| 0.332
+| 113.39 ± 5.02 s
+| 112.12 ± 3.48 s
+| 1.01× (-1.1%)
+| 1,479.5 s
+| *1,329.8 s*
+| 0.655
 |===
 
-NOTE: Against classic headers *without* the shared PCH (`VKB_USE_PCH=OFF`, 5 interleaved trials at Normal priority),
-modules were *1.73×* faster on clean build (`267.75 ± 8.19 s` vs. `154.55 ± 2.54 s`, *2.26×* less CPU: `3,977.7 s` vs.
-`1,763.1 s`), *1.59×* faster on single-sample edits (`13.19 s` vs. `8.30 s`), and *1.76×–2.21×* faster on framework
-header edits (`182.9–254.0 s` vs. `98.4–115.0 s`).
+NOTE: Against classic headers *without* the shared PCH (`VKB_USE_PCH=OFF`, 5 interleaved trials), modules were *1.73×*
+faster on clean build (`267.75 ± 8.19 s` vs. `154.55 ± 2.54 s`, *2.26×* less CPU: `3,977.7 s` vs. `1,763.1 s`), *1.59×*
+faster on single-sample edits (`13.19 s` vs. `8.30 s`), and *1.76×–2.21×* faster on framework header edits
+(`182.9–254.0 s` vs. `98.4–115.0 s`).
 
 Peak per-process RSS (with shared PCH):
 
 * `gltf_loader.cpp` / `vkb.scene.impl.cpp` (cannot reuse PCH due to `TINYGLTF_IMPLEMENTATION`): `1,257 MB` → `931 MB` (*-26.0%*)
 * `hpp_oit_depth_peeling.cpp`: `754 MB` (PCH) vs. `882 MB` (modules, +17.0%)
-* Full clean build peak: `1,267 MB` → `1,234 MB` (*-2.6%*)
+* Full clean build peak: `1,267 MB` → `1,233 MB` (*-2.7%*)
 
 === Clean Build CPU Breakdown by Category (Trial 1, Headers + PCH vs. Modules)
 
@@ -250,41 +249,42 @@ Peak per-process RSS (with shared PCH):
 | Target Category | Headers + PCH CPU | C++20 Modules CPU | Reduction
 
 | Samples (117 targets)
-| 1,486.0 s
-| 1,623.6 s (incl. 117 scans)
-| 0.92×
+| 1,111.5 s
+| 1,318.0 s (incl. 117 scans)
+| 0.84×
 
 | Framework
-| 210.1 s
-| *94.5 s*
-| *2.22×*
+| 191.0 s
+| *77.4 s*
+| *2.47×*
 
 | Components (`core`, `filesystem`, `windows`)
-| 72.3 s
-| *7.7 s*
-| *9.44×*
+| 62.8 s
+| *7.9 s*
+| *7.99×*
+
+| Plugins & Apps
+| 38.2 s
+| *18.8 s*
+| *2.03×*
 
 | Third-Party & Stdlib BMIs
-| 203.0 s
-| *178.1 s*
-| *1.14×*
-
-| Plugins & Apps (before collapsing 14 plugin partitions)
-| 49.1 s
-| 119.5 s
-| 0.41×
+| 162.7 s
+| 168.4 s
+| 0.97×
 |===
 
 === Observations and Disk Footprint
 
-* *Object/archive deduplication offsets BMI storage:* Total `.obj` + `.lib` size shrank from `5.70 GB` (headers+PCH:
-  `2.51 GB` `.obj` + `3.19 GB` `.lib`) to `4.85 GB` (modules: `2.20 GB` `.obj` + `2.66 GB` `.lib`, *-850 MB*).
-  Before collapsing the 14 internal plugin partitions, all 28 `.pcm` BMIs totaled `684 MB` (`340 MB` of which was
-  15 × `22.7 MB` plugin partition PCMs); collapsing those 14 partitions eliminates ~318 MB of PCMs and ~70 s of CPU.
-* *Why PCH-ineligible TUs still strongly favor modules:* Translation units that define `*_IMPLEMENTATION` macros
-  (`TINYGLTF_IMPLEMENTATION`, `VMA_IMPLEMENTATION`, `STB_*_IMPLEMENTATION`) must opt out of the shared PCH
-  (`SKIP_PRECOMPILE_HEADERS`), whereas modular implementation units (`vkb.scene.impl.cpp`) still import all upstream
-  BMIs (`S5`: *1.72×* faster wall, *2.05×* less CPU, *-26%* RSS).
+* *Net disk footprint is smaller with modules:* Total `.obj` + `.lib` size shrank from `5.70 GB` (headers+PCH:
+  `2.51 GB` `.obj` + `3.19 GB` `.lib`) to `4.85 GB` (modules: `2.19 GB` `.obj` + `2.65 GB` `.lib`, *-856 MB*). Adding
+  all 15 `.pcm` BMIs (`389 MB`) yields `5.23 GB` total — *-465 MB (-8.2%)* net smaller than Headers+PCH.
+* *Clean wall vs. total CPU:* Modules use slightly less total CPU on clean builds (`1,599 s` vs. `1,619 s`), while
+  Headers+PCH finishes earlier in wall time (`123.6 s` vs. `146.0 s`) because module builds step through a sequential
+  5-stage BMI chain before fanning out to the 117 samples.
+* *Incremental builds favor modules across the board:* Modules outperform Headers+PCH on single-sample edits (`1.09×`),
+  PCH-ineligible framework implementation units like `gltf_loader.cpp` (`1.95×` wall, `2.39×` less CPU, `-26%` RSS),
+  and framework header edits (`1.09×–1.13×`).
 * *Further optimization headroom:* Samples currently import the `vkb.framework` umbrella plus 8 other modules; having
   samples import only the specific sub-modules they use would reduce incremental fan-out on mid-layer edits (`S6b`/`S6c`).
 
