@@ -19,9 +19,21 @@
  * Compute shader N-body simulation using two passes and shared compute shader memory
  */
 
-#include "compute_nbody.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
-#include "benchmark_mode/benchmark_mode.h"
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "compute_nbody.h"
 
 ComputeNBody::ComputeNBody()
 {

@@ -17,12 +17,14 @@
 
 #pragma once
 
-#include <memory>
-#include <string>
-#include <typeinfo>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <memory>
+#	include <string>
+#	include <typeinfo>
+#	include <vector>
 
-#include "common/glm_common.h"
+#	include "common/glm_common.h"
+#endif
 
 #include "core/shader_module.h"
 #include "scene_graph/component.h"

@@ -15,12 +15,28 @@
  * limitations under the License.
  */
 
-#include "fragment_density_map.h"
-#include "api_vulkan_sample.h"
-#include "scene_graph/components/mesh.h"
-#include <string>
-#include <vulkan/vulkan_core.h>
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "fragment_density_map.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
+#	include "scene_graph/components/mesh.h"
+#	include <string>
+#	include <vulkan/vulkan_core.h>
+
+#endif
 template <typename THandle>
 static uint64_t get_object_handle(THandle object)
 {

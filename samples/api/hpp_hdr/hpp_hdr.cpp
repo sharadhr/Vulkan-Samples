@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2022-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -18,6 +18,20 @@
 /*
  * High dynamic range rendering, using vulkan.hpp
  */
+
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
 
 #include "hpp_hdr.h"
 

@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include "vulkan_sample.h"
-#include <memory>
+#ifndef VKB_USE_CXX_MODULES
+#	include "vulkan_sample.h"
+#	include <memory>
 
+#endif
 /**
  * @brief Using 16-bit arithmetic extension to improve arithmetic throughput
  */

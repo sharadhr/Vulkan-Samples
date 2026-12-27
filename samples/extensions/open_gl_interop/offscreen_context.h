@@ -1,5 +1,5 @@
-/* Copyright (c) 2020, Arm Limited
- * Copyright (c) 2020, Bradley Austin Davis
+/* Copyright (c) 2020-2026, Arm Limited
+ * Copyright (c) 2020-2026, Bradley Austin Davis
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,11 +17,13 @@
  */
 #pragma once
 
-#include <memory>
+#ifndef VKB_USE_CXX_MODULES
+#	include <memory>
 
-#include <glad/glad.h>
+#	include <glad/glad.h>
 
-#include "common/vk_common.h"
+#	include "common/vk_common.h"
+#endif
 
 constexpr uint32_t SHARED_TEXTURE_DIMENSION = 512;
 
@@ -45,8 +47,10 @@ constexpr const char *HOST_SEMAPHORE_EXTENSION_NAME = VK_KHR_EXTERNAL_SEMAPHORE_
 
 #ifdef VK_USE_PLATFORM_ANDROID_KHR
 // Android
-#	include <EGL/egl.h>
-#	include <EGL/eglext.h>
+#	ifndef VKB_USE_CXX_MODULES
+#		include <EGL/egl.h>
+#		include <EGL/eglext.h>
+#	endif
 
 struct ContextData
 {
@@ -57,8 +61,10 @@ struct ContextData
 };
 #else
 // Desktop
-#	include <GLFW/glfw3.h>
-#	include <GLFW/glfw3native.h>
+#	ifndef VKB_USE_CXX_MODULES
+#		include <GLFW/glfw3.h>
+#		include <GLFW/glfw3native.h>
+#	endif
 
 struct ContextData
 {

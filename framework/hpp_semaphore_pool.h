@@ -18,7 +18,9 @@
 #pragma once
 
 #include "semaphore_pool.h"
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

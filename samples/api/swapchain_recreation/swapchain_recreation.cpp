@@ -15,12 +15,28 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "swapchain_recreation.h"
 
-#include "common/vk_common.h"
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
 
+#endif
 static constexpr uint32_t INVALID_IMAGE_INDEX = std::numeric_limits<uint32_t>::max();
 
 void SwapchainRecreation::get_queue()

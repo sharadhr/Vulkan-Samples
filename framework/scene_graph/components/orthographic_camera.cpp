@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2025, Arm Limited and Contributors
+/* Copyright (c) 2023-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "orthographic_camera.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "orthographic_camera.h"
 
-#include <glm/gtc/matrix_transform.hpp>
+#	include <glm/gtc/matrix_transform.hpp>
+#endif
 
 namespace vkb
 {

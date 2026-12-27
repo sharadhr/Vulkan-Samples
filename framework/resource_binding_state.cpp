@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2024, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
-#include "resource_binding_state.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "resource_binding_state.h"
+#endif
 
 namespace vkb
 {

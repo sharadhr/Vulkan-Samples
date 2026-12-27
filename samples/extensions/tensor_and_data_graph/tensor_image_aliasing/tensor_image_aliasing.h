@@ -17,11 +17,15 @@
 
 #pragma once
 
-#include "rendering/render_pipeline.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "rendering/render_pipeline.h"
 
+#endif
 #include "../tensor_and_data_graph_common.h"
-#include "vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "vulkan_sample.h"
 
+#endif
 /**
  * @brief Demonstrates how to use memory aliasing so that tensors and images use the same memory.
  *		  This enables the mixing of traditional compute and graphics operations with ML operations

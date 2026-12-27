@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2024, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,7 +17,9 @@
 
 #pragma once
 
-#include <game-activity/native_app_glue/android_native_app_glue.h>
+#ifndef VKB_MODULE_PURVIEW
+#	include <game-activity/native_app_glue/android_native_app_glue.h>
+#endif
 
 #include "platform/platform.h"
 
@@ -62,7 +64,7 @@ class AndroidPlatform : public Platform
 
 	std::string log_output;
 
-	virtual std::vector<spdlog::sink_ptr> get_platform_sinks() override;
+	virtual void configure_logging() override;
 
 	bool surface_ready{false};
 };

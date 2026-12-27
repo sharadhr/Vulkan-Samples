@@ -21,8 +21,9 @@
 
 #pragma once
 
-#include "api_vulkan_sample.h"
-#include <core/acceleration_structure.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
+#	include <core/acceleration_structure.h>
 
 namespace vkb
 {
@@ -34,6 +35,7 @@ class SubMesh;
 class Camera;
 }        // namespace sg
 }        // namespace vkb
+#endif
 
 class RayQueries : public ApiVulkanSample
 {

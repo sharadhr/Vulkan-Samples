@@ -1,4 +1,4 @@
-/* Copyright (c) 2022-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2022-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -21,8 +21,10 @@
 
 #pragma once
 
-#include <hpp_api_vulkan_sample.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include <hpp_api_vulkan_sample.h>
 
+#endif
 class HPPHDR : public HPPApiVulkanSample
 {
   public:

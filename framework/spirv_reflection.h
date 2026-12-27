@@ -18,13 +18,17 @@
 
 #pragma once
 
-#include "common/helpers.h"
-#include "core/shader_module.h"
-#include "core/util/logging.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/helpers.h"
+#	include "core/shader_module.h"
+#	include "core/util/logging.hpp"
+#endif
 
 #pragma warning(push)
 #pragma warning(disable : 4065)
-#include <spirv_glsl.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <spirv_glsl.hpp>
+#endif
 #pragma warning(pop)
 
 namespace vkb

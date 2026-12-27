@@ -17,10 +17,12 @@
 
 #pragma once
 
-#include <string>
+#ifndef VKB_USE_CXX_MODULES
+#	include <string>
 
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
 
+#endif
 class ComputeShaderDerivatives : public ApiVulkanSample
 {
   public:

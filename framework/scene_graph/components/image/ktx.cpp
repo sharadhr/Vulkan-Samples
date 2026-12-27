@@ -16,10 +16,12 @@
  * limitations under the License.
  */
 
-#include "scene_graph/components/image/ktx.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/image/ktx.h"
 
-#include <ktx.h>
-#include <ktxvulkan.h>
+#	include <ktx.h>
+#	include <ktxvulkan.h>
+#endif
 
 namespace vkb
 {

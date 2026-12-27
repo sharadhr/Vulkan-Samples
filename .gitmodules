@@ -9,7 +9,8 @@
 	url = https://github.com/nothings/stb
 [submodule "third_party/imgui"]
 	path = third_party/imgui
-	url = https://github.com/ocornut/imgui
+	url = https://github.com/sharadhr/imgui.git
+	branch = cxx-modules
 [submodule "third_party/tinygltf"]
 	path = third_party/tinygltf
 	url = https://github.com/syoyo/tinygltf
@@ -59,3 +60,6 @@
 [submodule "third_party/octomap"]
 	path = third_party/octomap
 	url = https://github.com/OctoMap/octomap.git
+[submodule "third_party/vma-hpp"]
+	path = third_party/vma-hpp
+	url = https://github.com/YaaZ/VulkanMemoryAllocator-Hpp.git

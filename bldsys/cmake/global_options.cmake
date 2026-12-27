@@ -32,7 +32,6 @@ else()
 endif()
 
 if(APPLE)
-    cmake_minimum_required(VERSION 3.24)
     option(VKB_ENABLE_PORTABILITY "Enable portability enumeration and subset features in the framework. This is default ON for Apple platforms." ON)
 
 	# the following assumes MoltenVK is used for these cases: a) standalone deployment on macOS (i.e. set USE_MoltenVK=ON), and b) for iOS deployment
@@ -114,9 +113,8 @@ else()
     option(VKB_ENABLE_PORTABILITY "Enable portability enumeration and subset features in the framework. This is default OFF for non-Apple platforms." OFF)
 endif()
 
-if (WIN32)
-  add_compile_definitions(NOMINMAX)
-endif()
+add_compile_definitions(
+    "$<$<PLATFORM_ID:Windows>:NOMINMAX;$<$<COMPILE_LANGUAGE:CXX>:WIN32_LEAN_AND_MEAN;$<$<NOT:$<BOOL:$<TARGET_PROPERTY:VKB_NEEDS_WIN32_GDI>>>:NOGDI>;$<$<NOT:$<BOOL:$<TARGET_PROPERTY:VKB_NEEDS_WIN32_USER>>>:NOUSER>>>")
 
 set(VKB_WARNINGS_AS_ERRORS ON CACHE BOOL "Enable Warnings as Errors")
 set(VKB_VALIDATION_LAYERS OFF CACHE BOOL "Enable validation layers for every application.")
@@ -131,7 +129,6 @@ set(VKB_WSI_SELECTION "XCB" CACHE STRING "Select WSI target (XCB, XLIB, WAYLAND,
 set(VKB_CLANG_TIDY OFF CACHE STRING "Use CMake Clang Tidy integration")
 set(VKB_CLANG_TIDY_EXTRAS "-header-filter=framework,samples,app;-checks=-*,google-*,-google-runtime-references;--fix;--fix-errors" CACHE STRING "Clang Tidy Parameters")
 set(VKB_PROFILING OFF CACHE BOOL "Enable Tracy profiling")
-set(VKB_USE_PCH ON CACHE BOOL "Use a precompiled header (shared by framework and samples) for vulkan.hpp, glm, spdlog. Greatly reduces build times.")
 set(VKB_SKIP_SLANG_SHADER_COMPILATION OFF CACHE BOOL "Skips compilation for Slang shader")
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "bin/${CMAKE_BUILD_TYPE}/${TARGET_ARCH}")
@@ -140,8 +137,59 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "lib/${CMAKE_BUILD_TYPE}/${TARGET_ARCH}")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# With CMake 3.28 policies (CMP0155), every C++20 target would be scanned for module dependencies; only targets that
+# provide or import modules enable CXX_SCAN_FOR_MODULES. This also avoids a CMake 4.5 bug with MSVC: C-only static
+# libraries (e.g. glfw) get C++20 from CMAKE_CXX_STANDARD, and their link step then needs a CXXInterfaceObjects.rsp
+# that nothing generates.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_DISABLE_SOURCE_CHANGES ON)
 set(CMAKE_DISABLE_IN_SOURCE_BUILD ON)
+
+# C++20 named modules, when CMake can build `import std` for this toolchain and generator. CMake 3.30 - 4.4 set the same
+# variables for their experimental `import std`, so module code paths are only enabled (and may assume) CMake >= 4.5.
+# When ON, module targets (e.g. vkb__core_module) are linked instead of their header siblings (e.g. vkb__core).
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.5 AND CMAKE_CXX_STDLIB_MODULES_JSON AND NOT CMAKE_CXX_COMPILER_IMPORT_STD_ERROR_MESSAGE)
+    set(VKB_CXX_MODULES_AVAILABLE ON)
+else()
+    set(VKB_CXX_MODULES_AVAILABLE OFF)
+endif()
+include(CMakeDependentOption)
+cmake_dependent_option(VKB_BUILD_CXX_MODULES "Build and link the C++20 named module targets instead of the header targets." ON
+    "VKB_CXX_MODULES_AVAILABLE" OFF)
+cmake_dependent_option(VKB_USE_PCH "Use a precompiled header (shared by framework and samples) for vulkan.hpp, glm, spdlog. Greatly reduces build times." ON
+    "NOT VKB_BUILD_CXX_MODULES" OFF)
+if(VKB_BUILD_CXX_MODULES)
+    message(STATUS "Building with C++20 named modules")
+    set(VKB_MODULE_PUBLIC_OPTIONS
+        $<$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>:/Zc:__cplusplus>
+        $<$<CXX_COMPILER_ID:MSVC>:/utf-8>)
+    set(VKB_MODULE_THIRD_PARTY_OPTIONS
+        $<$<CXX_COMPILER_ID:MSVC>:/W0>
+        $<$<CXX_COMPILER_ID:MSVC>:/WX->
+        $<$<CXX_COMPILER_ID:MSVC>:/wd4005>
+        $<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-error>
+        $<$<CXX_COMPILER_ID:Clang,GNU>:-Wno-macro-redefined>
+        $<$<AND:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_FRONTEND_VARIANT:MSVC>>:-Wno-unused-command-line-argument>
+        $<$<CXX_COMPILER_ID:Clang>:-Wno-reserved-module-identifier>
+        $<$<CXX_COMPILER_ID:Clang>:-Wno-include-angled-in-module-purview>)
+else()
+    message(STATUS "Building with classic headers")
+endif()
+
+# Compiler launchers: ccache/sccache can't cache C++ named module compilations, so only use them for the classic build
+if(NOT VKB_BUILD_CXX_MODULES AND NOT DEFINED CMAKE_C_COMPILER_LAUNCHER AND NOT DEFINED CMAKE_CXX_COMPILER_LAUNCHER)
+    find_program(CCACHE_FOUND ccache)
+    find_program(SCCACHE_FOUND sccache)
+    if (SCCACHE_FOUND)
+        message("setting SCCACHE to ${SCCACHE_FOUND}")
+        set(CMAKE_C_COMPILER_LAUNCHER ${SCCACHE_FOUND})
+        set(CMAKE_CXX_COMPILER_LAUNCHER ${SCCACHE_FOUND})
+    elseif(CCACHE_FOUND)
+        message("setting CCACHE to ${CCACHE_FOUND}")
+        set(CMAKE_C_COMPILER_LAUNCHER ${CCACHE_FOUND})
+        set(CMAKE_CXX_COMPILER_LAUNCHER ${CCACHE_FOUND})
+    endif()
+endif()
 
 set(CMAKE_C_FLAGS_DEBUG   "-DDEBUG=0 ${CMAKE_C_FLAGS_DEBUG}")
 set(CMAKE_CXX_FLAGS_DEBUG "-DDEBUG=0 ${CMAKE_CXX_FLAGS_DEBUG}")

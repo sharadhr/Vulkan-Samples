@@ -18,12 +18,16 @@
 
 #pragma once
 
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#endif
 #include "core/debug.h"
-#include "vulkan_type_mapping.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "vulkan_type_mapping.h"
 
-#include <utility>
-#include <vulkan/vulkan.hpp>
+#	include <utility>
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {

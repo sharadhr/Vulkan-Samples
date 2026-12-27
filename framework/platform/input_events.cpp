@@ -15,7 +15,9 @@
  * limitations under the License.
  */
 
-#include "input_events.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "input_events.h"
+#endif
 
 namespace vkb
 {

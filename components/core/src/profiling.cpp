@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2024, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,12 +15,17 @@
  * limitations under the License.
  */
 
-#include "core/util/profiling.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include <cstdlib>
+#	ifdef TRACY_ENABLE
+#		include <tracy/Tracy.hpp>
+#	endif
 
-#include <cstdlib>
+#	include "core/util/profiling.hpp"
+#endif
 
 #ifdef TRACY_ENABLE
-void *operator new(size_t count)
+void *operator new(std::size_t count)
 {
 	auto ptr = malloc(count);
 	TracyAlloc(ptr, count);

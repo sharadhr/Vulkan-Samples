@@ -15,23 +15,39 @@
  * limitations under the License.
  */
 
-#include "afbc.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
-#include "common/vk_common.h"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
-
-#include "rendering/subpasses/forward_subpass.h"
-#include "stats/stats.h"
-
-#if defined(VK_USE_PLATFORM_ANDROID_KHR)
-#	include "platform/android/android_platform.h"
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
 #endif
 
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/transform.h"
-#include "scene_graph/node.h"
+#include "afbc.h"
+
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
+
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "stats/stats.h"
+
+#	if defined(VK_USE_PLATFORM_ANDROID_KHR)
+#		include "platform/android/android_platform.h"
+#	endif
+
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/transform.h"
+#	include "scene_graph/node.h"
+#endif
 
 AFBCSample::AFBCSample()
 {
@@ -96,7 +112,7 @@ void AFBCSample::update(float delta_time)
 	elapsed_time += delta_time;
 	float rotation_factor = elapsed_time;
 
-	glm::quat qy          = glm::angleAxis(0.003f * sin(rotation_factor * 0.7f), glm::vec3(0.0f, 1.0f, 0.0f));
+	glm::quat qy          = glm::angleAxis(0.003f * glm::sin(rotation_factor * 0.7f), glm::vec3(0.0f, 1.0f, 0.0f));
 	glm::quat orientation = glm::normalize(qy * camera_transform.get_rotation() * glm::angleAxis(0.0f, glm::vec3(1.0f, 0.0f, 0.0f)));
 	camera_transform.set_rotation(orientation);
 

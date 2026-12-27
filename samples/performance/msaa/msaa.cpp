@@ -15,17 +15,33 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "msaa.h"
 
-#include "common/vk_common.h"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
 
-#include "rendering/postprocessing_renderpass.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "stats/stats.h"
+#	include "rendering/postprocessing_renderpass.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "stats/stats.h"
 
+#endif
 namespace
 {
 const std::string to_string(VkSampleCountFlagBits count)

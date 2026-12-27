@@ -19,7 +19,9 @@
 
 #pragma once
 
-#include "common/hpp_vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/hpp_vk_common.h"
+#endif
 #include "core/device.h"
 #include "core/hpp_image.h"
 #include "core/hpp_image_view.h"

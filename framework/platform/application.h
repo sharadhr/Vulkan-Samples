@@ -17,18 +17,24 @@
 
 #pragma once
 
-#include <string>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
 
-#include "common/vk_common.h"
-#include "debug_info.h"
+#	include "common/vk_common.h"
+#	include "debug_info.h"
+#endif
 #include "drawer.h"
-#include "platform/configuration.h"
-#include "platform/input_events.h"
-#include "timer.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "platform/configuration.h"
+#	include "platform/input_events.h"
+#	include "timer.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 class Window;
+#endif
 
 struct ApplicationOptions
 {

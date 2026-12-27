@@ -18,10 +18,12 @@
 
 #pragma once
 
-#include "common/vk_common.h"
-#include "common/vulkan_exception.h"
-#include "filesystem/legacy.h"
-#include <vulkan/vulkan.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#	include "common/vulkan_exception.h"
+#	include "filesystem/legacy.h"
+#	include <vulkan/vulkan.hpp>
+#endif
 
 namespace vkb
 {
@@ -191,10 +193,17 @@ class ShaderModule
 
 using ShaderModuleC   = ShaderModule<vkb::BindingType::C>;
 using ShaderModuleCpp = ShaderModule<vkb::BindingType::Cpp>;
+
+bool reflect_shader_resources(vk::ShaderStageFlagBits                    stage,
+                              std::vector<uint32_t> const               &spirv,
+                              std::vector<vkb::core::ShaderResourceCpp> &resources,
+                              vkb::core::ShaderVariant const            &variant);
 }        // namespace core
 }        // namespace vkb
 
-#include "spirv_reflection.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "spirv_reflection.h"
+#endif
 
 namespace vkb
 {
@@ -297,10 +306,7 @@ inline void ShaderModule<bindingType>::init(vkb::core::ShaderSource const &shade
 	}
 
 	// Reflection is used to dynamically create descriptor bindings
-
-	SPIRVReflectionCpp spirv_reflection;
-	// Reflect all shader resources
-	if (!spirv_reflection.reflect_shader_resources(stage, spirv, resources, shader_variant))
+	if (!reflect_shader_resources(stage, spirv, resources, shader_variant))
 	{
 		throw vkb::common::VulkanExceptionCpp(vk::Result::eErrorInitializationFailed);
 	}
@@ -409,4 +415,35 @@ inline void ShaderModule<bindingType>::set_resource_mode(std::string const &reso
 }
 
 }        // namespace core
+
+inline const std::string to_string(vkb::core::ShaderResourceType type)
+{
+	switch (type)
+	{
+		case vkb::core::ShaderResourceType::Input:
+			return "Input";
+		case vkb::core::ShaderResourceType::InputAttachment:
+			return "InputAttachment";
+		case vkb::core::ShaderResourceType::Output:
+			return "Output";
+		case vkb::core::ShaderResourceType::Image:
+			return "Image";
+		case vkb::core::ShaderResourceType::ImageSampler:
+			return "ImageSampler";
+		case vkb::core::ShaderResourceType::ImageStorage:
+			return "ImageStorage";
+		case vkb::core::ShaderResourceType::Sampler:
+			return "Sampler";
+		case vkb::core::ShaderResourceType::BufferUniform:
+			return "BufferUniform";
+		case vkb::core::ShaderResourceType::BufferStorage:
+			return "BufferStorage";
+		case vkb::core::ShaderResourceType::PushConstant:
+			return "PushConstant";
+		case vkb::core::ShaderResourceType::SpecializationConstant:
+			return "SpecializationConstant";
+		default:
+			return "Unkown Type";
+	}
+}
 }        // namespace vkb

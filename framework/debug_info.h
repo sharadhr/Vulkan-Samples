@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include <string>
-#include <utility>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
+#	include <utility>
+#	include <vector>
+#endif
 
 #include "common/glm_common.h"
 

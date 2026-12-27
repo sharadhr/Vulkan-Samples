@@ -21,11 +21,27 @@
  * This allows for a more bindless design
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "descriptor_buffer_basic.h"
 
-#include "core/buffer.h"
-#include "scene_graph/components/sub_mesh.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "core/buffer.h"
+#	include "scene_graph/components/sub_mesh.h"
 
+#endif
 DescriptorBufferBasic::DescriptorBufferBasic()
 {
 	title = "Descriptor buffers";

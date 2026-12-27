@@ -17,8 +17,10 @@
 
 #pragma once
 
-#include "common/optional.h"
-#include "common/vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/optional.h"
+#	include "common/vk_common.h"
+#endif
 #include "core/instance.h"
 
 namespace vkb

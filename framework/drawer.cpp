@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, Mobica Limited
+/* Copyright (c) 2024-2026, Mobica Limited
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,7 +15,11 @@
  * limitations under the License.
  */
 
-#include "drawer.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "drawer.h"
+
+#	include <cstdarg>
+#endif
 
 namespace vkb
 {

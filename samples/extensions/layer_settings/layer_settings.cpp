@@ -15,13 +15,29 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "layer_settings.h"
 
-#include "common/vk_common.h"
-#include "common/vk_initializers.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "common/vk_initializers.h"
 
-#include <array>
+#	include <array>
 
+#endif
 LayerSettingsSample::~LayerSettingsSample()
 {
 	cleanup_scenarios();

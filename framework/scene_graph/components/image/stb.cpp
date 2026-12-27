@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2022, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
-#include "scene_graph/components/image/stb.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "scene_graph/components/image/stb.h"
 
-#define STB_IMAGE_IMPLEMENTATION
-#include <stb_image.h>
+#	define STB_IMAGE_IMPLEMENTATION
+#	include <stb_image.h>
+#endif
 
 namespace vkb
 {

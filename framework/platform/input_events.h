@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2021, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,13 +17,13 @@
 
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#ifndef VKB_MODULE_PURVIEW
+#	include <cstddef>
+#	include <cstdint>
+#endif
 
 namespace vkb
 {
-class Platform;
-
 enum class EventSource
 {
 	Keyboard,

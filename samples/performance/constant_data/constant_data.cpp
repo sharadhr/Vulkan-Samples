@@ -18,30 +18,46 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "constant_data.h"
 
-#include "common/vk_common.h"
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
 
-#include "rendering/pipeline_state.h"
-#include "rendering/render_context.h"
-#include "rendering/render_pipeline.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "rendering/subpasses/geometry_subpass.h"
-#include "rendering/subpasses/lighting_subpass.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/image.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include "scene_graph/components/texture.h"
-#include "scene_graph/components/transform.h"
-#include "scene_graph/node.h"
-#include "scene_graph/scene.h"
-#include "stats/stats.h"
+#	include "rendering/pipeline_state.h"
+#	include "rendering/render_context.h"
+#	include "rendering/render_pipeline.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "rendering/subpasses/geometry_subpass.h"
+#	include "rendering/subpasses/lighting_subpass.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/image.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include "scene_graph/components/texture.h"
+#	include "scene_graph/components/transform.h"
+#	include "scene_graph/node.h"
+#	include "scene_graph/scene.h"
+#	include "stats/stats.h"
 
+#endif
 namespace
 {
 /**

@@ -15,13 +15,15 @@
  * limitations under the License.
  */
 
-#include "render_pass.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "render_pass.h"
 
-#include <numeric>
-#include <span>
+#	include <numeric>
+#	include <span>
 
-#include "device.h"
-#include "rendering/render_target.h"
+#	include "device.h"
+#	include "rendering/render_target.h"
+#endif
 
 namespace vkb
 {

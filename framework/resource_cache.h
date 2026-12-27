@@ -17,11 +17,14 @@
 
 #pragma once
 
-#include <string>
-#include <unordered_map>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <mutex>
+#	include <string>
+#	include <unordered_map>
+#	include <vector>
 
-#include "common/helpers.h"
+#	include "common/helpers.h"
+#endif
 #include "core/descriptor_pool.h"
 #include "core/descriptor_set.h"
 #include "core/descriptor_set_layout.h"

@@ -18,8 +18,10 @@
 #pragma once
 
 #include "common/glm_common.h"
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/quaternion.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <glm/gtc/matrix_transform.hpp>
+#	include <glm/gtc/quaternion.hpp>
+#endif
 
 namespace vkb
 {

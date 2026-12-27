@@ -1,4 +1,4 @@
-/* Copyright (c) 2019-2025, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "fence_pool.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "fence_pool.h"
 
-#include "core/device.h"
+#	include "core/device.h"
+#endif
 
 namespace vkb
 {

@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include "sampled_image.h"
-#include "core/image_view.h"
-#include "rendering/render_target.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "sampled_image.h"
+#	include "core/image_view.h"
+#	include "rendering/render_target.h"
+#endif
 
 namespace vkb
 {

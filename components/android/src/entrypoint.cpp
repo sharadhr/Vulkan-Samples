@@ -1,4 +1,4 @@
-/* Copyright (c) 2023, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,9 +15,11 @@
  * limitations under the License.
  */
 
-#include <core/platform/entrypoint.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <core/platform/entrypoint.hpp>
 
-#include "android/context.hpp"
+#	include "android/context.hpp"
+#endif
 
 std::unique_ptr<vkb::PlatformContext> create_platform_context(android_app *app)
 {

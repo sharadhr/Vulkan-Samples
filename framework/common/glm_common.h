@@ -1,4 +1,4 @@
-/* Copyright (c) 2019, Arm Limited and Contributors
+/* Copyright (c) 2019-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,12 +17,8 @@
 
 #pragma once
 
-#ifndef GLM_FORCE_RADIANS
-#	define GLM_FORCE_RADIANS
+#ifndef VKB_MODULE_PURVIEW
+#	include <glm/glm.hpp>
+#	include <glm/gtx/rotate_vector.hpp>
+#	include <glm/gtx/transform.hpp>
 #endif
-#ifndef GLM_FORCE_DEPTH_ZERO_TO_ONE
-#	define GLM_FORCE_DEPTH_ZERO_TO_ONE
-#endif
-#include <glm/glm.hpp>
-#include <glm/gtx/rotate_vector.hpp>
-#include <glm/gtx/transform.hpp>

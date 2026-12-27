@@ -18,14 +18,14 @@
 
 #pragma once
 
-#include "buffer_pool.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "buffer_pool.h"
+#endif
 #include "rendering/subpasses/geometry_subpass.h"
-
-// This value is per type of light that we feed into the shader
-#define MAX_FORWARD_LIGHT_COUNT 8
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace sg
 {
 class Scene;
@@ -34,6 +34,7 @@ class Mesh;
 class SubMesh;
 class Camera;
 }        // namespace sg
+#endif
 
 struct alignas(16) ForwardLights
 {

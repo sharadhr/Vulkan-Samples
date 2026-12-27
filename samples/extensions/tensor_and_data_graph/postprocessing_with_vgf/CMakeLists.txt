@@ -18,9 +18,8 @@
 # Define path to the third-party ai-ml-sdk-vgf-library
 set(VGF_LIB_ROOT "${CMAKE_SOURCE_DIR}/third_party/ai-ml-sdk-vgf-library")
 
-# Include directories
+# the vgf target provides the include directories
 set(VGF_LIB_INCLUDE_DIR "${VGF_LIB_ROOT}/include-c")
-include_directories(${VGF_LIB_INCLUDE_DIR})
 
 if(WIN32 OR ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
     add_sample_with_tags(

@@ -23,6 +23,20 @@
  * Uses an offscreen buffer with lower resolution to demonstrate the effect of conservative rasterization
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "conservative_rasterization.h"
 
 #define FB_COLOR_FORMAT VK_FORMAT_R8G8B8A8_UNORM

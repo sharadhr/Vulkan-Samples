@@ -17,15 +17,17 @@
 
 #pragma once
 
-#include "buffer_pool.h"
-#include "common/utils.h"
-#include "rendering/render_pipeline.h"
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "buffer_pool.h"
+#	include "common/utils.h"
+#	include "rendering/render_pipeline.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "vulkan_sample.h"
 
+#endif
 class ThreadPool
 {
   public:

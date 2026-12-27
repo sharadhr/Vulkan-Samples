@@ -35,7 +35,10 @@ add_library( octomath STATIC
         ${OCTOMAP_ROOT}/octomap/src/math/Pose6D.cpp
 )
 set_target_properties(octomath PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_include_directories(octomath PUBLIC ${OCTOMAP_ROOT}/octomap/include)
+target_sources(octomath PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${OCTOMAP_ROOT}/octomap/include)
 
 add_library(octomap ${OCTOMAP_LIBRARY_TYPE}
         ${OCTOMAP_ROOT}/octomap/src/AbstractOcTree.cpp
@@ -51,7 +54,10 @@ add_library(octomap ${OCTOMAP_LIBRARY_TYPE}
 target_link_libraries(octomap PUBLIC octomath)
 
 add_library(dynamicEDT3d ${OCTOMAP_LIBRARY_TYPE} ${OCTOMAP_ROOT}/dynamicEDT3D/src/dynamicEDT3D.cpp)
-target_include_directories(dynamicEDT3d PUBLIC ${OCTOMAP_ROOT}/dynamicEDT3D/include)
+target_sources(dynamicEDT3d PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS
+        ${OCTOMAP_ROOT}/dynamicEDT3D/include)
 target_link_libraries(dynamicEDT3d PUBLIC octomap)
 
 add_sample_with_tags(

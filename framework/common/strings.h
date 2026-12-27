@@ -17,25 +17,18 @@
 
 #pragma once
 
-#include <map>
-#include <sstream>
-#include <string>
-#include <unordered_map>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <map>
+#	include <sstream>
+#	include <string>
+#	include <unordered_map>
+#	include <vector>
 
-#include <volk.h>
+#	include <volk.h>
+#endif
 
 namespace vkb
 {
-namespace core
-{
-enum class ShaderResourceType;
-}
-namespace sg
-{
-enum class AlphaMode;
-}
-
 std::vector<std::string> split(const std::string &str, const std::string &delimiter);
 std::string              join(const std::vector<std::string> &str, const std::string &separator);
 
@@ -194,25 +187,11 @@ const std::string to_string(VkLogicOp operation);
 const std::string to_string(VkBlendOp operation);
 
 /**
- * @brief Helper function to convert AlphaMode to a string
- * @param mode Vulkan AlphaMode to convert
- * @return The string to return
- */
-const std::string to_string(sg::AlphaMode mode);
-
-/**
  * @brief Helper function to convert bool to a string
  * @param flag Vulkan bool to convert (true/false)
  * @return The string to return
  */
 const std::string to_string(bool flag);
-
-/**
- * @brief Helper function to convert ShaderResourceType to a string
- * @param type Vulkan ShaderResourceType to convert
- * @return The string to return
- */
-const std::string to_string(vkb::core::ShaderResourceType type);
 
 /**
  * @brief Helper generic function to convert a bitmask to a string of its components

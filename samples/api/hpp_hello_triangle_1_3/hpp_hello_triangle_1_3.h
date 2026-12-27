@@ -1,4 +1,4 @@
-/* Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,11 +17,13 @@
 
 #pragma once
 
-#include "platform/application.h"
-#include "platform/window.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "platform/application.h"
+#	include "platform/window.h"
 
-#include <vulkan/vulkan.hpp>
+#	include <vulkan/vulkan.hpp>
 
+#endif
 /**
  * @brief A self-contained (minimal use of framework) sample that illustrates
  * the rendering of a triangle

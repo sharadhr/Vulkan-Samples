@@ -1,4 +1,4 @@
-/* Copyright (c) 2024, Thomas Atkinson
+/* Copyright (c) 2024-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,9 +15,13 @@
  * limitations under the License.
  */
 
-#include "filesystem/filesystem.hpp"
+#pragma once
 
-#include <filesystem>
+#ifndef VKB_MODULE_PURVIEW
+#	include "filesystem/filesystem.hpp"
+
+#	include <filesystem>
+#endif
 
 namespace vkb
 {
@@ -43,9 +47,9 @@ class StdFileSystem final : public FileSystem
 
 	bool create_directory(const Path &path) override;
 
-	std::vector<uint8_t> read_chunk(const Path &path, size_t offset, size_t count) override;
+	std::vector<std::uint8_t> read_chunk(const Path &path, std::size_t offset, std::size_t count) override;
 
-	void write_file(const Path &path, const std::vector<uint8_t> &data) override;
+	void write_file(const Path &path, const std::vector<std::uint8_t> &data) override;
 
 	virtual void remove(const Path &path) override;
 

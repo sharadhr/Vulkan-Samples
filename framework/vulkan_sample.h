@@ -18,22 +18,28 @@
 
 #pragma once
 
-#include "common/hpp_strings.h"
-#include "common/hpp_utils.h"
-#include "core/debug.h"
-#include "core/hpp_debug.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/hpp_strings.h"
+#	include "common/hpp_utils.h"
+#	include "core/debug.h"
+#	include "core/hpp_debug.h"
+#endif
 #include "gui.h"
-#include "hpp_gltf_loader.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "hpp_gltf_loader.h"
+#endif
 #include "platform/application.h"
-#include "platform/window.h"
-#include "rendering/render_pipeline.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/script.h"
-#include "scene_graph/scripts/animation.h"
-#include "stats/stats.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "platform/window.h"
+#	include "rendering/render_pipeline.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/script.h"
+#	include "scene_graph/scripts/animation.h"
+#	include "stats/stats.h"
 
-#if defined(PLATFORM__MACOS)
-#	include <TargetConditionals.h>
+#	if defined(PLATFORM__MACOS)
+#		include <TargetConditionals.h>
+#	endif
 #endif
 
 namespace vkb
@@ -106,6 +112,7 @@ namespace vkb
  * - Core classes: Classes in vkb::core wrap Vulkan objects for indexing and hashing.
  */
 
+#ifndef VKB_MODULE_PURVIEW
 class Stats;
 
 namespace core
@@ -119,6 +126,9 @@ namespace rendering
 template <vkb::BindingType bindingType>
 class RenderContext;
 }        // namespace rendering
+#endif
+
+std::unique_ptr<vkb::scene_graph::SceneCpp> load_gltf_scene(vkb::core::DeviceCpp &device, const std::string &path);
 
 template <vkb::BindingType bindingType>
 class VulkanSample : public vkb::Application
@@ -1141,15 +1151,7 @@ inline void VulkanSample<bindingType>::input_event(const InputEvent &input_event
 template <vkb::BindingType bindingType>
 inline void VulkanSample<bindingType>::load_scene(const std::string &path)
 {
-	vkb::HPPGLTFLoader loader(*device);
-
-	scene = loader.read_scene_from_file(path);
-
-	if (!scene)
-	{
-		LOGE("Cannot load scene: {}", path.c_str());
-		throw std::runtime_error("Cannot load scene: " + path);
-	}
+	scene = load_gltf_scene(*device, path);
 }
 
 template <vkb::BindingType bindingType>

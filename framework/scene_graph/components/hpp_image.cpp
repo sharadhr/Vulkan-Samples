@@ -1,4 +1,4 @@
-/* Copyright (c) 2023-2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2023-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,16 +15,18 @@
  * limitations under the License.
  */
 
-#include "hpp_image.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "hpp_image.h"
 
-#include "common/hpp_utils.h"
-#include "filesystem/legacy.h"
-#include "scene_graph/components/image/astc.h"
-#include "scene_graph/components/image/ktx.h"
-#include "scene_graph/components/image/stb.h"
-#include <stb_image_resize.h>
-#include <vulkan/vulkan.hpp>
-#include <vulkan/vulkan_format_traits.hpp>
+#	include "common/hpp_utils.h"
+#	include "filesystem/legacy.h"
+#	include "scene_graph/components/image/astc.h"
+#	include "scene_graph/components/image/ktx.h"
+#	include "scene_graph/components/image/stb.h"
+#	include <stb_image_resize.h>
+#	include <vulkan/vulkan.hpp>
+#	include <vulkan/vulkan_format_traits.hpp>
+#endif
 
 namespace vkb
 {

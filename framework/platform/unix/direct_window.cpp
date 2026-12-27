@@ -15,15 +15,17 @@
  * limitations under the License.
  */
 
-#include "direct_window.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "direct_window.h"
 
-#include <fcntl.h>
-#include <sys/stat.h>
+#	include <fcntl.h>
+#	include <sys/stat.h>
 
-#include "core/instance.h"
+#	include "core/instance.h"
 
-#include "platform/headless_window.h"
-#include "platform/unix/direct_window.h"
+#	include "platform/headless_window.h"
+#	include "platform/unix/direct_window.h"
+#endif
 
 namespace vkb
 {

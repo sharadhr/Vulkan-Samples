@@ -1,4 +1,4 @@
-/* Copyright (c) 2018-2019, Arm Limited and Contributors
+/* Copyright (c) 2018-2026, Arm Limited and Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -15,11 +15,13 @@
  * limitations under the License.
  */
 
-#include "component.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "component.h"
 
-#include <algorithm>
+#	include <algorithm>
 
-#include "node.h"
+#	include "node.h"
+#endif
 
 namespace vkb
 {

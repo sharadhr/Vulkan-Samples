@@ -17,16 +17,16 @@
 
 #pragma once
 
-#include "buffer_pool.h"
-#include "common/glm_common.h"
-#include "rendering/subpass.h"
-#include "scene_graph/scene.h"
-
-// This value is per type of light that we feed into the shader
-#define MAX_DEFERRED_LIGHT_COUNT 48
+#ifndef VKB_MODULE_PURVIEW
+#	include "buffer_pool.h"
+#	include "common/glm_common.h"
+#	include "rendering/subpass.h"
+#	include "scene_graph/scene.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace core
 {
 template <vkb::BindingType bindingType>
@@ -40,6 +40,7 @@ class Camera;
 class Light;
 class Scene;
 }        // namespace sg
+#endif
 
 /**
  * @brief Light uniform structure for lighting shader

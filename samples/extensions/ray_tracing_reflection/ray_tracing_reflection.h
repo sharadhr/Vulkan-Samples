@@ -20,8 +20,10 @@
 
 #pragma once
 
-#include "api_vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "api_vulkan_sample.h"
 
+#endif
 struct ObjMaterial
 {
 	glm::vec3 diffuse{0.7f, 0.7f, 0.7f};

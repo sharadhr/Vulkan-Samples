@@ -16,8 +16,10 @@
  * limitations under the License.
  */
 
-#include "hwcpipe_stats_provider.h"
-#include "core/util/logging.hpp"
+#ifndef VKB_MODULE_PURVIEW
+#	include "hwcpipe_stats_provider.h"
+#	include "core/util/logging.hpp"
+#endif
 
 namespace
 {

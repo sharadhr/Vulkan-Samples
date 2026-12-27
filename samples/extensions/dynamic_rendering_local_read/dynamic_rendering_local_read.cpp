@@ -16,11 +16,27 @@
  * limitations under the License.
  */
 
-#include "dynamic_rendering_local_read.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include "scene_graph/components/sub_mesh.h"
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "dynamic_rendering_local_read.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include "scene_graph/components/sub_mesh.h"
+
+#endif
 DynamicRenderingLocalRead::DynamicRenderingLocalRead()
 {
 	title = "Dynamic Rendering local read";

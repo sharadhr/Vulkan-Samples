@@ -18,11 +18,14 @@
 #pragma once
 
 #include "buffer_pool.h"
-#include "common/hpp_resource_caching.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/hpp_resource_caching.h"
+#endif
 #include "core/command_pool.h"
 #include "core/hpp_queue.h"
 #include "core/queue.h"
 #include "hpp_semaphore_pool.h"
+#include "rendering/render_target.h"
 
 namespace vkb
 {

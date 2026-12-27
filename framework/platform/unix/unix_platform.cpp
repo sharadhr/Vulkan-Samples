@@ -15,10 +15,12 @@
  * limitations under the License.
  */
 
-#include "unix_platform.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "unix_platform.h"
 
-#include "platform/glfw_window.h"
-#include "platform/headless_window.h"
+#	include "platform/glfw_window.h"
+#	include "platform/headless_window.h"
+#endif
 
 #ifndef VK_MVK_MACOS_SURFACE_EXTENSION_NAME
 #	define VK_MVK_MACOS_SURFACE_EXTENSION_NAME "VK_MVK_macos_surface"

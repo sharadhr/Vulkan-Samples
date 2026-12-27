@@ -15,12 +15,11 @@
  * limitations under the License.
  */
 
-#include "strings.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "strings.h"
 
-#include <fmt/format.h>
-
-#include "core/shader_module.h"
-#include "scene_graph/components/material.h"
+#	include <fmt/format.h>
+#endif
 
 namespace vkb
 {
@@ -1451,23 +1450,6 @@ const std::string to_string(VkBlendOp operation)
 	return "Unkown";
 }
 
-const std::string to_string(sg::AlphaMode mode)
-{
-	if (mode == sg::AlphaMode::Blend)
-	{
-		return "Blend";
-	}
-	else if (mode == sg::AlphaMode::Mask)
-	{
-		return "Mask";
-	}
-	else if (mode == sg::AlphaMode::Opaque)
-	{
-		return "Opaque";
-	}
-	return "Unkown";
-}
-
 const std::string to_string(bool flag)
 {
 	if (flag == true)
@@ -1475,37 +1457,6 @@ const std::string to_string(bool flag)
 		return "true";
 	}
 	return "false";
-}
-
-const std::string to_string(vkb::core::ShaderResourceType type)
-{
-	switch (type)
-	{
-		case vkb::core::ShaderResourceType::Input:
-			return "Input";
-		case vkb::core::ShaderResourceType::InputAttachment:
-			return "InputAttachment";
-		case vkb::core::ShaderResourceType::Output:
-			return "Output";
-		case vkb::core::ShaderResourceType::Image:
-			return "Image";
-		case vkb::core::ShaderResourceType::ImageSampler:
-			return "ImageSampler";
-		case vkb::core::ShaderResourceType::ImageStorage:
-			return "ImageStorage";
-		case vkb::core::ShaderResourceType::Sampler:
-			return "Sampler";
-		case vkb::core::ShaderResourceType::BufferUniform:
-			return "BufferUniform";
-		case vkb::core::ShaderResourceType::BufferStorage:
-			return "BufferStorage";
-		case vkb::core::ShaderResourceType::PushConstant:
-			return "PushConstant";
-		case vkb::core::ShaderResourceType::SpecializationConstant:
-			return "SpecializationConstant";
-		default:
-			return "Unkown Type";
-	}
 }
 
 const std::string buffer_usage_to_string(VkBufferUsageFlags flags)

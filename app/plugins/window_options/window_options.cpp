@@ -1,5 +1,5 @@
-/* Copyright (c) 2020-2025, Arm Limited and Contributors
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2020-2026, Arm Limited and Contributors
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,12 +16,14 @@
  * limitations under the License.
  */
 
-#include "window_options.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "window_options.h"
 
-#include <algorithm>
+#	include <algorithm>
 
-#include "platform/platform.h"
-#include "platform/window.h"
+#	include "platform/platform.h"
+#	include "platform/window.h"
+#endif
 
 namespace plugins
 {
@@ -106,7 +108,7 @@ bool WindowOptions::handle_option(std::deque<std::string> &arguments)
 			return false;
 		}
 		std::string value = arguments[1];
-		std::transform(value.begin(), value.end(), value.begin(), ::tolower);
+		std::transform(value.begin(), value.end(), value.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 		if (value == "on")
 		{
 			properties.vsync = vkb::Window::Vsync::ON;

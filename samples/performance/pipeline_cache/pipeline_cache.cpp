@@ -15,20 +15,34 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "pipeline_cache.h"
 
-#include <imgui_internal.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include "core/device.h"
+#	include "core/util/logging.hpp"
+#	include "filesystem/legacy.h"
+#	include "gui.h"
+#	include "platform/window.h"
 
-#include "core/device.h"
-#include "core/util/logging.hpp"
-#include "filesystem/legacy.h"
-#include "gui.h"
-#include "platform/window.h"
+#	include "rendering/subpasses/forward_subpass.h"
+#	include "scene_graph/node.h"
+#	include "stats/stats.h"
 
-#include "rendering/subpasses/forward_subpass.h"
-#include "scene_graph/node.h"
-#include "stats/stats.h"
-
+#endif
 PipelineCache::PipelineCache()
 {
 	auto &config = get_configuration();

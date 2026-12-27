@@ -15,8 +15,10 @@
  * limitations under the License.
  */
 
-#include "hpp_pipeline_layout.h"
-#include "core/device.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "hpp_pipeline_layout.h"
+#	include "core/device.h"
+#endif
 
 namespace vkb
 {

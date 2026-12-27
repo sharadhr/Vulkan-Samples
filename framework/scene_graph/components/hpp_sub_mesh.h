@@ -17,8 +17,8 @@
 
 #pragma once
 
-#include <scene_graph/components/hpp_material.h>
-#include <scene_graph/components/sub_mesh.h>
+#include "scene_graph/components/hpp_material.h"
+#include "scene_graph/components/sub_mesh.h"
 
 namespace vkb
 {

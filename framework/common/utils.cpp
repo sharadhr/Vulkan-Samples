@@ -15,19 +15,21 @@
  * limitations under the License.
  */
 
-#include "utils.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "utils.h"
 
-#include <queue>
-#include <stdexcept>
+#	include <queue>
+#	include <stdexcept>
 
-#include "core/command_buffer.h"
-#include "rendering/render_frame.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/perspective_camera.h"
-#include "scene_graph/components/sub_mesh.h"
-#include "scene_graph/node.h"
-#include "scene_graph/script.h"
-#include "scene_graph/scripts/free_camera.h"
+#	include "core/command_buffer.h"
+#	include "rendering/render_frame.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/perspective_camera.h"
+#	include "scene_graph/components/sub_mesh.h"
+#	include "scene_graph/node.h"
+#	include "scene_graph/script.h"
+#	include "scene_graph/scripts/free_camera.h"
+#endif
 
 namespace vkb
 {
@@ -310,14 +312,14 @@ size_t calculate_hash(const std::vector<uint8_t> &data)
 
 	for (; offset + chunk_size < data.size(); offset += chunk_size)
 	{
-		glm::detail::hash_combine(data_hash, *reinterpret_cast<size_t const *>(&data[offset]));
+		vkb::hash_combine(data_hash, *reinterpret_cast<size_t const *>(&data[offset]));
 	}
 
 	if (offset < data.size())
 	{
 		size_t it = 0;
 		std::memcpy(&it, &data[offset], data.size() - offset);
-		glm::detail::hash_combine(data_hash, it);
+		vkb::hash_combine(data_hash, it);
 	}
 	return data_hash;
 }

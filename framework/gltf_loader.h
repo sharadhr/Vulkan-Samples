@@ -18,27 +18,25 @@
 
 #pragma once
 
-#include "common/vk_common.h"
-#include <memory>
-#include <mutex>
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/vk_common.h"
+#	include <memory>
+#	include <mutex>
 
-#define TINYGLTF_NO_STB_IMAGE
-#define TINYGLTF_NO_STB_IMAGE_WRITE
-#define TINYGLTF_NO_EXTERNAL_IMAGE
-#include <tiny_gltf.h>
+#	define TINYGLTF_NO_STB_IMAGE
+#	define TINYGLTF_NO_STB_IMAGE_WRITE
+#	define TINYGLTF_NO_EXTERNAL_IMAGE
+#	include <tiny_gltf.h>
 
-#include "scene_graph/components/sampler.h"
-#include "scene_graph/node.h"
-#include "scene_graph/scene.h"
-#include "timer.h"
-
-#include "vulkan/vulkan.h"
-
-#define KHR_LIGHTS_PUNCTUAL_EXTENSION "KHR_lights_punctual"
-#define KHR_GAUSSIAN_SPLATTING_EXTENSION "KHR_gaussian_splatting"
+#	include "scene_graph/components/sampler.h"
+#	include "scene_graph/node.h"
+#	include "scene_graph/scene.h"
+#	include "timer.h"
+#endif
 
 namespace vkb
 {
+#ifndef VKB_MODULE_PURVIEW
 namespace core
 {
 template <vkb::BindingType bindingType>
@@ -59,6 +57,7 @@ class Sampler;
 class SubMesh;
 class Texture;
 }        // namespace sg
+#endif
 
 /**
  * @brief Helper Function to change array type T to array type Y

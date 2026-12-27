@@ -16,7 +16,9 @@
  * limitations under the License.
  */
 
-#include "allocated.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "allocated.h"
+#endif
 
 namespace vkb
 {
@@ -24,21 +26,21 @@ namespace vkb
 namespace allocated
 {
 
-VmaAllocator &get_memory_allocator()
+vma::Allocator &get_memory_allocator()
 {
-	static VmaAllocator memory_allocator = VK_NULL_HANDLE;
+	static vma::Allocator memory_allocator{};
 	return memory_allocator;
 }
 
-void init(const VmaAllocatorCreateInfo &create_info)
+void init(const vma::AllocatorCreateInfo &create_info)
 {
 	auto &allocator = get_memory_allocator();
-	if (allocator == VK_NULL_HANDLE)
+	if (!allocator)
 	{
-		VkResult result = vmaCreateAllocator(&create_info, &allocator);
-		if (result != VK_SUCCESS)
+		vk::Result result = vma::createAllocator(&create_info, &allocator);
+		if (result != vk::Result::eSuccess)
 		{
-			throw vkb::common::VulkanExceptionC{result, "Cannot create allocator"};
+			throw vkb::common::VulkanExceptionC{static_cast<VkResult>(result), "Cannot create allocator"};
 		}
 	}
 }
@@ -46,13 +48,12 @@ void init(const VmaAllocatorCreateInfo &create_info)
 void shutdown()
 {
 	auto &allocator = get_memory_allocator();
-	if (allocator != VK_NULL_HANDLE)
+	if (allocator)
 	{
-		VmaTotalStatistics stats;
-		vmaCalculateStatistics(allocator, &stats);
+		vma::TotalStatistics stats = allocator.calculateStatistics();
 		LOGI("Total device memory leaked: {} bytes.", stats.total.statistics.allocationBytes);
-		vmaDestroyAllocator(allocator);
-		allocator = VK_NULL_HANDLE;
+		allocator.destroy();
+		allocator = nullptr;
 	}
 }
 

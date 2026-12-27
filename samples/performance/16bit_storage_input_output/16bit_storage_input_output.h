@@ -16,9 +16,11 @@
  */
 #pragma once
 
-#include "scene_graph/components/camera.h"
-#include "vulkan_sample.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "scene_graph/components/camera.h"
+#	include "vulkan_sample.h"
 
+#endif
 /**
  * @brief Using 16-bit storage features to reduce bandwidth for input-output data between vertex and fragment shaders.
  */

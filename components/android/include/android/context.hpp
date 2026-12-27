@@ -1,4 +1,4 @@
-/* Copyright (c) 2023, Thomas Atkinson
+/* Copyright (c) 2023-2026, Thomas Atkinson
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -17,12 +17,14 @@
 
 #pragma once
 
-#include <string>
-#include <vector>
+#ifndef VKB_MODULE_PURVIEW
+#	include <string>
+#	include <vector>
 
-#include <core/platform/context.hpp>
+#	include <core/platform/context.hpp>
 
-#include <game-activity/native_app_glue/android_native_app_glue.h>
+#	include <game-activity/native_app_glue/android_native_app_glue.h>
+#endif
 
 namespace vkb
 {

@@ -17,13 +17,17 @@
 
 #pragma once
 
-#include "common/hpp_vk_common.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "common/hpp_vk_common.h"
+#endif
 #include "core/hpp_descriptor_set.h"
 #include "core/hpp_image_view.h"
 #include "core/hpp_render_pass.h"
 #include "hpp_resource_record.h"
 #include "resource_caching.h"
-#include <vulkan/vulkan_hash.hpp>
+#ifndef VKB_MODULE_PURVIEW
+#	include <vulkan/vulkan_hash.hpp>
+#endif
 
 namespace std
 {
@@ -214,7 +218,7 @@ namespace common
  * @brief facade helper functions and structs around the functions and structs in common/resource_caching, providing a vulkan.hpp-based interface
  */
 
-namespace
+namespace detail
 {
 template <class T, class... A>
 struct HPPRecordHelper
@@ -284,7 +288,7 @@ struct HPPRecordHelper<vkb::core::ShaderModuleCpp, A...>
 	}
 };
 
-}        // namespace
+}        // namespace detail
 
 template <class T, class... A>
 T &request_resource(vkb::core::DeviceCpp          &device,
@@ -292,10 +296,10 @@ T &request_resource(vkb::core::DeviceCpp          &device,
                     std::unordered_map<size_t, T> &resources,
                     A &...args)
 {
-	HPPRecordHelper<T, A...> record_helper;
+	detail::HPPRecordHelper<T, A...> record_helper;
 
 	size_t hash{0U};
-	hash_param(hash, args...);
+	vkb::detail::hash_param(hash, args...);
 
 	auto res_it = resources.find(hash);
 

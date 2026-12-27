@@ -1,4 +1,4 @@
-# Copyright (c) 2023, Thomas Atkinson
+# Copyright (c) 2023-2026, Thomas Atkinson
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -14,6 +14,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Import game-activity static lib inside the game-activity_static prefab module.
+find_package(game-activity REQUIRED CONFIG)
+
 vkb__register_component(
     NAME android_platform
     HEADERS
@@ -23,13 +26,14 @@ vkb__register_component(
         src/entrypoint.cpp
     LINK_LIBS
         vkb__core
+        log
+        android
+        game-activity::game-activity_static
+    MODULE_SRC
+        vkb.core.android.cpp
+    MODULE_LINK_LIBS
+        vkb__core_module
+        log
+        android
+        game-activity::game-activity_static
 )
-
-add_definitions(-DVULKAN_HPP_TYPESAFE_CONVERSION=1)
-
-# Import game-activity static lib inside the game-activity_static prefab module.
-find_package(game-activity REQUIRED CONFIG)
-target_link_libraries(vkb__android_platform PUBLIC log android game-activity::game-activity_static)
-
-# attach to core
-target_link_libraries(vkb__core INTERFACE vkb__android_platform)

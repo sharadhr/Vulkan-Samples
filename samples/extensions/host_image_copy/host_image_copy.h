@@ -17,9 +17,11 @@
 
 #pragma once
 
-#include <ktx.h>
+#ifndef VKB_USE_CXX_MODULES
+#	include <ktx.h>
 
-#include "api_vulkan_sample.h"
+#	include "api_vulkan_sample.h"
+#endif
 
 class HostImageCopy : public ApiVulkanSample
 {

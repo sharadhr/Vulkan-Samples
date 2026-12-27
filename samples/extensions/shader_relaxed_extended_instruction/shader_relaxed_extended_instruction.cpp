@@ -15,13 +15,29 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "shader_relaxed_extended_instruction.h"
 
-#include "common/vk_common.h"
-#include "common/vk_initializers.h"
-#include <algorithm>
-#include <cstring>
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "common/vk_initializers.h"
+#	include <algorithm>
+#	include <cstring>
 
+#endif
 // Minimal debug utils callback to capture INFO severity messages (e.g., debugPrintfEXT)
 static VKAPI_ATTR VkBool32 VKAPI_CALL s_debug_utils_message_callback(
     VkDebugUtilsMessageSeverityFlagBitsEXT      messageSeverity,

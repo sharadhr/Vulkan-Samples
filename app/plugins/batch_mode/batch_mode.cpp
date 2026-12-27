@@ -1,5 +1,5 @@
-/* Copyright (c) 2020-2025, Arm Limited and Contributors
- * Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+/* Copyright (c) 2020-2026, Arm Limited and Contributors
+ * Copyright (c) 2025-2026, NVIDIA CORPORATION. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -16,8 +16,11 @@
  * limitations under the License.
  */
 
-#include "batch_mode.h"
-#include "vulkan_sample.h"
+#ifndef VKB_MODULE_PURVIEW
+#	include "batch_mode.h"
+
+#	include "vulkan_sample.h"
+#endif
 
 namespace plugins
 {

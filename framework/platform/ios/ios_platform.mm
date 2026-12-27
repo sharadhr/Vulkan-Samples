@@ -21,11 +21,6 @@
 #include "platform/headless_window.h"
 #include "platform/ios/ios_window.h"
 
-VKBP_DISABLE_WARNINGS()
-#include <spdlog/sinks/stdout_color_sinks.h>
-#include <spdlog/spdlog.h>
-VKBP_ENABLE_WARNINGS()
-
 #import <objc/message.h>
 #import <objc/runtime.h>
 

@@ -1,4 +1,4 @@
-# Copyright (c) 2023-2024, Thomas Atkinson
+# Copyright (c) 2023-2026, Thomas Atkinson
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -32,3 +32,16 @@ endif()
 
 
 add_subdirectory(filesystem)
+
+target_link_libraries(vkb__core INTERFACE
+    $<TARGET_NAME_IF_EXISTS:vkb__android_platform>
+    $<TARGET_NAME_IF_EXISTS:vkb__windows_platform>
+    $<TARGET_NAME_IF_EXISTS:vkb__ios_platform>
+    $<TARGET_NAME_IF_EXISTS:vkb__unix_platform>)
+
+if(TARGET vkb__core_module)
+    target_link_libraries(vkb__core_module INTERFACE
+        $<TARGET_NAME_IF_EXISTS:vkb__android_platform_module>
+        $<TARGET_NAME_IF_EXISTS:vkb__windows_platform_module>
+        $<TARGET_NAME_IF_EXISTS:vkb__unix_platform_module>)
+endif()

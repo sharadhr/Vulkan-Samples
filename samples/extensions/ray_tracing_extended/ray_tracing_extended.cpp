@@ -19,14 +19,30 @@
  * Basic example for hardware accelerated ray tracing using VK_KHR_ray_tracing_pipeline and VK_KHR_acceleration_structure
  */
 
-#include "ray_tracing_extended.h"
-#include "gltf_loader.h"
-#include "scene_graph/components/camera.h"
-#include "scene_graph/components/material.h"
-#include "scene_graph/components/mesh.h"
-#include "scene_graph/components/pbr_material.h"
-#include <map>
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
 
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
+#include "ray_tracing_extended.h"
+#ifndef VKB_USE_CXX_MODULES
+#	include "gltf_loader.h"
+#	include "scene_graph/components/camera.h"
+#	include "scene_graph/components/material.h"
+#	include "scene_graph/components/mesh.h"
+#	include "scene_graph/components/pbr_material.h"
+#	include <map>
+
+#endif
 namespace
 {
 struct QuickTimer

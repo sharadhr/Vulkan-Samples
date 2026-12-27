@@ -15,17 +15,33 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "specialization_constants.h"
 
-#include <string>
-#include <vector>
+#ifndef VKB_USE_CXX_MODULES
+#	include <string>
+#	include <vector>
 
-#include "filesystem/legacy.h"
-#include "gltf_loader.h"
-#include "gui.h"
+#	include "filesystem/legacy.h"
+#	include "gltf_loader.h"
+#	include "gui.h"
 
-#include "stats/stats.h"
+#	include "stats/stats.h"
 
+#endif
 SpecializationConstants::SpecializationConstants()
 {
 	auto &config = get_configuration();

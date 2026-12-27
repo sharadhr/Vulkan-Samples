@@ -15,17 +15,33 @@
  * limitations under the License.
  */
 
+#ifdef VKB_USE_CXX_MODULES
+#	include "common/vkb_module_prelude.h"
+
+import std.compat;
+import fmt;
+import glm;
+import vulkan;
+import vk_mem_alloc;
+import imgui;
+import vkb.core;
+import vkb.filesystem;
+import vkb.framework;
+#endif
+
 #include "pipeline_binary.h"
 
-#include "common/vk_common.h"
-#include "common/vk_initializers.h"
-#include "core/device.h"
-#include "core/util/logging.hpp"
-#include <chrono>
-#include <cstdio>
-#include <fmt/format.h>
-#include <fstream>
+#ifndef VKB_USE_CXX_MODULES
+#	include "common/vk_common.h"
+#	include "common/vk_initializers.h"
+#	include "core/device.h"
+#	include "core/util/logging.hpp"
+#	include <chrono>
+#	include <cstdio>
+#	include <fmt/format.h>
+#	include <fstream>
 
+#endif
 PipelineBinary::PipelineBinary()
 {
 	title = "Pipeline binary (VK_KHR_pipeline_binary)";
