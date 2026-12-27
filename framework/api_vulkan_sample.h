@@ -30,38 +30,20 @@
 #	include <iostream>
 #	include <random>
 #	include <sys/stat.h>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "camera.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_initializers.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "core/buffer.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "core/swapchain.h"
 #endif
 #include "gui.h"
 #include "platform/platform.h"
 #ifndef VKB_MODULE_PURVIEW
 #	include "rendering/render_context.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/image.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/sampler.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/texture.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/vertex.h"
 #endif
 #include "vulkan_sample.h"

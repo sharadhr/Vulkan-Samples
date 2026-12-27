@@ -24,9 +24,7 @@
 #	include <string>
 #	include <typeindex>
 #	include <vector>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/tags.h"
 #endif
 #include "gui.h"

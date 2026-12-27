@@ -22,9 +22,7 @@
 #	include <string>
 #	include <typeinfo>
 #	include <vector>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "platform/input_events.h"
 #endif
 #include "scene_graph/component.h"

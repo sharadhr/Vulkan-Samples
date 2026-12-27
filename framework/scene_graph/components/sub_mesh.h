@@ -23,9 +23,7 @@
 #	include <typeinfo>
 #	include <unordered_map>
 #	include <vector>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
 #endif
 #include "core/buffer.h"

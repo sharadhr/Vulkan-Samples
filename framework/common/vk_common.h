@@ -28,9 +28,7 @@
 #	include <vector>
 
 #	include <volk.h>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/vkb_macros.h"
 #	include <vk_mem_alloc.h>
 #endif

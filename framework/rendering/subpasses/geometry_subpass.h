@@ -20,29 +20,13 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "core/command_buffer.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "rendering/render_context.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "rendering/subpass.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/aabb.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/hpp_mesh.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/image.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/pbr_material.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/sub_mesh.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/scene.h"
 #endif
 

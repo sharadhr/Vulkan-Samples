@@ -30,8 +30,6 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/helpers.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include <vulkan/vulkan_hash.hpp>
 #endif
 

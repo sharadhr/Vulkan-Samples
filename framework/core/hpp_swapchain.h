@@ -19,8 +19,6 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include <set>
 #	include <vulkan/vulkan.hpp>
 #endif

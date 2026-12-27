@@ -20,8 +20,6 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include <memory>
 #	include <mutex>
 
@@ -29,18 +27,10 @@
 #	define TINYGLTF_NO_STB_IMAGE_WRITE
 #	define TINYGLTF_NO_EXTERNAL_IMAGE
 #	include <tiny_gltf.h>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/components/sampler.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/node.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "scene_graph/scene.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "timer.h"
 #endif
 

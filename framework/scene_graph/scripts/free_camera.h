@@ -23,9 +23,7 @@
 #	include <typeinfo>
 #	include <unordered_map>
 #	include <vector>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/glm_common.h"
 #endif
 

@@ -20,9 +20,7 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "core/util/error.hpp"
 #endif
 #include "stats_provider.h"

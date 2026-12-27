@@ -20,9 +20,7 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include <fmt/format.h>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/tags.h"
 #endif
 #include "platform/platform.h"

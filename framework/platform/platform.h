@@ -38,8 +38,6 @@
 #include "platform/plugins/plugin.h"
 #ifndef VKB_MODULE_PURVIEW
 #	include "platform/window.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "rendering/render_context.h"
 #endif
 

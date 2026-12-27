@@ -19,12 +19,8 @@
 
 #ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
-#endif
-#ifndef VKB_MODULE_PURVIEW
 #	include "platform/window.h"
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 struct GLFWwindow;
 #endif
 

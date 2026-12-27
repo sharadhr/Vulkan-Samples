@@ -24,9 +24,7 @@
 #include "core/debug.h"
 #ifndef VKB_MODULE_PURVIEW
 #	include "vulkan_type_mapping.h"
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include <utility>
 #	include <vulkan/vulkan.hpp>
 #endif

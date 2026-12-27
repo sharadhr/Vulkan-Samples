@@ -21,9 +21,7 @@
 #	include <termios.h>
 #	include <unistd.h>
 #	include <vector>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "common/vk_common.h"
 #	include "platform/platform.h"
 #	include "platform/window.h"

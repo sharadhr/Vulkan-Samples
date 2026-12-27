@@ -35,9 +35,7 @@
 #	include <unordered_map>
 #	include <unordered_set>
 #	include <vector>
-#endif
 
-#ifndef VKB_MODULE_PURVIEW
 #	include "core/util/hash.hpp"
 #endif
 #include "common/glm_common.h"
